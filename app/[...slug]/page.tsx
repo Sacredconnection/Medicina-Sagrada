@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { AboutContactSection } from "@/components/about-contact-section";
 import { AboutVideo } from "@/components/about-video";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { ContactPage } from "@/components/contact-page";
 import { JsonLd } from "@/components/json-ld";
 import { PrivacyPage } from "@/components/privacy-page";
 import { RichText } from "@/components/rich-text";
@@ -73,7 +72,6 @@ export default async function ContentPage({ params }: ContentPageProps) {
   const title = plainText(content.title.rendered);
   const isPost = content.type === "post";
   const isAboutPage = pathname === "/sobre-nos/";
-  const isContactPage = pathname === "/atendimento/";
   const isPrivacyPage = pathname === "/politica-de-privacidade/";
   const isReturnsPage = pathname === "/refund_returns/";
   const isWholesalePage = pathname === "/atacado/";
@@ -94,20 +92,7 @@ export default async function ContentPage({ params }: ContentPageProps) {
     { label: title },
   ];
 
-  if (isContactPage) {
-    return (
-      <article className="container content-page editorial-page contact-page">
-        <Breadcrumbs items={breadcrumbItems} />
-        <ContactPage />
-        <JsonLd
-          data={[
-            articleSchema(content, pathname),
-            breadcrumbSchema(breadcrumbs),
-          ]}
-        />
-      </article>
-    );
-  }
+
 
   if (isWholesalePage) {
     return (

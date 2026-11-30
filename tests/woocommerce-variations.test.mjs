@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import ts from "typescript";
+import { matchesIntention } from "../lib/product-intentions.ts";
 import { withPurchasePrice } from "../lib/purchase-price.ts";
 
 // Run the real loader with a controlled Store API, without a Next.js server.
@@ -13,6 +14,7 @@ const source = ts.transpileModule(
 function loader(wooFetch) {
   const compiledModule = { exports: {} };
   const require = (name) => {
+    if (name === "@/lib/product-intentions") return { matchesIntention };
     if (name === "@/lib/api") return { wooFetch };
     if (name === "@/lib/catalog-query") return {};
     if (name === "@/lib/purchase-price") return { withPurchasePrice };

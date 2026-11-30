@@ -17,7 +17,7 @@ Implementação atual:
   --home-section-gap: clamp(1rem, 2vw, 1.5rem);
 }
 
-.home-page-flow > section + section {
+.home-page-flow > section ~ section {
   margin-top: var(--home-section-gap);
 }
 ```
@@ -29,6 +29,13 @@ Exceção atual: a faixa de benefícios pertence visualmente ao Hero e fica
 encostada diretamente nele. Essa relação é localizada por
 `.home-hero + .benefits-strip { margin-top: 0; }` e não altera o intervalo das
 demais seções.
+
+A newsletter compartilhada usa esse mesmo intervalo antes e depois do bloco
+em todas as rotas. A última seção de Aprenda termina na sua borda, deixando
+a separação até a newsletter a cargo do layout compartilhado.
+
+Nas páginas internas, o intervalo padrão entre a trilha de navegação e o
+título usa `--group-space-large` (32px até 800px e 40px acima disso).
 
 ## Regra de manutenção
 

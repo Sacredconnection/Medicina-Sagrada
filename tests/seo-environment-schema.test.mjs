@@ -9,7 +9,7 @@ function load(path, production) {
   const source = ts.transpileModule(readFileSync(new URL(path, import.meta.url), "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
   const compiledModule = { exports: {} };
   const require = name => {
-    if (["@/lib/config", "./lib/config"].includes(name)) return { isProductionSite: production, config: { siteUrl: "https://medicinasagrada.com.br", siteName: "Medicina Sagrada" } };
+    if (["@/lib/config", "./lib/config.ts"].includes(name)) return { isProductionSite: production, config: { siteUrl: "https://medicinasagrada.com.br", siteName: "Medicina Sagrada" } };
     if (name === "@/lib/html") return { plainText: value => value, excerpt: value => value };
     if (name === "@/lib/ethnicity-colors") return { canonicalizeEthnicityNames: value => value };
     if (name === "@/lib/url") return { absoluteUrl: path => new URL(path, "https://medicinasagrada.com.br").toString() };

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AccountEditForm } from "./account-edit-form";
 import styles from "./account.module.css";
 
@@ -26,9 +27,9 @@ export function CustomerArea({ profile, tab, saved, order }: { profile: AccountP
       <h2>{active[2]}</h2>
       {saved === "1" && <p role="status">Alterações salvas.</p>}
       {saved === "0" && <p role="alert">Confira os dados e tente salvar novamente.</p>}
-      {active[0] === "dashboard" && <div className={styles.sectionBody}><strong>Olá, {profile.name}.</strong><p>{profile.email}</p><a href="/account/?tab=orders">Ver meus pedidos</a></div>}
+      {active[0] === "dashboard" && <div className={styles.sectionBody}><strong>Olá, {profile.name}.</strong><p>{profile.email}</p><Link href="/account/?tab=orders">Ver meus pedidos</Link></div>}
       {active[0] === "orders" && order && <div className={styles.sectionBody}>
-        <a href="/account/?tab=orders">Voltar aos pedidos</a>
+        <Link href="/account/?tab=orders">Voltar aos pedidos</Link>
         {selected?.items ? <>
           <h3>Pedido #{selected.id}</h3><p>{selected.date} ? {selected.status}</p>
           <table><thead><tr><th>Produto</th><th>Qtd.</th><th>Subtotal</th></tr></thead>
