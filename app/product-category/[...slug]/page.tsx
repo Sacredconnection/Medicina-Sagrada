@@ -113,7 +113,9 @@ export default async function ProductCategoryPage({
 
   const query = parseCatalogQuery(await searchParams);
   const categoryName = canonicalizeEthnicityNames(category.name);
-  const ethnicityTheme = parsed.basePath.startsWith("/product-category/rape/")
+  const rapePath = "/product-category/rape/";
+  const inRapeCategory = parsed.basePath.startsWith(rapePath);
+  const ethnicityTheme = inRapeCategory
     ? getEthnicityTheme([{ name: category.name, slug: category.slug }])
     : undefined;
   const archiveTypeLabel = ethnicityTheme
@@ -129,12 +131,14 @@ export default async function ProductCategoryPage({
 
   const categories = await getAllProductCategories();
   const ancestors = [];
+  let rootCategory = category;
   const visited = new Set<number>([category.id]);
   let parentId = category.parent;
   while (parentId && !visited.has(parentId)) {
     visited.add(parentId);
     const parent = categories.find((item) => item.id === parentId);
     if (!parent) break;
+    rootCategory = parent;
     ancestors.unshift({
       name: canonicalizeEthnicityNames(parent.name),
       pathname: pathnameFromUrl(parent.permalink),
@@ -147,8 +151,9 @@ export default async function ProductCategoryPage({
     { name: categoryName, pathname: parsed.basePath },
   ];
 
-  const circleImage = homeCategories.find(item => item.href === parsed.basePath)?.image
-    ?? (!bannerAsset ? category.image?.src : undefined);
+  const circleImage = inRapeCategory && parsed.basePath !== rapePath
+    ? undefined
+    : homeCategories.find(item => parsed.basePath.startsWith(item.href))?.image ?? rootCategory.image?.src;
   const pageHeader = (
     <>
       <Breadcrumbs
