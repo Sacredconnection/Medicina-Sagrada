@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense, type CSSProperties } from "react";
 import Image from "next/image";
+import { homeCategories } from "@/lib/home-content";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
@@ -146,6 +147,8 @@ export default async function ProductCategoryPage({
     { name: categoryName, pathname: parsed.basePath },
   ];
 
+  const circleImage = homeCategories.find(item => item.href === parsed.basePath)?.image
+    ?? (!bannerAsset ? category.image?.src : undefined);
   const pageHeader = (
     <>
       <Breadcrumbs
@@ -154,7 +157,10 @@ export default async function ProductCategoryPage({
           href: index < breadcrumbs.length - 1 ? item.pathname : undefined,
         }))}
       />
-      <header className="archive-header">
+      <header className={circleImage ? "archive-header archive-header-circle" : "archive-header"}>
+        {circleImage && <span className="category-tile-image archive-category-image">
+          <Image src={circleImage} alt="" width={208} height={208} sizes="(max-width: 600px) 5rem, clamp(8rem, 17vw, 13rem)" />
+        </span>}
         <p className="eyebrow">{archiveTypeLabel}</p>
         <h1 className={ethnicityTheme ? "ethnicity-title" : undefined}>
           {categoryName}
