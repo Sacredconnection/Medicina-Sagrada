@@ -4,8 +4,11 @@ import { ArticleContent } from "@/components/article-content";
 import { ArticleSidebar } from "@/components/article-sidebar";
 import { cleanHtml, plainText } from "@/lib/html";
 import type { WordPressContent } from "@/lib/types";
+import { getNextPostLink } from "@/lib/wordpress";
+import { pathnameFromUrl } from "@/lib/url";
 
-export function BlogArticle({ content, html }: { content: WordPressContent; html: string }) {
+export async function BlogArticle({ content, html }: { content: WordPressContent; html: string }) {
+  const nextLink = await getNextPostLink(content.id).catch(() => null);
   const title = plainText(content.title.rendered);
   const image = content._embedded?.["wp:featuredmedia"]?.[0];
   const minutes = Math.max(1, Math.ceil(plainText(html).split(/\s+/).filter(Boolean).length / 210));
@@ -23,10 +26,10 @@ export function BlogArticle({ content, html }: { content: WordPressContent; html
         </div>
       </header>
       <ArticleContent html={cleanHtml(html)} />
-      <footer className="blog-article-footer">
-        <p>Continue explorando histórias, saberes e tradições.</p>
+      <nav className="blog-article-footer" aria-label="Navegação entre matérias">
         <Link href="/blog/">Ver todas as matérias</Link>
-      </footer>
+        {nextLink && <Link href={pathnameFromUrl(nextLink)} rel="next">Próxima matéria <span aria-hidden="true">→</span></Link>}
+      </nav>
     </div>
     <ArticleSidebar />
   </div>;
