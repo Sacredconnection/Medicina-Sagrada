@@ -310,7 +310,7 @@ export function ProductMatcher({ products = [], introTitle, questionnaire = fals
     energy: "",
     prayer: "",
   });
-  const [step, setStep] = useState<FinderStep>(questionnaire ? "intention" : "intro");
+  const [step, setStep] = useState<FinderStep>(questionnaire ? "experience" : "intro");
   const [direction, setDirection] = useState(1);
   const [intention, setIntention] = useState<RitualIntentionId | null>(null);
   const [experience, setExperience] = useState<RitualExperienceId | null>(null);
@@ -376,7 +376,7 @@ export function ProductMatcher({ products = [], introTitle, questionnaire = fals
     setResultState("idle");
     setSelectedVariationId(null);
     setSelectedApplicatorVariationId(null);
-    goToStep("intention");
+    goToStep(questionnaire ? "experience" : "intention");
   };
 
   const primaryNeedsWeight = primaryProduct?.type === "variable";
@@ -679,7 +679,7 @@ export function ProductMatcher({ products = [], introTitle, questionnaire = fals
                       key={option.slug}
                       onClick={() => {
                         setIntention(ritualId);
-                        goToStep("experience");
+                        goToStep(experience ? "result" : "experience");
                       }}
                       style={cardStyle}
                       type="button"
@@ -711,7 +711,7 @@ export function ProductMatcher({ products = [], introTitle, questionnaire = fals
                       setSelectedVariationId(null);
                       setSelectedApplicatorVariationId(null);
                       setExperience(option.id);
-                      goToStep("result");
+                      goToStep(intention ? "result" : "intention");
                     }}
                     type="button"
                   >
@@ -730,7 +730,7 @@ export function ProductMatcher({ products = [], introTitle, questionnaire = fals
                 onClick={() => goToStep("intention")}
                 type="button"
               >
-                Voltar e mudar a intenção
+                {intention ? "Voltar e mudar a intenção" : "Escolher a intenção primeiro"}
               </button>
             </div>
           ) : null}

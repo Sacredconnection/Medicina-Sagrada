@@ -48,11 +48,11 @@ test("índice reúne oito intenções e conecta Força e coragem à jornada comp
   await page.getByRole("link", { name: "Responder ao questionário", exact: true }).click();
   await expect(page).toHaveURL(/\/questionario\/$/);
   const matcher = page.locator("#descubra-seu-rape");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("O que você busca despertar hoje?");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Qual a sua relação com a medicina?");
+  await matcher.getByRole("button", { name: /Iniciante/ }).click();
   await expect(matcher.locator(".matcher-intro")).toHaveCount(0);
   await expect(matcher.locator(".matcher-card-title")).toHaveCount(8);
   await matcher.getByRole("button", { name: /Força e\s+coragem/i }).click();
-  await matcher.getByRole("button", { name: /Iniciante/ }).click();
   await expect(matcher.getByRole("link", { name: "Conheça esta intenção e seus produtos" })).toHaveAttribute("href", "/intencoes/forca-e-coragem/");
   await page.goto("/busca/");
   await page.getByLabel("Buscar por intenção").selectOption("forca-e-coragem");
@@ -66,6 +66,8 @@ test("convites levam ao questionário e separam escolhas guiadas das intenções
     await page.getByRole("link", { name: "Responder ao questionário", exact: true }).click();
     await expect(page).toHaveURL(/\/questionario\/$/);
     const matcher = page.locator("#descubra-seu-rape");
+    await expect(matcher.getByRole("heading", { level: 1 })).toHaveText("Qual a sua relação com a medicina?");
+    await matcher.getByRole("button", { name: /Já pratico/ }).click();
     await expect(matcher.locator("button.matcher-intention-card")).toHaveCount(5);
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: `output/playwright/questionnaire-flow-${width}.png`, fullPage: true });
