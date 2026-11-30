@@ -1,3 +1,4 @@
+import { matchesIntention } from "@/lib/product-intentions";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getIntention, intentionCardImages, intentions } from "@/lib/intencoes";
@@ -32,12 +33,7 @@ export default async function IntentionPage({ params }: IntentionPageProps) {
   const previous = intentions[(index - 1 + intentions.length) % intentions.length];
   const next = intentions[(index + 1) % intentions.length];
   const productsResult = await getAllProducts().then((products) => ({ products, failed: false as const })).catch(() => ({ products: [], failed: true as const }));
-  const products = productsResult.products.filter((product) =>
-    product.attributes?.some((attribute) =>
-      (attribute.taxonomy === "pa_intencao-principal" || attribute.taxonomy === "pa_intencoes-secundarias") &&
-      attribute.terms.some((term) => term.slug === intention.slug),
-    ),
-  );
+  const products = productsResult.products.filter(product => matchesIntention(product, intention.slug));
 
   return (
     <div className="intentions-page container">
@@ -72,7 +68,7 @@ export default async function IntentionPage({ params }: IntentionPageProps) {
               {products.map((product) => <ProductCard key={product.id} product={product} intentionSlug={slug} />)}
             </div>
           ) : (
-            <div className="catalog-empty"><h3>Ainda não há produtos nesta intenção</h3><p>Explore as outras intenções para conhecer mais produtos.</p><Link href="/intencoes/" className="commerce-text-button">Ver outras intenções</Link></div>
+            <div className="catalog-empty"><h3>Nenhum produto encontrado</h3><p>Explore as outras intenções para conhecer mais produtos.</p><Link href="/intencoes/" className="commerce-text-button">Ver outras intenções</Link></div>
           )}
         </section>
         <nav className="intention-pager" aria-label="Explore outras intenções">

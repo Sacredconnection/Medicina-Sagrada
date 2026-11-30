@@ -1,3 +1,4 @@
+import { productIntentions } from "@/lib/product-intentions";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
@@ -35,8 +36,7 @@ export function ProductCard({ product, headingLevel = 2, intentionSlug }: Produc
   const productHref = `/product/${product.slug}/`;
   const rating = Number(product.average_rating);
   const hasReviews = product.review_count > 0 && Number.isFinite(rating) && rating > 0;
-  const primaryIntention = product.attributes?.find((attribute) => attribute.taxonomy === "pa_intencao-principal")?.terms[0];
-  const secondaryIntentions = product.attributes?.find((attribute) => attribute.taxonomy === "pa_intencoes-secundarias")?.terms ?? [];
+  const { primary: [primaryIntention], secondary: secondaryIntentions } = productIntentions(product);
   const displayedIntention = [primaryIntention, ...secondaryIntentions].find((term) => term?.slug === intentionSlug)
     ?? primaryIntention ?? secondaryIntentions[0];
   const Heading = headingLevel === 3 ? "h3" : "h2";

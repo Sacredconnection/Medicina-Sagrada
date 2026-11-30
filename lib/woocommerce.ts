@@ -1,3 +1,4 @@
+import { matchesIntention } from "@/lib/product-intentions";
 import { fetchAll, wooFetch, wooCollection } from "@/lib/api";
 import { sortOptions, type CatalogQuery } from "@/lib/catalog-query";
 import type { WooCategory, WooProduct } from "@/lib/types";
@@ -5,25 +6,38 @@ import { withPurchasePrice } from "@/lib/purchase-price";
 
 export async function getCatalog(query: CatalogQuery, categoryId?: number, page = query.page, tagId?: number) {
   const sort = sortOptions[query.sort];
-  const intentionFilters = query.intention ? [
-    { attribute: "pa_intencao-principal", slug: query.intention },
-    { attribute: "pa_intencoes-secundarias", slug: query.intention },
-  ] : [];
-  const attributeQuery = Object.fromEntries(intentionFilters.flatMap((filter, index) => [
-    [`attributes[${index}][attribute]`, filter.attribute],
-    [`attributes[${index}][slug]`, filter.slug],
-  ]));
-  const result = await wooCollection<WooProduct>("products", {
-    per_page: 12, page, search: query.q || undefined,
+  const pageSize = 12;
+  const filters = {
+    search: query.q || undefined,
     category: query.categories.length ? query.categories.join(",") : categoryId, category_operator: "in", orderby: sort.orderby, order: sort.order,
     tag: tagId,
     min_price: query.min, max_price: query.max,
     "stock_status[0]": query.stock ? "instock" : undefined,
     on_sale: query.sale ? true : undefined,
     catalog_visibility: query.q ? "search" : "catalog",
-    ...attributeQuery,
-    attribute_relation: query.intention ? "or" : undefined,
+  };
+  const loadPage = (pageNumber: number, perPage: number) => wooCollection<WooProduct>("products", {
+    ...filters, page: pageNumber, per_page: perPage,
   }, ["woocommerce", "products"]);
+
+  if (query.intention) {
+    // A Store API não oferece OR entre taxonomias distintas. Preserve a
+    // ordenação da loja e pagine só depois de conferir as duas intenções.
+    const matches: WooProduct[] = [];
+    let sourcePage = 1;
+    while (true) {
+      const batch = await loadPage(sourcePage, 100);
+      matches.push(...batch.data.filter(product => matchesIntention(product, query.intention)));
+      if (sourcePage >= batch.totalPages) break;
+      sourcePage++;
+    }
+    return {
+      data: matches.slice((page - 1) * pageSize, page * pageSize).map(withPurchasePrice),
+      total: matches.length, totalPages: Math.ceil(matches.length / pageSize),
+    };
+  }
+
+  const result = await loadPage(page, pageSize);
   return { ...result, data: result.data.map(withPurchasePrice) };
 }
 

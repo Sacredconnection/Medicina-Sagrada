@@ -1,3 +1,4 @@
+import { productIntentions } from "@/lib/product-intentions";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
@@ -55,8 +56,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const productName = canonicalizeEthnicityNames(plainText(product.name));
   const ethnicityTheme = getEthnicityTheme(product.categories);
   const primaryCategoryName = ethnicityTheme?.name ?? canonicalizeEthnicityNames(primaryCategory?.name ?? "Medicina Sagrada");
-  const primaryIntention = product.attributes?.find((attribute) => attribute.taxonomy === "pa_intencao-principal")?.terms[0];
-  const secondaryIntentions = product.attributes?.find((attribute) => attribute.taxonomy === "pa_intencoes-secundarias")?.terms ?? [];
+  const { primary: [primaryIntention], secondary: secondaryIntentions } = productIntentions(product);
   const [category, variants, reviews, related] = await Promise.all([
     primaryCategory ? getProductCategoryBySlug(primaryCategory.slug).catch(() => null) : null,
     getProductVariations(product),

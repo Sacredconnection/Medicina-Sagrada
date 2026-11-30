@@ -141,9 +141,12 @@ createServer(async (req, res) => {
     else if (params.has("tag") && params.get("tag") !== "700") result = [];
     if (params.get("search")) result = result.filter(p => p.name.toLowerCase().includes(params.get("search").toLowerCase()));
     const attributeFilters = [0, 1].filter(i => params.has(`attributes[${i}][attribute]`));
+    if (params.has("attribute_relation") && !["in", "and"].includes(params.get("attribute_relation"))) {
+      return send({ code: "rest_invalid_param", message: "attribute_relation inválido" }, 400);
+    }
     if (attributeFilters.length) result = result.filter(p => {
       const matches = attributeFilters.map(i => p.attributes?.some(a => a.taxonomy === params.get(`attributes[${i}][attribute]`) && a.terms.some(t => t.slug === params.get(`attributes[${i}][slug]`))));
-      return params.get("attribute_relation") === "or" ? matches.some(Boolean) : matches.every(Boolean);
+      return matches.every(Boolean);
     });
     if (params.get("category")) { const ids = params.get("category").split(",").map(Number); result = result.filter(p => p.categories.some(c => ids.includes(c.id) || ids.includes(c.parent))); }
     if (params.has("min_price")) result = result.filter(p => Number(p.prices.price) >= Number(params.get("min_price")));
