@@ -843,10 +843,6 @@ export function ProductMatcher({ products = [], introTitle, questionnaire = fals
                       Refazer escolha
                     </button>
                   </div>
-
-                  <p className="matcher-care-note">
-                    O rapé contém tabaco e nicotina.
-                  </p>
               </>
             </div>
           ) : null}
