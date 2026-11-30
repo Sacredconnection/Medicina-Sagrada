@@ -2,6 +2,9 @@ import type { Intention } from "@/lib/intencoes";
 
 export type RitualIntentionId =
   | "grounding"
+  | "focus"
+  | "energy"
+  | "prayer"
   | "strength"
   | "serenity"
   | "heart"
@@ -31,6 +34,27 @@ export type RitualRecommendation = {
 };
 
 export const ritualIntentions = [
+  {
+    id: "focus",
+    intentionSlug: "foco-e-clareza",
+    label: "Foco e clareza",
+    description: "Para reunir a atenção e organizar as ideias.",
+    image: "/assets/intentions/foco-e-clareza.webp",
+  },
+  {
+    id: "energy",
+    intentionSlug: "energia-e-renovacao",
+    label: "Energia e renovação",
+    description: "Para renovar o ânimo e iniciar novos ciclos.",
+    image: "/assets/intentions/energia-e-renovacao.webp",
+  },
+  {
+    id: "prayer",
+    intentionSlug: "oracao-e-cerimonia",
+    label: "Oração e cerimônia",
+    description: "Para acompanhar a oração e a prática espiritual.",
+    image: "/assets/intentions/oracao-e-cerimonia.webp",
+  },
   {
     id: "grounding",
     intentionSlug: "aterramento-e-presenca",
@@ -107,6 +131,84 @@ const practitionerDose =
   "Use a menor porção compatível com sua prática; intensidade não substitui presença.";
 
 export const ritualsData: Record<RitualKey, RitualRecommendation> = {
+  "focus:beginner": {
+    titulo: "Ritual de Foco e clareza",
+    descricao: "Para reunir a atenção e organizar as ideias.",
+    produtoPrincipal: {
+      candidatos: [
+        { slug: "rape-xamanico-sem-tabaco-menta", perfil: "Menta sem tabaco." },
+        { slug: "rape-huni-kuin-capemba", perfil: "Capemba e Sabiá." },
+      ],
+      dosagemSugerida: beginnerDose,
+    },
+    aplicador: beginnerApplicator,
+    preco: "soma-dos-produtos-ao-vivo",
+  },
+  "focus:practitioner": {
+    titulo: "Ritual de Foco e clareza",
+    descricao: "Para reunir a atenção e organizar as ideias.",
+    produtoPrincipal: {
+      candidatos: [
+        { slug: "rape-kuntanawa-tete-pawa", perfil: "Preparação com Kawa Xinã e Kumã." },
+        { slug: "rape-xamanico-dourado", perfil: "Pixuri, eucalipto e caneleiro." },
+      ],
+      dosagemSugerida: practitionerDose,
+    },
+    aplicador: practitionerApplicator,
+    preco: "soma-dos-produtos-ao-vivo",
+  },
+  "energy:beginner": {
+    titulo: "Ritual de Energia e renovação",
+    descricao: "Para renovar o ânimo e iniciar novos ciclos.",
+    produtoPrincipal: {
+      candidatos: [
+        { slug: "huni-kuin-murici", perfil: "Murici e tabaco de corda." },
+        { slug: "yawanawa-esperanza", perfil: "Tsunu e tabaco de corda." },
+      ],
+      dosagemSugerida: beginnerDose,
+    },
+    aplicador: beginnerApplicator,
+    preco: "soma-dos-produtos-ao-vivo",
+  },
+  "energy:practitioner": {
+    titulo: "Ritual de Energia e renovação",
+    descricao: "Para renovar o ânimo e iniciar novos ciclos.",
+    produtoPrincipal: {
+      candidatos: [
+        { slug: "puyanawa-pixuri", perfil: "Pixuri, Murici e Mói." },
+        { slug: "yawanawa-mulateiro", perfil: "Mulateiro e tabaco de corda." },
+      ],
+      dosagemSugerida: practitionerDose,
+    },
+    aplicador: practitionerApplicator,
+    preco: "soma-dos-produtos-ao-vivo",
+  },
+  "prayer:beginner": {
+    titulo: "Ritual de Oração e cerimônia",
+    descricao: "Para acompanhar a oração e a prática espiritual.",
+    produtoPrincipal: {
+      candidatos: [
+        { slug: "caboclo-rosas-brancas", perfil: "Preparação floral com rosas-brancas e Tsunu." },
+        { slug: "rape-shawadawa-relax", perfil: "Tsunu e Catinga-de-mulata." },
+      ],
+      dosagemSugerida: beginnerDose,
+    },
+    aplicador: beginnerApplicator,
+    preco: "soma-dos-produtos-ao-vivo",
+  },
+  "prayer:practitioner": {
+    titulo: "Ritual de Oração e cerimônia",
+    descricao: "Para acompanhar a oração e a prática espiritual.",
+    produtoPrincipal: {
+      candidatos: [
+        { slug: "rape-xamanico-espiritual", perfil: "Bobinsana e Cumaru Trevo." },
+        { slug: "rape-nukini-limpeza-astral", perfil: "Lourinho, Sanu e Sabiá." },
+      ],
+      dosagemSugerida: practitionerDose,
+    },
+    aplicador: practitionerApplicator,
+    preco: "soma-dos-produtos-ao-vivo",
+  },
   "grounding:beginner": {
     titulo: "Ritual de Aterramento e presença",
     descricao:

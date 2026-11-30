@@ -40,7 +40,6 @@ const introImageKeys = {
   "coracao-e-conexao": "heart",
 } as const;
 
-// Perfis guiados e temas editoriais compartilham nomes, mas têm caminhos distintos.
 const intentionOptions = intentions.map((intention) => {
   const ritual = ritualIntentions.find((option) => option.intentionSlug === intention.slug);
   return {
@@ -310,7 +309,7 @@ export function ProductMatcher({ products = [], introTitle, questionnaire = fals
     energy: "",
     prayer: "",
   });
-  const [step, setStep] = useState<FinderStep>(questionnaire ? "experience" : "intro");
+  const [step, setStep] = useState<FinderStep>(questionnaire ? "intention" : "intro");
   const [direction, setDirection] = useState(1);
   const [intention, setIntention] = useState<RitualIntentionId | null>(null);
   const [experience, setExperience] = useState<RitualExperienceId | null>(null);
@@ -376,7 +375,7 @@ export function ProductMatcher({ products = [], introTitle, questionnaire = fals
     setResultState("idle");
     setSelectedVariationId(null);
     setSelectedApplicatorVariationId(null);
-    goToStep(questionnaire ? "experience" : "intention");
+    goToStep("intention");
   };
 
   const primaryNeedsWeight = primaryProduct?.type === "variable";
@@ -413,7 +412,6 @@ export function ProductMatcher({ products = [], introTitle, questionnaire = fals
     (primaryNeedsWeight && selectedVariationId && !selectedVariation) ||
     (applicatorNeedsVariation && selectedApplicatorVariationId && !selectedApplicatorVariation),
   );
-
   const stageVariants = useMemo<Variants>(
     () => ({
       enter: (travelDirection: number) => ({
@@ -670,7 +668,7 @@ export function ProductMatcher({ products = [], introTitle, questionnaire = fals
                   const ritualId = option.ritualId;
 
                   if (!ritualId) {
-                    return <Link className="matcher-intention-card" key={option.slug} href={`/intencoes/${option.slug}/`} style={cardStyle}>{cardContent}</Link>;
+                    return null;
                   }
 
                   return (
@@ -679,7 +677,7 @@ export function ProductMatcher({ products = [], introTitle, questionnaire = fals
                       key={option.slug}
                       onClick={() => {
                         setIntention(ritualId);
-                        goToStep(experience ? "result" : "experience");
+                        goToStep("experience");
                       }}
                       style={cardStyle}
                       type="button"
@@ -711,7 +709,7 @@ export function ProductMatcher({ products = [], introTitle, questionnaire = fals
                       setSelectedVariationId(null);
                       setSelectedApplicatorVariationId(null);
                       setExperience(option.id);
-                      goToStep(intention ? "result" : "intention");
+                      goToStep("result");
                     }}
                     type="button"
                   >
@@ -730,7 +728,7 @@ export function ProductMatcher({ products = [], introTitle, questionnaire = fals
                 onClick={() => goToStep("intention")}
                 type="button"
               >
-                {intention ? "Voltar e mudar a intenção" : "Escolher a intenção primeiro"}
+                Voltar e mudar a intenção
               </button>
             </div>
           ) : null}
@@ -826,7 +824,7 @@ export function ProductMatcher({ products = [], introTitle, questionnaire = fals
                         </button>
                       ) : null}
                     </div>
-                    <p className="matcher-cart-note" id="ritual-cart-note">
+                    <p className={missingSelection && !awaitingPrice ? "matcher-cart-note matcher-selection-note" : "matcher-cart-note"} id="ritual-cart-note">
                       {awaitingPrice
                         ? "Sua escolha foi mantida. Tente confirmar novamente no peso ou modelo selecionado."
                         : missingSelection
