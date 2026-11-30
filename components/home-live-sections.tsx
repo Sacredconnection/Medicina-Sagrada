@@ -4,6 +4,7 @@ import { HomeKitsSection } from "@/components/home-kit-grid";
 import { HomeYoutubeSection } from "@/components/home-youtube-section";
 import { ProductMatcher } from "@/components/product-matcher";
 import { getHomeKitBanners } from "@/lib/home-content";
+import { fetchAll } from "@/lib/api";
 import { getProducts, getProductCategoryBySlug, getProductsBySlugs } from "@/lib/woocommerce";
 import { getYouTubeVideos } from "@/lib/youtube";
 import { toRitualCatalog } from "@/lib/ritual-catalog";
@@ -29,9 +30,9 @@ export async function RitualJourney({ productPage = false }: { productPage?: boo
 export async function HomeKits() {
   const category = await getProductCategoryBySlug("kits").catch(() => null);
   if (!category) return null;
-  const products = await getProducts({ categoryId: category.id, perPage: 12 }).catch(() => []);
-  if (!products.length) return null;
-  return <HomeKitsSection banners={getHomeKitBanners(products)} />;
+  const products = await fetchAll(page => getProducts({ categoryId: category.id, page, perPage: 100 })).catch(() => []);
+  const banners = getHomeKitBanners(products);
+  return banners.length ? <HomeKitsSection banners={banners} /> : null;
 }
 
 export async function HomeVideos() {

@@ -17,6 +17,13 @@ const categories = [
   { id: 10, name: "Artesanato", slug: "artesanato", parent: 0, count: 14, description: "", image: null, permalink: "http://127.0.0.1:4010/product-category/artesanato/" },
   { id: 11, name: "Colares", slug: "colares", parent: 10, count: 12, description: "", image: null, permalink: "http://127.0.0.1:4010/product-category/artesanato/colares/" },
 ];
+if (process.env.HOME_KITS_FIXTURE === "1") {
+  const kits = { id: 12, name: "Kits", slug: "kits", parent: 0, count: 7, description: "", image: null, permalink: "http://127.0.0.1:4010/product-category/kits/" };
+  categories.push(kits);
+  for (let i = 1; i <= 7; i++) {
+    products.push(product(700 + i, `Kit ${i}`, `kit-${i}`, 3000, { categories: [kits], images: [{ id: i, src: "/assets/home/kits/medicina-sagrada-kit-4-elementos.webp", alt: `Kit ${i}` }] }));
+  }
+}
 if (process.env.RITUAL_CATALOG_FIXTURE === "1") {
   products.push(
     product(500, "Rapé de teste", "huni-kuin-murici", 3900, { type: "variable", variations: [{ id: 501, attributes: [{ name: "Peso", value: "10g" }] }] }),

@@ -1,53 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { HomeKitBanner } from "@/lib/home-content";
 import { ResponsiveSurfaceImage } from "@/components/responsive-surface-image";
 
 const HOME_KIT_LIMIT = 3;
 const PREVIOUS_KITS_KEY = "medicina-sagrada:home-kits";
 
-const subscribe = (onStoreChange: () => void) => {
-  const timeoutId = window.setTimeout(onStoreChange, 0);
-  return () => window.clearTimeout(timeoutId);
-};
-
-const shuffleKits = (banners: readonly HomeKitBanner[]) => {
-  const shuffled = [...banners];
-
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const randomIndex = Math.floor(Math.random() * (index + 1));
-    [shuffled[index], shuffled[randomIndex]] = [
-      shuffled[randomIndex],
-      shuffled[index],
-    ];
+function selectKitKeys(keys: string[], history: string[]) {
+  const unseen = keys.filter(key => !history.includes(key));
+  for (let i = unseen.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [unseen[i], unseen[j]] = [unseen[j], unseen[i]];
   }
 
-  return shuffled;
-};
-
-const selectKits = (banners: readonly HomeKitBanner[], previousKeys: string[]) => {
-  const selection = shuffleKits(banners).slice(0, HOME_KIT_LIMIT);
-  const previousSet = new Set(previousKeys);
-  const repeatsPreviousSet =
-    selection.length === previousKeys.length &&
-    selection.every(({ key }) => previousSet.has(key));
-
-  if (repeatsPreviousSet && banners.length > HOME_KIT_LIMIT) {
-    const replacement = banners.find(({ key }) => !previousSet.has(key));
-    if (replacement) selection[selection.length - 1] = replacement;
-  } else if (
-    repeatsPreviousSet &&
-    selection.length > 1 &&
-    selection.every(({ key }, index) => key === previousKeys[index])
-  ) {
-    selection.push(selection.shift() as HomeKitBanner);
+  // Use new kits first, then the least recently displayed ones.
+  const seen = history.filter(key => keys.includes(key));
+  const next = [...unseen, ...seen].slice(0, HOME_KIT_LIMIT);
+  if (keys.length <= HOME_KIT_LIMIT && next.length > 1 && next.every((key, index) => key === history[index])) {
+    return [...next.slice(1), next[0]];
   }
-
-  return selection;
-};
-
+  return next;
+}
 const readPreviousKitKeys = () => {
   if (typeof window === "undefined") return [];
 
@@ -65,16 +40,6 @@ const readPreviousKitKeys = () => {
   }
 };
 
-const createKitSelection = (banners: readonly HomeKitBanner[]) => {
-  const serverSelection = banners.slice(0, HOME_KIT_LIMIT);
-  const browserSelection = selectKits(banners, readPreviousKitKeys());
-
-  return {
-    getServerSnapshot: () => serverSelection,
-    getSnapshot: () => browserSelection,
-  };
-};
-
 const KIT_BACKGROUND_PATHS = {
   desktop: "/assets/home/kits/background/medicina-sagrada-kits-background-desktop.webp",
   mobile: "/assets/home/kits/background/medicina-sagrada-kits-background-mobile.webp",
@@ -83,24 +48,34 @@ const KIT_BACKGROUND_PATHS = {
 type KitBackgroundVariant = keyof typeof KIT_BACKGROUND_PATHS;
 
 function HomeKitGrid({ banners }: { banners: readonly HomeKitBanner[] }) {
-  const selection = useMemo(() => createKitSelection(banners), [banners]);
-  const visibleBanners = useSyncExternalStore(
-    subscribe,
-    selection.getSnapshot,
-    selection.getServerSnapshot,
-  );
-
+  const pool = JSON.stringify(banners.map(banner => banner.key));
+  const [selection, setSelection] = useState<string[]>([]);
   useEffect(() => {
-    try {
-      window.localStorage.setItem(
-        PREVIOUS_KITS_KEY,
-        JSON.stringify(visibleBanners.map(({ key }) => key)),
-      );
-    } catch {
-      // A rotaÃ§Ã£o continua funcionando quando o armazenamento estÃ¡ indisponÃ­vel.
-    }
-  }, [visibleBanners]);
+    const keys: string[] = JSON.parse(pool);
+    const rotate = () => {
+      const history = readPreviousKitKeys();
+      const next = selectKitKeys(keys, history);
+      setSelection(next);
+      try {
+        const older = history.filter(key => keys.includes(key) && !next.includes(key));
+        window.localStorage.setItem(PREVIOUS_KITS_KEY, JSON.stringify([...older, ...next]));
+      } catch {
+        // The current selection still works without persistent storage.
+      }
+    };
+    const frame = window.requestAnimationFrame(rotate);
+    const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) rotate(); };
+    window.addEventListener("pageshow", onPageShow);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("pageshow", onPageShow);
+    };
+  }, [pool]);
 
+  const byKey = new Map(banners.map(banner => [banner.key, banner]));
+  const visibleBanners = selection.length
+    ? selection.flatMap(key => byKey.get(key) ?? [])
+    : banners.slice(0, HOME_KIT_LIMIT);
   return (
     <div className="kits-grid">
       {visibleBanners.map((banner) => (
