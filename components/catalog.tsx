@@ -37,7 +37,7 @@ export async function Catalog({ query: inputQuery, basePath, categoryId, tagId, 
       {query.intention ? <div className="catalog-active-filters" aria-label="Filtros de intenção aplicados" role="group">
         <Link scroll={false} href={`${basePath}?${catalogSearch({ ...query, intention: "" })}`}>Intenção: {getIntention(query.intention)?.name} ×</Link>
       </div> : null}
-      <div className="catalog-toolbar"><p>{result.total} {result.total === 1 ? "produto encontrado" : "produtos encontrados"}{result.data.length ? ` · ${((page - 1) * 12) + 1}–${((page - 1) * 12) + result.data.length}` : ""}</p><CatalogSort key={params.toString()} value={query.sort} /></div>
+      <div className="catalog-toolbar"><p role="status" aria-atomic="true">{result.total} {result.total === 1 ? "produto encontrado" : "produtos encontrados"}{result.data.length ? ` · ${((page - 1) * 12) + 1}–${((page - 1) * 12) + result.data.length}` : ""}</p><CatalogSort value={query.sort} /></div>
       {query.invalidPrice ? <p className="commerce-error" role="alert">Informe preços válidos, com o mínimo menor ou igual ao máximo. O filtro de preço não foi aplicado.</p> : null}
       {hasActiveFilters ? <div className="catalog-active-filters" aria-label="Filtros aplicados" role="group">
       {query.categories.map(id => {

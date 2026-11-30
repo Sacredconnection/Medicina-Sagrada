@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Form from "next/form";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { catalogSearch, sortOptions, type CatalogQuery } from "@/lib/catalog-query";
 import type { WooCategory } from "@/lib/types";
 import { pathnameFromUrl } from "@/lib/url";
@@ -11,10 +11,22 @@ import { intentions } from "@/lib/intencoes";
 
 export function CatalogFilters({ query, categories, basePath, categoryId }: { query: CatalogQuery; categories: WooCategory[]; basePath: string; categoryId?: number }) {
   const [open, setOpen] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const appliedSearch = catalogSearch(query).toString();
+  useLayoutEffect(() => {
+    const form = formRef.current;
+    if (!form) return;
+    // Restore the applied filters on history navigation without replacing focused controls.
+    form.reset();
+    const intention = form.elements.namedItem("intencao");
+    const sort = form.elements.namedItem("ordem");
+    if (intention instanceof HTMLSelectElement) intention.value = query.intention;
+    if (sort instanceof HTMLSelectElement) sort.value = query.sort;
+  }, [appliedSearch, query.invalidPrice, query.intention, query.sort]);
   return <aside className="catalog-sidebar" aria-label="Filtros do catálogo">
     <noscript><style>{".catalog-filter-fields{display:block!important}.catalog-filter-toggle{display:none!important}"}</style></noscript>
     <button className="catalog-filter-toggle commerce-button" aria-expanded={open} aria-controls="catalog-filter-fields" onClick={() => setOpen(!open)}>Filtros {open ? "−" : "+"}</button>
-    <Form key={catalogSearch(query).toString()} id="catalog-filter-form" action={basePath} scroll={false} className="catalog-filter-fields" data-open={open} onChange={event => {
+    <Form ref={formRef} id="catalog-filter-form" action={basePath} scroll={false} className="catalog-filter-fields" data-open={open} onChange={event => {
       const field = event.target;
       if (field instanceof HTMLSelectElement || (field instanceof HTMLInputElement && field.type === "checkbox")) {
         event.currentTarget.requestSubmit();
