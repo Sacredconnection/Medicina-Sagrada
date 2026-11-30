@@ -75,6 +75,14 @@ export function buildCategoryEditorial(html: string) {
       node.attribs.class = `${node.attribs.class ?? ""} category-editorial-media`.trim();
     }
     let block = getOuterHTML(node, { encodeEntities: false });
+    if (node.name === "p" && items.at(-1)?.label === "Compras internacionais" &&
+      findAll(el => el.name === "a" && textContent(el).trim() === "Sacred Connection", node.children).length) {
+      block = `<div class="international-partner">
+        <img src="/assets/partners/sacred-connection-logo.svg" alt="Sacred Connection" width="200" height="72" loading="lazy">
+        <div><p>Nos Estados Unidos, você encontra nossos rapés na <strong>Sacred Connection</strong>, nossa loja parceira.</p>
+        <a href="https://sacred-snuff.com/product-category/sacred-snuff-rape/">Ver rapés na Sacred Connection</a></div>
+      </div>`;
+    }
     if (/^(img|picture)$/.test(node.name)) block = `<figure class="category-editorial-media">${block}</figure>`;
     sections.at(-1)!.push(block);
   }
