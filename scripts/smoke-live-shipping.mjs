@@ -15,7 +15,7 @@ try {
   const addedData = await added.json();
   assert.equal(added.status(), 200, addedData.error);
   await page.getByRole("dialog", { name: /Minha sacola/ }).waitFor();
-  await page.getByRole("button", { name: "Continuar comprando" }).click();
+  await page.getByRole("button", { name: "Fechar sacola" }).click();
   const beforeResponse = await context.request.get(`${origin}/api/cart/`);
   assert.ok(beforeResponse.ok());
   const before = (await beforeResponse.json()).cart;

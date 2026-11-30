@@ -25,7 +25,8 @@ for (const width of [1280, 390]) {
     await expect(drawer).toContainText("Quantidade: 2");
     await page.getByRole("button", { name: "Remover Colar de sementes" }).click();
     await expect(drawer).toContainText("Sua sacola está vazia");
-    await page.getByRole("button", { name: "Continuar comprando" }).click();
+    await drawer.getByRole("link", { name: "Continuar comprando" }).click();
+    await expect(page).toHaveURL("/");
     await expect(drawer).not.toBeVisible();
     if (width === 1280) {
       await page.getByRole("link", { name: "Sacola, 0 itens", exact: true }).click();

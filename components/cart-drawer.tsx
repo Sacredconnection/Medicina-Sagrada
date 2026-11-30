@@ -66,7 +66,7 @@ export function CartDrawer({ open, onClose, trigger }: { open: boolean; onClose:
         <button className="commerce-button" disabled={busy || loading || cart.errors.length > 0} onClick={() => void checkout()}>{busy ? "Aguarde…" : "Continuar para pagamento →"}</button>
         <Link className="cart-drawer-cart-link" href="/cart/" onClick={onClose}>Ver minha sacola</Link>
       </> : null}
-      <button className="commerce-text-button" onClick={onClose}>Continuar comprando</button>
+      <Link className="commerce-text-button" href="/" onClick={onClose}>Continuar comprando</Link>
     </footer>
   </dialog>;
 }

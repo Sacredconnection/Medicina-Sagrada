@@ -2840,3 +2840,4 @@ strong, b { font-weight: var(--weight-bold); }
 .matcher-cover { z-index: -2; }
 .matcher-section-intro::before { position: absolute; z-index: -1; inset: 0; content: ""; pointer-events: none; background: color-mix(in srgb, var(--forest-800) 88%, transparent); }
 @media (max-width: 600px) { .matcher-cover img { object-position: 32% center; } }
+.cart-drawer-footer > .commerce-text-button { display: grid; place-items: center; }

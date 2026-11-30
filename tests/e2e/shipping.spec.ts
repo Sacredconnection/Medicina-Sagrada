@@ -4,7 +4,7 @@ test("calcula com quantidade e mantém a sacola intacta, sem propagar cookies", 
   await page.goto("/product/colar-de-sementes/");
   await page.getByRole("button", { name: "Adicionar à sacola" }).click();
   await expect(page.getByRole("dialog", { name: /Minha sacola/ })).toBeVisible();
-  await page.getByRole("button", { name: "Continuar comprando" }).click();
+  await page.getByRole("button", { name: "Fechar sacola" }).click();
   const before = await (await page.request.get("/api/cart/")).json();
   await page.locator("details.product-delivery > summary").click();
   await page.getByLabel("CEP de entrega").fill("01310100");
