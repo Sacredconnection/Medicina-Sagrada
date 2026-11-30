@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AboutContactSection } from "@/components/about-contact-section";
+import { AboutVideo } from "@/components/about-video";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ContactPage } from "@/components/contact-page";
 import { JsonLd } from "@/components/json-ld";
@@ -8,7 +9,7 @@ import { PrivacyPage } from "@/components/privacy-page";
 import { RichText } from "@/components/rich-text";
 import { ReturnsPage } from "@/components/returns-page";
 import { WholesalePage } from "@/components/wholesale-page";
-import { articleShortcodeMediaIds, plainText, prepareArticleHtml } from "@/lib/html";
+import { aboutPageProse, articleShortcodeMediaIds, plainText, prepareArticleHtml } from "@/lib/html";
 import { BlogArticle } from "@/components/blog-article";
 import { articleCtas, contextualizeArticleCta } from "@/lib/article-cta";
 import { breadcrumbSchema, editorialSchema, metadataForContent } from "@/lib/seo";
@@ -158,7 +159,8 @@ export default async function ContentPage({ params }: ContentPageProps) {
       <Breadcrumbs items={breadcrumbItems} />
       {isPost ? <BlogArticle content={content} html={articleHtml} /> : <>
         <header className="article-header"><h1>{title}</h1></header>
-        <RichText className={isAboutPage ? "about-content" : ""} html={articleHtml} />
+        <RichText className={isAboutPage ? "about-content" : ""} html={isAboutPage ? aboutPageProse(articleHtml) : articleHtml} />
+        {isAboutPage && <AboutVideo />}
       </>}
       {isAboutPage ? <AboutContactSection /> : null}
       <JsonLd data={[articleSchema(content, pathname), breadcrumbSchema(breadcrumbs)]} />

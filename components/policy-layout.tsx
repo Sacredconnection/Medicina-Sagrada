@@ -1,3 +1,6 @@
+"use client";
+
+import { useActiveHeading } from "./use-active-heading";
 import type { ReactNode } from "react";
 
 export type PolicySection = {
@@ -15,15 +18,17 @@ type PolicyLayoutProps = {
 
 function PolicyNavigation({
   sections,
+  activeId,
   mobile = false,
 }: {
   sections: readonly PolicySection[];
+  activeId: string;
   mobile?: boolean;
 }) {
   return (
     <nav aria-label={mobile ? "Seções deste documento no celular" : "Seções deste documento"}>
       {sections.map((section) => (
-        <a href={`#${section.id}`} key={section.id}>
+        <a aria-current={activeId === section.id ? "location" : undefined} href={`#${section.id}`} key={section.id}>
           {section.label}
         </a>
       ))}
@@ -32,6 +37,7 @@ function PolicyNavigation({
 }
 
 export function PolicyLayout({ title, intro, note, sections, children }: PolicyLayoutProps) {
+  const [activeId] = useActiveHeading(sections);
   return (
     <>
       <header className="policy-hero">
@@ -45,12 +51,12 @@ export function PolicyLayout({ title, intro, note, sections, children }: PolicyL
       <div className="policy-layout">
         <aside className="policy-index">
           <h2>Neste documento</h2>
-          <PolicyNavigation sections={sections} />
+          <PolicyNavigation activeId={activeId} sections={sections} />
         </aside>
 
         <details className="policy-index-mobile">
           <summary>Neste documento</summary>
-          <PolicyNavigation sections={sections} mobile />
+          <PolicyNavigation activeId={activeId} sections={sections} mobile />
         </details>
 
         {children}

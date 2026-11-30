@@ -1915,6 +1915,13 @@ strong, b { font-weight: var(--weight-bold); }
   line-height: 1.35;
 }
 .policy-index-mobile { display: none; }
+:is(.policy-index, .policy-index-mobile) a[aria-current="location"] {
+  padding-inline: .85rem;
+  background: var(--paper-deep);
+  box-shadow: inset 3px 0 var(--forest-800);
+  color: var(--forest-800);
+  font-weight: var(--weight-bold);
+}
 @media (hover: hover) {
   .policy-index a:hover { color: var(--brand-text); }
 }
@@ -2194,18 +2201,20 @@ strong, b { font-weight: var(--weight-bold); }
 }
 .about-content > p:first-child { color: var(--forest-950); font-size: clamp(1.2rem, 1.65vw, 1.45rem); line-height: 1.55; }
 .about-content > p strong { color: var(--forest-650); font-weight: var(--weight-extrabold); }
-.about-content > .video-container {
+.about-video { width: min(100%, 62rem); margin: var(--section-space-compact) auto 0; }
+.about-video figcaption { margin-top: .65rem; text-align: right; text-decoration: underline; }
+.about-video-frame {
   overflow: hidden;
-  width: min(100%, 62rem);
-  margin-top: clamp(1rem, 2vw, 1.75rem);
-  margin-inline: auto;
+  aspect-ratio: 16 / 9;
   border-radius: var(--radius);
   background: var(--forest-950);
   box-shadow: 0 1.5rem 3.5rem rgba(11, 38, 29, 0.16);
   grid-column: 1 / -1;
   line-height: 0;
 }
-.about-content > .video-container iframe { display: block; }
+.about-video-frame :is(button, iframe) { display: grid; width: 100%; height: 100%; border: 0; place-items: center; }
+.about-video-frame button { background: center / cover url("/assets/quem-somos-video.jpg"); cursor: pointer; }
+.about-video-frame button:focus-visible { outline-offset: -4px; }
 .about-connect {
   display: grid;
   overflow: hidden;

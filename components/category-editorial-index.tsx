@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+
+import { useActiveHeading } from "./use-active-heading";
 
 type EditorialIndexItem = {
   id: string;
@@ -14,44 +16,8 @@ export function CategoryEditorialIndex({
   items: EditorialIndexItem[];
   categoryName: string;
 }) {
-  const [activeId, setActiveId] = useState(items[0]?.id ?? "");
   const navRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const headings = items
-      .map((item) => document.getElementById(item.id))
-      .filter((heading): heading is HTMLElement => Boolean(heading));
-
-    if (!headings.length) return;
-
-    let frame = 0;
-    const updateActiveHeading = () => {
-      frame = 0;
-      const stickyTop = Number.parseFloat(getComputedStyle(navRef.current ?? headings[0]).top) || 0;
-      const activationLine = stickyTop + 24;
-      let nextActiveId = headings[0].id;
-
-      for (const heading of headings) {
-        if (heading.getBoundingClientRect().top <= activationLine) nextActiveId = heading.id;
-        else break;
-      }
-
-      setActiveId((currentId) => currentId === nextActiveId ? currentId : nextActiveId);
-    };
-    const scheduleUpdate = () => {
-      if (!frame) frame = window.requestAnimationFrame(updateActiveHeading);
-    };
-
-    updateActiveHeading();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
-
-    return () => {
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, [items]);
+  const [activeId, setActiveId] = useActiveHeading(items, navRef);
 
   useEffect(() => {
     const activeLink = navRef.current?.querySelector<HTMLElement>(`a[href="#${CSS.escape(activeId)}"]`);

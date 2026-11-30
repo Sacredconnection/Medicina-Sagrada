@@ -143,6 +143,14 @@ const localizeArticleUrl = (value: string) => {
   return value;
 };
 
+export function aboutPageProse(html: string) {
+  const document = parseDocument(html);
+  for (const container of findAll(el => el.attribs.class?.split(/\s+/).includes("video-container") === true, document.children)) {
+    if (findAll(el => el.name === "iframe", container.children).length) removeElement(container);
+  }
+  return getOuterHTML(document);
+}
+
 const youtubeEmbedUrl = (value: string) => {
   try {
     const url = new URL(value);
