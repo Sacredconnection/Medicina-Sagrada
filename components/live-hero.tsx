@@ -49,14 +49,8 @@ export function LiveHero({ slides }: LiveHeroProps) {
   const [reduceMotion, setReduceMotion] = useState(false);
   const [currentImages, setCurrentImages] = useState<HeroImages[]>(() =>
     slides.map((slide) => ({
-      desktop:
-        process.env.NODE_ENV === "development" && slide.fallbackDesktopImage
-          ? slide.fallbackDesktopImage
-          : slide.desktopImage,
-      mobile:
-        process.env.NODE_ENV === "development" && slide.fallbackMobileImage
-          ? slide.fallbackMobileImage
-          : slide.mobileImage,
+      desktop: slide.desktopImage,
+      mobile: slide.mobileImage,
     })),
   );
   const currentVersions = useRef<Record<string, string>>({});
