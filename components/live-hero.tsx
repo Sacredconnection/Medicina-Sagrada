@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { CSSProperties, PointerEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { ResponsiveSurfaceImage } from "@/components/responsive-surface-image";
 
@@ -28,8 +28,9 @@ type HeroImages = {
 };
 
 const AUTOPLAY_DELAY = 7000;
+const SWIPE_DISTANCE = 48;
 // Ajuste aqui a quantidade de poeira; no mobile mostramos uma a cada duas.
-const DUST_PARTICLE_COUNT = 156;
+const DUST_PARTICLE_COUNT = 234;
 // Posições determinísticas espalhadas pelo banner, sem repetir os pontos de origem.
 const dustParticles = Array.from({ length: DUST_PARTICLE_COUNT }, (_, index) => ({
   "--dust-x": `${((((index + 1) * 0.7548776662466927) % 1) * 100).toFixed(3)}%`,
@@ -59,6 +60,31 @@ export function LiveHero({ slides }: LiveHeroProps) {
     })),
   );
   const currentVersions = useRef<Record<string, string>>({});
+  const dragStart = useRef<{ x: number; y: number } | null>(null);
+  const suppressClick = useRef(false);
+
+  function startDrag(event: PointerEvent<HTMLDivElement>) {
+    suppressClick.current = false;
+    if (slides.length < 2 || event.pointerType !== "mouse" || event.button !== 0) return;
+
+    dragStart.current = { x: event.clientX, y: event.clientY };
+    // Capturar no alvo original preserva o clique simples no link do banner.
+    (event.target as Element).setPointerCapture(event.pointerId);
+  }
+
+  function finishDrag(event: PointerEvent<HTMLDivElement>) {
+    const start = dragStart.current;
+    if (!start || event.pointerType !== "mouse") return;
+    dragStart.current = null;
+
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    suppressClick.current = Math.max(Math.abs(dx), Math.abs(dy)) > 8;
+    if (Math.abs(dx) < SWIPE_DISTANCE || Math.abs(dx) <= Math.abs(dy)) return;
+
+    const direction = dx < 0 ? 1 : -1;
+    setActiveSlide((index) => (index + direction + slides.length) % slides.length);
+  }
 
   useEffect(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -74,7 +100,7 @@ export function LiveHero({ slides }: LiveHeroProps) {
     if (reduceMotion || isPaused || isAutoplayStopped || slides.length < 2) return;
 
     const interval = window.setInterval(() => {
-      if (document.hidden) return;
+      if (document.hidden || dragStart.current) return;
       setActiveSlide((index) => (index + 1) % slides.length);
     }, AUTOPLAY_DELAY);
 
@@ -150,6 +176,7 @@ export function LiveHero({ slides }: LiveHeroProps) {
       aria-label="Destaques da Medicina Sagrada"
       aria-roledescription="carrossel"
       className="home-hero"
+      data-draggable={slides.length > 1 || undefined}
       data-dust-paused={isAutoplayStopped || undefined}
       onBlurCapture={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
@@ -169,6 +196,17 @@ export function LiveHero({ slides }: LiveHeroProps) {
             className={`home-hero-slide${isActive ? " is-active" : ""}`}
             inert={isActive ? undefined : true}
             key={slide.id}
+            onPointerDown={startDrag}
+            onPointerUp={finishDrag}
+            onLostPointerCapture={() => { dragStart.current = null; }}
+            onDragStart={(event) => { if (dragStart.current) event.preventDefault(); }}
+            onClickCapture={(event) => {
+              if (event.detail > 0 && suppressClick.current) {
+                event.preventDefault();
+                event.stopPropagation();
+                suppressClick.current = false;
+              }
+            }}
           >
             <ResponsiveSurfaceImage key={`${images.desktop}:${images.mobile}`} src={images.desktop} mobileSrc={images.mobile} fallbackSrc={slide.fallbackDesktopImage} fallbackMobileSrc={slide.fallbackMobileImage} eager={isActive} />
             <div aria-hidden="true" className="hero-dust">
