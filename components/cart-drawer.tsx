@@ -37,26 +37,37 @@ export function CartDrawer({ open, onClose, trigger }: { open: boolean; onClose:
     const bounds = event.currentTarget.getBoundingClientRect();
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onClose();
   }}>
-    <header className="cart-drawer-heading"><div><p className="eyebrow">Sua escolha</p><h2 id="cart-drawer-title">Minha sacola <small>({cart?.items_count ?? 0})</small></h2></div><button type="button" className="cart-drawer-close" aria-label="Fechar sacola" onClick={onClose}>×</button></header>
+    <header className="cart-drawer-heading"><h2 id="cart-drawer-title">Minha sacola <small>({cart?.items_count ?? 0})</small></h2><button type="button" className="cart-drawer-close" aria-label="Fechar sacola" onClick={onClose}>×</button></header>
     <div className="cart-drawer-items" aria-busy={busy || loading}>
       {error ? <div className="commerce-error" role="alert"><p>{error}</p><button className="commerce-text-button" disabled={busy || loading} onClick={() => void refresh()}>Atualizar sacola</button></div> : null}
       {loading && !cart ? <p>Carregando sua sacola…</p> : null}
       <CartUndo />
       {cart?.items.length === 0 ? <p>Sua sacola está vazia. Continue explorando a loja.</p> : null}
-      {cart?.items.map(item => <article className="cart-drawer-item" key={item.key}>
-        {item.images[0] ? <Image src={item.images[0].thumbnail || item.images[0].src} alt="" width={88} height={88} /> : <span />}
-        <div className="cart-drawer-item-details"><div className="cart-drawer-item-info"><h3><Link href={pathnameFromUrl(item.permalink)} onClick={onClose}>{plainText(item.name)}</Link></h3>
-          {item.variation.length ? <p>{item.variation.map(option => `${plainText(option.attribute)}: ${plainText(option.value)}`).join(" · ")}</p> : null}
-          <p className="cart-drawer-quantity-label" aria-live="polite">{pendingAction?.action === "update" && pendingAction.key === item.key ? "Atualizando quantidade…" : `Quantidade: ${item.quantity}`}</p></div>
-          <div className="cart-drawer-item-actions">
-          <div className="bag-quantity" aria-label={`Quantidade de ${plainText(item.name)}`}>
-            <button type="button" disabled={busy || loading || !item.quantity_limits.editable || item.quantity - item.quantity_limits.multiple_of < item.quantity_limits.minimum} aria-label={`Diminuir quantidade de ${plainText(item.name)}`} onClick={() => void mutate({ action: "update", key: item.key, quantity: item.quantity - item.quantity_limits.multiple_of })}>−</button><span aria-live="polite">{item.quantity}</span>
-            <button type="button" disabled={busy || loading || !item.quantity_limits.editable || item.quantity + item.quantity_limits.multiple_of > item.quantity_limits.maximum} aria-label={`Aumentar quantidade de ${plainText(item.name)}`} onClick={() => void mutate({ action: "update", key: item.key, quantity: item.quantity + item.quantity_limits.multiple_of })}>+</button>
-          </div><strong className="cart-drawer-item-price">{money(item.totals.line_total)}</strong><br className="cart-drawer-item-break" />
-          <button type="button" className="commerce-text-button" disabled={busy || loading} aria-label={`Remover ${plainText(item.name)}`} onClick={() => void mutate({ action: "remove", key: item.key })}>Remover</button>
+      {cart?.items.map(item => {
+        const name = plainText(item.name);
+        const image = item.images[0];
+        const limits = item.quantity_limits;
+        const editable = limits.editable && limits.minimum < limits.maximum;
+        const updating = pendingAction?.action === "update" && pendingAction.key === item.key;
+        return <article className="cart-drawer-item" key={item.key}>
+          {image && <Image src={image.thumbnail || image.src} alt="" width={72} height={72} />}
+          <div className="cart-drawer-item-details">
+            <div className="cart-drawer-item-heading">
+              <h3><Link href={pathnameFromUrl(item.permalink)} onClick={onClose}>{name}</Link></h3>
+              <strong>{money(item.totals.line_total)}</strong>
+            </div>
+            {item.variation.length > 0 && <p>{item.variation.map(option => `${plainText(option.attribute)}: ${plainText(option.value)}`).join(" · ")}</p>}
+            <div className="cart-drawer-item-actions">
+              {editable ? <div className="bag-quantity" role="group" aria-label={`Quantidade de ${name}`}>
+                <button type="button" disabled={busy || loading || item.quantity - limits.multiple_of < limits.minimum} aria-label={`Diminuir quantidade de ${name}`} onClick={() => void mutate({ action: "update", key: item.key, quantity: item.quantity - limits.multiple_of })}>−</button>
+                <span aria-live="polite"><span className="sr-only">{updating ? "Atualizando quantidade: " : "Quantidade: "}</span>{item.quantity}</span>
+                <button type="button" disabled={busy || loading || item.quantity + limits.multiple_of > limits.maximum} aria-label={`Aumentar quantidade de ${name}`} onClick={() => void mutate({ action: "update", key: item.key, quantity: item.quantity + limits.multiple_of })}>+</button>
+              </div> : <p>Quantidade: {item.quantity}</p>}
+              <button type="button" className="commerce-text-button" disabled={busy || loading} aria-label={`Remover ${name}`} onClick={() => void mutate({ action: "remove", key: item.key })}>Remover</button>
+            </div>
           </div>
-        </div>
-      </article>)}
+        </article>;
+      })}
     </div>
     <footer className="cart-drawer-footer">
       {cart && cart.items.length > 0 ? <>

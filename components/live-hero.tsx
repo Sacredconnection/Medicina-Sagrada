@@ -60,21 +60,25 @@ export function LiveHero({ slides }: LiveHeroProps) {
     })),
   );
   const currentVersions = useRef<Record<string, string>>({});
-  const dragStart = useRef<{ x: number; y: number } | null>(null);
+  const dragStart = useRef<{ pointerId: number; x: number; y: number } | null>(null);
   const suppressClick = useRef(false);
 
   function startDrag(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary) {
+      dragStart.current = null;
+      return;
+    }
+    if (slides.length < 2 || event.button !== 0) return;
     suppressClick.current = false;
-    if (slides.length < 2 || event.pointerType !== "mouse" || event.button !== 0) return;
 
-    dragStart.current = { x: event.clientX, y: event.clientY };
+    dragStart.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
     // Capturar no alvo original preserva o clique simples no link do banner.
     (event.target as Element).setPointerCapture(event.pointerId);
   }
 
   function finishDrag(event: PointerEvent<HTMLDivElement>) {
     const start = dragStart.current;
-    if (!start || event.pointerType !== "mouse") return;
+    if (!start || start.pointerId !== event.pointerId) return;
     dragStart.current = null;
 
     const dx = event.clientX - start.x;
@@ -84,6 +88,10 @@ export function LiveHero({ slides }: LiveHeroProps) {
 
     const direction = dx < 0 ? 1 : -1;
     setActiveSlide((index) => (index + direction + slides.length) % slides.length);
+  }
+
+  function cancelDrag(event: PointerEvent<HTMLDivElement>) {
+    if (dragStart.current?.pointerId === event.pointerId) dragStart.current = null;
   }
 
   useEffect(() => {
@@ -198,7 +206,8 @@ export function LiveHero({ slides }: LiveHeroProps) {
             key={slide.id}
             onPointerDown={startDrag}
             onPointerUp={finishDrag}
-            onLostPointerCapture={() => { dragStart.current = null; }}
+            onPointerCancel={cancelDrag}
+            onLostPointerCapture={cancelDrag}
             onDragStart={(event) => { if (dragStart.current) event.preventDefault(); }}
             onClickCapture={(event) => {
               if (event.detail > 0 && suppressClick.current) {

@@ -809,7 +809,7 @@ export function ProductMatcher({ products = [], introTitle, questionnaire = fals
                         }}
                         type="button"
                       >
-                        {cartBusy ? "Adicionando à sacola…" : "Adicionar Ritual Completo ao Carrinho"}
+                        {cartBusy ? "Adicionando à sacola…" : "Adicionar ritual completo à sacola"}
                       </button>
                       {primaryProduct ? (
                         <button
