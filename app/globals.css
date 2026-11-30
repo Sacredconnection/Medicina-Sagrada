@@ -121,6 +121,7 @@
 .review-invitation { max-width: 23rem; }
 .review-compose { max-width: 48rem; margin-top: 2rem; }
 .review-form { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.review-form > .review-stars { display: block; margin-bottom: .5rem; font-size: 1.25rem; line-height: 1; }
 .review-form h3 { margin: 0 0 .5rem; font-size: clamp(1.4rem, 2vw, 1.7rem); line-height: 1.2; }
 .review-form fieldset { min-width: 0; padding: 0; border: 0; }
 .review-form-fields { display: grid; gap: 1.5rem; }
@@ -2358,6 +2359,7 @@ strong, b { font-weight: var(--weight-bold); }
 .loading-mark { width: 1.2rem; aspect-ratio: 1; border: 2px solid var(--line); border-top-color: var(--forest-650); border-radius: 50%; animation: spin 800ms linear infinite; }
 
 /* Footer */
+.newsletter-section + .site-footer { margin-block-start: var(--section-space-compact); }
 .site-footer { padding-top: var(--section-space-standard); border-top: 3px solid var(--forest-650); background: var(--white); color: var(--muted); }
 .footer-main { display: grid; grid-template-columns: minmax(17rem, 1.55fr) minmax(8.5rem, 0.72fr) minmax(10rem, 0.88fr) minmax(17rem, 1.25fr); align-items: start; gap: clamp(2rem, 4vw, 4.5rem); padding-bottom: clamp(3.5rem, 6vw, 5rem); }
 .footer-brand { display: inline-flex; }
