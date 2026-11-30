@@ -52,7 +52,15 @@ export async function Header() {
       crafts,
     ];
   }
-  items.push({ label: "Aprenda", href: "/aprenda/", children: [{ label: "Intenções", href: "/intencoes/" }, { label: "Blog", href: "/blog/" }] });
+  items.push({
+    label: "Aprenda",
+    href: "/aprenda/",
+    children: [
+      { label: "Intenções", href: "/intencoes/" },
+      { label: "Blog", href: "/blog/" },
+      { label: "Sobre nós", href: "/sobre-nos/" },
+    ],
+  });
   if (monthlyProductSlug) {
     const product = await getProductBySlug(monthlyProductSlug).catch(() => null);
     if (product) {
