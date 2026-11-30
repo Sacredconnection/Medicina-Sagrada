@@ -24,6 +24,7 @@ const reportOnlyCsp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["127.0.0.1"],
   ...(Number.isInteger(Number(process.env.NEXT_BUILD_CPUS)) && Number(process.env.NEXT_BUILD_CPUS) > 0
     ? { experimental: { cpus: Number(process.env.NEXT_BUILD_CPUS) } }
     : {}),

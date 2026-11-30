@@ -794,6 +794,20 @@ export function ProductMatcher({ products = [], introTitle, questionnaire = fals
                       </strong>
                     </div>
                     <div className="matcher-action-buttons">
+                      {primaryProduct ? (
+                        <button
+                          className="button matcher-product-button"
+                          disabled={cartBusy || cartLoading || !primaryCanBeAdded}
+                          onClick={() => {
+                            if (pricedPrimaryProduct && primaryCanBeAdded) {
+                              void mutate({ action: "add", id: pricedPrimaryProduct.id, quantity: 1 });
+                            }
+                          }}
+                          type="button"
+                        >
+                          Comprar apenas o rapé
+                        </button>
+                      ) : null}
                       <button
                         aria-describedby="ritual-cart-note"
                         className="button matcher-bundle-button"
@@ -809,20 +823,6 @@ export function ProductMatcher({ products = [], introTitle, questionnaire = fals
                       >
                         {cartBusy ? "Adicionando à sacola…" : "Adicionar ritual completo à sacola"}
                       </button>
-                      {primaryProduct ? (
-                        <button
-                          className="button matcher-product-button"
-                          disabled={cartBusy || cartLoading || !primaryCanBeAdded}
-                          onClick={() => {
-                            if (pricedPrimaryProduct && primaryCanBeAdded) {
-                              void mutate({ action: "add", id: pricedPrimaryProduct.id, quantity: 1 });
-                            }
-                          }}
-                          type="button"
-                        >
-                          Comprar apenas o rapé
-                        </button>
-                      ) : null}
                     </div>
                     <p className={missingSelection && !awaitingPrice ? "matcher-cart-note matcher-selection-note" : "matcher-cart-note"} id="ritual-cart-note">
                       {awaitingPrice
