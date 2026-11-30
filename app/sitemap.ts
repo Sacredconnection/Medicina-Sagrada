@@ -15,7 +15,8 @@ import { learnGuides } from "@/lib/learn-content";
 import { finalizeSitemap } from "@/lib/sitemap-policy";
 import { intentions } from "@/lib/intencoes";
 
-export const revalidate = 3600;
+// Generate XML on request. The CMS readers cache their own fetches.
+export const revalidate = 0;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const home: MetadataRoute.Sitemap = [
@@ -94,7 +95,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch (error) {
     console.error("Não foi possível gerar o sitemap completo.", error);
     // Do not replace a complete cached sitemap with a successful partial XML.
-    // On a cold request this fails explicitly; revalidation can retain old data.
     throw error;
   }
 }

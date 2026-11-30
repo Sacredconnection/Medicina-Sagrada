@@ -12,6 +12,13 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(config.siteUrl),
+  icons: {
+    apple: { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+    icon: [
+      { url: "/favicon.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon.svg", sizes: "any", type: "image/svg+xml" },
+    ],
+  },
   ...(!isProductionSite ? { robots: { index: false, follow: false } } : {}),
   title: {
     default: "Medicina Sagrada",
