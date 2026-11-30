@@ -2359,7 +2359,7 @@ strong, b { font-weight: var(--weight-bold); }
 .loading-mark { width: 1.2rem; aspect-ratio: 1; border: 2px solid var(--line); border-top-color: var(--forest-650); border-radius: 50%; animation: spin 800ms linear infinite; }
 
 /* Footer */
-.newsletter-section + .site-footer { margin-block-start: var(--section-space-compact); }
+.newsletter-section { margin-block: var(--section-space-compact); }
 .site-footer { padding-top: var(--section-space-standard); border-top: 3px solid var(--forest-650); background: var(--white); color: var(--muted); }
 .footer-main { display: grid; grid-template-columns: minmax(17rem, 1.55fr) minmax(8.5rem, 0.72fr) minmax(10rem, 0.88fr) minmax(17rem, 1.25fr); align-items: start; gap: clamp(2rem, 4vw, 4.5rem); padding-bottom: clamp(3.5rem, 6vw, 5rem); }
 .footer-brand { display: inline-flex; }
