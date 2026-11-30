@@ -93,7 +93,8 @@ export async function getProducts(
     page?: number;
     perPage?: number;
     search?: string;
-    orderby?: "menu_order" | "popularity";
+    orderby?: "menu_order" | "popularity" | "date" | "rating";
+    featured?: boolean;
   } = {},
 ) {
   const products = await wooFetch<WooProduct[]>(
@@ -104,7 +105,8 @@ export async function getProducts(
       per_page: options.perPage ?? 12,
       search: options.search,
       orderby: options.orderby ?? "menu_order",
-      order: options.orderby === "popularity" ? "desc" : "asc",
+      order: options.orderby && options.orderby !== "menu_order" ? "desc" : "asc",
+      featured: options.featured,
     },
     [
       "woocommerce",

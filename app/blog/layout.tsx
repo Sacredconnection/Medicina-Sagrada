@@ -7,10 +7,7 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
       <Breadcrumbs items={[{ label: "Início", href: "/" }, { label: "Blog" }]} />
       <header className="blog-header">
         <h1>Blog</h1>
-        <div className="blog-header-introduction">
-          <p>Histórias e conhecimentos</p>
-          <p>Cultura, tradições e saberes da floresta.</p>
-        </div>
+        <p className="blog-description">Cultura, tradições e saberes da floresta.</p>
       </header>
       {children}
     </div>

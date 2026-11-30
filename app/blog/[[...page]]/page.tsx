@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Pagination } from "@/components/pagination";
+import { BlogProductSidebar } from "@/components/blog-product-sidebar";
 import { ApiError, wpCollection } from "@/lib/api";
 import { excerpt, plainText } from "@/lib/html";
 import { createMetadata } from "@/lib/seo";
@@ -63,18 +64,18 @@ export default async function BlogPage({ params }: Props) {
   const posts = featuredPost ? result.data.slice(1) : result.data;
 
   return (
-    <>
+    <div className="blog-columns"><div>
       {featuredPost ? (
         <article className="blog-featured">
+          <div className="blog-featured-meta">
+            <span>Em destaque</span>
+            <time dateTime={featuredPost.date}>{dateFormatter.format(new Date(featuredPost.date))}</time>
+          </div>
+          <h2><Link href={pathnameFromUrl(featuredPost.link)}>{plainText(featuredPost.title.rendered)}</Link></h2>
           <Link className="blog-featured-image" href={pathnameFromUrl(featuredPost.link)} aria-label={`Ler ${plainText(featuredPost.title.rendered)}`}>
             <BlogImage post={featuredPost} featured />
           </Link>
           <div className="blog-featured-copy">
-            <div className="blog-featured-meta">
-              <span>Em destaque</span>
-              <time dateTime={featuredPost.date}>{dateFormatter.format(new Date(featuredPost.date))}</time>
-            </div>
-            <h2><Link href={pathnameFromUrl(featuredPost.link)}>{plainText(featuredPost.title.rendered)}</Link></h2>
             <p>{excerpt(featuredPost.excerpt.rendered.replace(/\[\/?[\w-]+(?:\s[^\]]*)?\]/g, ""))}</p>
             <Link className="blog-read-link" href={pathnameFromUrl(featuredPost.link)}>Ler matéria</Link>
           </div>
@@ -84,7 +85,6 @@ export default async function BlogPage({ params }: Props) {
         <section className="blog-archive" aria-labelledby="blog-archive-title">
           <div className="blog-archive-heading">
             <h2 id="blog-archive-title">{page === 1 ? "Outras histórias" : "Mais histórias"}</h2>
-            <p>Conhecimentos, memórias e tradições para ler com tempo.</p>
           </div>
           <div className="blog-grid">
             {posts.map((post) => (
@@ -107,6 +107,6 @@ export default async function BlogPage({ params }: Props) {
       ) : null}
       {!result.data.length && <p>Novos artigos serão publicados em breve.</p>}
       <Pagination page={page} hasNextPage={page < result.totalPages} basePath="/blog/" />
-    </>
+    </div><BlogProductSidebar /></div>
   );
 }

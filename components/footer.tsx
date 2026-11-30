@@ -112,6 +112,10 @@ export function Footer() {
       <div className="container footer-bottom">
         <span>© Medicina Sagrada 2026</span>
         <span>Medicinas, arte e cultura do Brasil</span>
+        <div className="footer-payments" role="group" aria-label="Bandeiras de cartão">
+          <Image src="/assets/logo/visa.svg" width={56} height={32} alt="Visa" />
+          <Image src="/assets/logo/mastercard.svg" width={56} height={32} alt="Mastercard" />
+        </div>
       </div>
     </footer>
   );
