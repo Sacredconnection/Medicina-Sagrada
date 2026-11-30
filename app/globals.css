@@ -451,7 +451,7 @@ strong, b { font-weight: var(--weight-bold); }
 .skip-link:focus { transform: translateY(0); }
 
 /* Header */
-.site-header { position: sticky; z-index: 10; top: 0; background: var(--header-white); }
+.site-header { position: sticky; z-index: 10; top: 0; background: var(--header-white); box-shadow: 0 6px 12px -6px rgba(11, 38, 29, 0.28); }
 .header-accent-bar { height: 0.25rem; background: var(--forest-800); }
 .header-inner { display: grid; min-height: 4.75rem; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 2rem; }
 .brand, .footer-brand { display: inline-flex; align-items: center; gap: 0.7rem; width: fit-content; }
