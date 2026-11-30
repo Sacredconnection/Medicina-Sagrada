@@ -19,10 +19,11 @@ export function LearnPeopleGrid({ entries }: { entries: Entry[] }) {
   return (
     <div className="learn-people-grid">
       {entries.map((entry) => (
-        <article
+        <Link
+          href={entry.href}
           className="learn-person"
           key={entry.slug}
-          aria-labelledby={`povo-${entry.slug}`}
+          aria-label={`Explorar ${entry.name}`}
           style={{
             "--person-accent": entry.accent,
             "--person-foreground": entry.foreground,
@@ -41,11 +42,11 @@ export function LearnPeopleGrid({ entries }: { entries: Entry[] }) {
               <p className="learn-label">{entry.choosingTitle}</p>
               <p>{entry.choosingCopy}</p>
             </div>
-            <Link className="learn-person-link" href={entry.href}>
+            <span className="learn-person-link">
               Explorar {entry.name}
-            </Link>
+            </span>
           </div>
-        </article>
+        </Link>
       ))}
     </div>
   );

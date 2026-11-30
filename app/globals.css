@@ -2866,7 +2866,7 @@ strong, b { font-weight: var(--weight-bold); }
   .blog-columns:has(.blog-products) { grid-template-columns: minmax(0, 1fr) minmax(14rem, 19rem); }
   .blog-columns:has(.blog-products) .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.footer-payments { display: flex; align-items: center; gap: .75rem; }
+.footer-payments { display: flex; align-items: center; gap: 1.25rem; }
 .footer-payments img { object-fit: contain; }
 .international-partner { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem clamp(1.5rem, 4vw, 3rem); padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid #268072; border-radius: var(--radius); }
 .category-editorial .rich-text .international-partner img { width: 200px; height: 72px; margin: 0; object-fit: contain; border-radius: 0; }
