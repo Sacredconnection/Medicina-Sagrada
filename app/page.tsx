@@ -130,7 +130,7 @@ export default function Home() {
       <HomeCraftsSection />
 
       <section className="incense-section" aria-labelledby="incensos-title">
-        <ResponsiveSurfaceImage src="/assets/home/incense/background/medicina-sagrada-incensos-background-desktop.webp" mobileSrc="/assets/home/incense/background/medicina-sagrada-incensos-background-mobile.webp" mobileBreakpoint={600} />
+        <ResponsiveSurfaceImage src="/assets/home/incense/background/medicina-sagrada-incensos-background-desktop-b.webp" mobileSrc="/assets/home/incense/background/medicina-sagrada-incensos-background-mobile-b.webp" mobileBreakpoint={600} />
         <div className="container incense-layout">
           <div className="incense-copy">
             <h2 id="incensos-title">Incensos e aromas da floresta</h2>
