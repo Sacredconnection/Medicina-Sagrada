@@ -330,7 +330,7 @@
 @media (prefers-reduced-motion: reduce) { .intention-pager-direction { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .intention-card-link span { transition: none; } }
 .cart-link { position: relative; }
-.cart-count { position: absolute; top: -0.1rem; right: -0.25rem; display: grid; min-width: 1.15rem; height: 1.15rem; padding-inline: 0.2rem; place-items: center; border-radius: 50%; background: var(--forest-800); color: white; font-size: 0.65rem; line-height: 1; }
+.cart-count { position: absolute; top: -0.1rem; right: -0.25rem; display: grid; min-width: 1.15rem; height: 1.15rem; padding-inline: 0.2rem; place-items: center; border-radius: 50%; background: var(--brand-orange); color: white; font-size: 0.65rem; line-height: 1; }
 .commerce-button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.85rem 1.3rem; border: 1px solid var(--forest-800); border-radius: 0.25rem; background: var(--forest-800); color: white; font: inherit; font-weight: 600; line-height: 1.35; text-align: center; cursor: pointer; }
 .commerce-button:hover:not(:disabled) { background: var(--forest-950); }
 .commerce-button:disabled { opacity: 0.5; cursor: not-allowed; }

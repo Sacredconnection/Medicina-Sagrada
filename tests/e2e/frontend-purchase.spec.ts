@@ -1,5 +1,28 @@
 import { expect, test } from "@playwright/test";
 
+test("consulta de preço identifica o produto e acompanha a variação selecionada", async ({ page }) => {
+  const consult = page.getByRole("link", { name: "Consultar preço pelo WhatsApp" });
+  const add = page.getByRole("button", { name: "Adicionar à sacola", exact: true });
+  await page.goto("/product/colar-sob-consulta/");
+  await expect(consult).toBeVisible();
+  const simpleUrl = new URL((await consult.getAttribute("href"))!);
+  expect(simpleUrl.origin + simpleUrl.pathname).toBe("https://wa.me/5522992289365");
+  expect(simpleUrl.searchParams.get("text")).toContain("Colar & sementes");
+  await expect(page.locator(".purchase-panel button[type=submit]")).toBeDisabled();
+
+  await page.goto("/product/pulseira-colorida/");
+  await expect(consult).toHaveCount(0);
+  await page.getByRole("radio", { name: /Açaí & areia/ }).check();
+  await expect(consult).toBeVisible();
+  const variantUrl = new URL((await consult.getAttribute("href"))!);
+  expect(variantUrl.searchParams.get("text")).toContain("Pulseira colorida (Cor: Açaí & areia)");
+  await expect(page.locator(".purchase-panel button[type=submit]")).toBeDisabled();
+  await page.getByRole("radio", { name: /Verde/ }).check();
+  await expect(consult).toHaveCount(0);
+  await expect(add).toBeEnabled();
+  await expect(page.locator(".purchase-total")).toContainText("25,00");
+});
+
 for (const width of [1280, 390]) {
   test(`preço, variação e compra preservados após reduzir JavaScript (${width})`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
@@ -8,7 +31,11 @@ for (const width of [1280, 390]) {
     await expect(page.getByRole("button", { name: "Adicionar à sacola", exact: true })).toBeDisabled();
     await page.getByRole("radio", { name: /P R\$ 39,00/ }).check();
     await expect(page.locator(".purchase-price .product-price")).toContainText("39,00");
-    await page.getByLabel("Quantidade", { exact: true }).fill("2");
+    const quantity = page.getByLabel("Quantidade", { exact: true });
+    await quantity.fill("");
+    await expect(quantity).toHaveValue("");
+    await expect(quantity).toHaveAccessibleDescription(/quantidade inteira de 1 a 3/);
+    await quantity.press("2");
     await expect(page.locator(".purchase-total")).toContainText("78,00");
     await page.waitForLoadState("networkidle");
     await page.evaluate(() => document.fonts.ready);
@@ -32,3 +59,24 @@ for (const width of [1280, 390]) {
     await expect(page.getByRole("dialog")).toContainText("78,00");
   });
 }
+
+test("quantidade inválida bloqueia compra e frete até a correção no produto simples", async ({ page }) => {
+  await page.goto("/product/colar-de-sementes/");
+  await page.locator("details.product-delivery > summary").click();
+  const quantity = page.getByRole("spinbutton", { name: "Quantidade" });
+  const add = page.getByRole("button", { name: "Adicionar à sacola", exact: true });
+  const calculate = page.getByRole("button", { name: "Calcular", exact: true });
+  for (const value of ["", "0", "4", "1.5"]) {
+    await quantity.fill(value);
+    await expect(quantity).toHaveValue(value);
+    await expect(quantity).toHaveAttribute("aria-invalid", "true");
+    await expect(quantity).toHaveAccessibleDescription(/quantidade inteira de 1 a 3/);
+    await expect(page.locator(".purchase-total strong")).toHaveText("—");
+    await expect(add).toBeDisabled();
+    await expect(calculate).toBeDisabled();
+  }
+  await quantity.fill("3");
+  await expect(quantity).toHaveAccessibleDescription("");
+  await expect(add).toBeEnabled();
+  await expect(calculate).toBeEnabled();
+});

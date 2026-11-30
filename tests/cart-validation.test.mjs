@@ -24,6 +24,14 @@ test("bloqueia CSRF, origem nula e requisições cross-site", () => {
   assert.equal(isSameOrigin(request({}), "https://loja.example"), false);
 });
 
+test("reconhece o endereço aberto pelo cliente quando o Next recebe uma URL interna", () => {
+  const valid = (headers) => isSameOrigin(new Request("http://localhost:3017/api/cart/", { headers }), "http://localhost:3000");
+  assert.equal(valid({ origin: "http://127.0.0.1:3017", host: "127.0.0.1:3017" }), true);
+  assert.equal(valid({ origin: "https://preview.example", "sec-fetch-site": "same-origin" }), true);
+  assert.equal(valid({ origin: "null", "sec-fetch-site": "same-origin" }), false);
+  assert.equal(valid({ origin: "http://127.0.0.1:3018", host: "127.0.0.1:3017" }), false);
+});
+
 test("limita o corpo mesmo sem Content-Length", async () => {
   const request = (body, contentType = "application/json") => new Request("http://localhost/api/cart/", { method: "POST", headers: { "Content-Type": contentType }, body });
   assert.deepEqual(await readCartBody(request('{"action":"add","id":1}')), { action: "add", id: 1 });

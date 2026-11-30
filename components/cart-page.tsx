@@ -10,7 +10,7 @@ import { plainText } from "@/lib/plain-text";
 import { pathnameFromUrl } from "@/lib/url";
 
 export function CartPage() {
-  const { cart, busy, loading, error, mutate, refresh, checkout } = useCart();
+  const { cart, busy, pendingAction, loading, error, mutate, refresh, checkout } = useCart();
   const [coupon, setCoupon] = useState("");
   const money = (value: string) => formatMoney(value, cart?.totals.currency_code, cart?.totals.currency_minor_unit);
 
@@ -35,6 +35,7 @@ export function CartPage() {
                 <span aria-live="polite">{item.quantity}</span>
                 <button type="button" disabled={busy || loading || !limits.editable || item.quantity + limits.multiple_of > limits.maximum} aria-label={`Aumentar quantidade de ${plainText(item.name)}`} onClick={() => void mutate({ action: "update", key: item.key, quantity: item.quantity + limits.multiple_of })}>+</button>
               </div><button className="commerce-text-button" type="button" disabled={busy || loading} aria-label={`Remover ${plainText(item.name)}`} onClick={() => void mutate({ action: "remove", key: item.key })}>Remover</button></div>
+              {pendingAction?.action === "update" && pendingAction.key === item.key && <p className="purchase-detail" role="status">Atualizando quantidade…</p>}
             </div>
             <strong className="bag-item-price">{money(item.totals.line_total)}</strong>
           </article>;
@@ -47,10 +48,10 @@ export function CartPage() {
           {Number(cart.totals.total_tax) > 0 ? <div><dt>Impostos</dt><dd>{money(cart.totals.total_tax)}</dd></div> : null}
           <div className="bag-subtotal"><dt>Subtotal</dt><dd>{money(String(Number(cart.totals.total_price) - Number(cart.totals.total_shipping ?? 0)))}</dd></div>
         </dl>
-        <form className="bag-coupon" onSubmit={async (event) => { event.preventDefault(); if (await mutate({ action: "apply-coupon", code: coupon })) setCoupon(""); }}><label className="commerce-field" htmlFor="coupon">Tem um cupom?</label><div><input id="coupon" placeholder="Código do cupom" value={coupon} maxLength={100} onChange={(event) => setCoupon(event.target.value)} disabled={busy || loading} required /><button type="submit" disabled={busy || loading || !coupon.trim()}>Aplicar</button></div></form>
-        {cart.coupons.map((entry) => <p className="bag-applied-coupon" key={entry.code}>{entry.code}<button type="button" className="commerce-text-button" disabled={busy || loading} onClick={() => void mutate({ action: "remove-coupon", code: entry.code })}>Remover cupom</button></p>)}
+        <form className="bag-coupon" onSubmit={async (event) => { event.preventDefault(); if (await mutate({ action: "apply-coupon", code: coupon })) setCoupon(""); }}><label className="commerce-field" htmlFor="coupon">Tem um cupom?</label><div><input id="coupon" placeholder="Código do cupom" value={coupon} maxLength={100} onChange={(event) => setCoupon(event.target.value)} disabled={busy || loading} required /><button type="submit" disabled={busy || loading || !coupon.trim()}>{pendingAction?.action === "apply-coupon" ? "Aplicando cupom…" : "Aplicar"}</button></div></form>
+        {cart.coupons.map((entry) => <p className="bag-applied-coupon" key={entry.code}>{entry.code}<button type="button" className="commerce-text-button" disabled={busy || loading} onClick={() => void mutate({ action: "remove-coupon", code: entry.code })}>{pendingAction?.action === "remove-coupon" && pendingAction.code === entry.code ? "Removendo cupom…" : "Remover cupom"}</button></p>)}
         {cart.errors.map((entry) => <p className="commerce-error" role="alert" key={entry.code}>{plainText(entry.message)}</p>)}
-        <button className="commerce-button bag-checkout" disabled={busy || loading || cart.errors.length > 0} onClick={() => void checkout()}>{busy ? "Preparando sua compra…" : "Continuar para pagamento →"}</button>
+        <button className="commerce-button bag-checkout" disabled={busy || loading || cart.errors.length > 0} onClick={() => void checkout()}>{pendingAction?.action === "checkout" ? "Preparando sua compra…" : "Continuar para pagamento →"}</button>
         <div className="bag-payment-methods" aria-label="Formas de pagamento">{cart.payment_methods.includes("woo-pagarme-payments-pix") ? <span>Pix</span> : null}{cart.payment_methods.includes("woo-pagarme-payments-credit_card") ? <span>Cartão</span> : null}{cart.payment_methods.includes("woo-pagarme-payments-billet") ? <span>Boleto</span> : null}</div>
       </aside>
     </div> : null}

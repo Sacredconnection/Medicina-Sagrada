@@ -11,7 +11,7 @@ import { pathnameFromUrl } from "@/lib/url";
 
 export function CartDrawer({ open, onClose, trigger }: { open: boolean; onClose: () => void; trigger: RefObject<HTMLElement | null> }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const { cart, busy, loading, error, mutate, checkout, refresh } = useCart();
+  const { cart, busy, pendingAction, loading, error, mutate, checkout, refresh } = useCart();
   useEffect(() => {
     const element = dialog.current;
     if (!open || !element) return;
@@ -47,7 +47,7 @@ export function CartDrawer({ open, onClose, trigger }: { open: boolean; onClose:
         {item.images[0] ? <Image src={item.images[0].thumbnail || item.images[0].src} alt="" width={88} height={88} /> : <span />}
         <div className="cart-drawer-item-details"><div className="cart-drawer-item-info"><h3><Link href={pathnameFromUrl(item.permalink)} onClick={onClose}>{plainText(item.name)}</Link></h3>
           {item.variation.length ? <p>{item.variation.map(option => `${plainText(option.attribute)}: ${plainText(option.value)}`).join(" · ")}</p> : null}
-          <p className="cart-drawer-quantity-label">Quantidade: {item.quantity}</p></div>
+          <p className="cart-drawer-quantity-label" aria-live="polite">{pendingAction?.action === "update" && pendingAction.key === item.key ? "Atualizando quantidade…" : `Quantidade: ${item.quantity}`}</p></div>
           <div className="cart-drawer-item-actions">
           <div className="bag-quantity" aria-label={`Quantidade de ${plainText(item.name)}`}>
             <button type="button" disabled={busy || loading || !item.quantity_limits.editable || item.quantity - item.quantity_limits.multiple_of < item.quantity_limits.minimum} aria-label={`Diminuir quantidade de ${plainText(item.name)}`} onClick={() => void mutate({ action: "update", key: item.key, quantity: item.quantity - item.quantity_limits.multiple_of })}>−</button><span aria-live="polite">{item.quantity}</span>
@@ -63,7 +63,7 @@ export function CartDrawer({ open, onClose, trigger }: { open: boolean; onClose:
         <div className="cart-drawer-subtotal"><span>Produtos</span><strong>{money(cart.totals.total_items)}</strong></div>
         <p className="purchase-detail">Frete, descontos e total na sacola ou na finalização.</p>
         {cart.errors.map(entry => <p className="commerce-error" key={entry.code}>{plainText(entry.message)}</p>)}
-        <button className="commerce-button" disabled={busy || loading || cart.errors.length > 0} onClick={() => void checkout()}>{busy ? "Aguarde…" : "Continuar para pagamento →"}</button>
+        <button className="commerce-button" disabled={busy || loading || cart.errors.length > 0} onClick={() => void checkout()}>{pendingAction?.action === "checkout" ? "Preparando sua compra…" : "Continuar para pagamento →"}</button>
         <Link className="cart-drawer-cart-link" href="/cart/" onClick={onClose}>Ver minha sacola</Link>
       </> : null}
       <Link className="commerce-text-button" href="/" onClick={onClose}>Continuar comprando</Link>

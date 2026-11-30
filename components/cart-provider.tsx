@@ -6,7 +6,10 @@ import type { CartAction } from "@/lib/cart-validation";
 import { CartDrawer } from "@/components/cart-drawer";
 import { safeCheckoutDestination } from "@/lib/checkout-destination";
 
+type PendingAction = CartAction | { action: "checkout" };
+
 type CartContextValue = {
+  pendingAction: PendingAction | null;
   cart: WooCart | null;
   busy: boolean;
   loading: boolean;
@@ -26,7 +29,8 @@ export function CartProvider({ children, checkoutUrl }: { children: React.ReactN
   const [cart, setCart] = useState<WooCart | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const cartTrigger = useRef<HTMLElement | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [pendingAction, setPendingAction] = useState<PendingAction | null>(null);
+  const busy = pendingAction !== null;
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [removedItem, setRemovedItem] = useState<CartItem | null>(null);
@@ -67,7 +71,7 @@ export function CartProvider({ children, checkoutUrl }: { children: React.ReactN
     if (adding && openDrawer) cartTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     operation.current = true;
     ++requestVersion.current;
-    setBusy(true); setError("");
+    setPendingAction(action); setError("");
     try {
       const response = await fetch("/api/cart/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(action) });
       const data = await response.json();
@@ -86,7 +90,7 @@ export function CartProvider({ children, checkoutUrl }: { children: React.ReactN
         if (response.ok) setCart((await response.json()).cart);
       } catch { /* Keep last confirmed state and display the error. */ }
       return false;
-    } finally { operation.current = false; setBusy(false); setLoading(false); }
+    } finally { operation.current = false; setPendingAction(null); setLoading(false); }
   }, [cart]);
 
   const undoRemove = useCallback(async () => {
@@ -101,7 +105,7 @@ export function CartProvider({ children, checkoutUrl }: { children: React.ReactN
     if (operation.current) return;
     operation.current = true;
     ++requestVersion.current;
-    setBusy(true); setError("");
+    setPendingAction({ action: "checkout" }); setError("");
     try {
       const response = await fetch("/api/checkout/", { method: "POST" });
       const data = await response.json();
@@ -110,10 +114,10 @@ export function CartProvider({ children, checkoutUrl }: { children: React.ReactN
         allowLocalHttp: process.env.NODE_ENV === "development",
       }));
     } catch (failure) { setError(failure instanceof CartRequestError ? failure.message : "Não foi possível abrir o pagamento. Tente novamente em instantes."); }
-    finally { operation.current = false; setBusy(false); }
+    finally { operation.current = false; setPendingAction(null); }
   }, [checkoutUrl]);
 
-  return <CartContext.Provider value={{ cart, busy, loading, error, refresh, mutate, checkout, removedItem, undoRemove, openCart: () => { cartTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; setDrawerOpen(true); } }}>{children}{drawerOpen ? <CartDrawer open={drawerOpen} trigger={cartTrigger} onClose={() => setDrawerOpen(false)} /> : null}</CartContext.Provider>;
+  return <CartContext.Provider value={{ cart, busy, pendingAction, loading, error, refresh, mutate, checkout, removedItem, undoRemove, openCart: () => { cartTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; setDrawerOpen(true); } }}>{children}{drawerOpen ? <CartDrawer open={drawerOpen} trigger={cartTrigger} onClose={() => setDrawerOpen(false)} /> : null}</CartContext.Provider>;
 }
 
 export function useCart() {

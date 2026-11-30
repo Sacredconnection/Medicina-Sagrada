@@ -20,9 +20,12 @@ for (const width of [1280, 390]) {
     await page.keyboard.press("Escape");
     await expect(drawer).not.toBeVisible();
     await expect(add).toBeFocused();
+    const badge = page.locator(".cart-count:visible");
+    await expect(badge).toHaveText("1");
     expect(await page.evaluate(() => document.body.style.overflow)).not.toBe("hidden");
     await add.click();
     await expect(drawer).toContainText("Quantidade: 2");
+    await expect(badge).toHaveText("2");
     await page.getByRole("button", { name: "Remover Colar de sementes" }).click();
     await expect(drawer).toContainText("Sua sacola está vazia");
     await drawer.getByRole("link", { name: "Continuar comprando" }).click();

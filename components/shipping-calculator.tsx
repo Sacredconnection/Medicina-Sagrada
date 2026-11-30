@@ -5,21 +5,21 @@ import { parseShippingInput, type ShippingEstimate } from "@/lib/shipping-valida
 
 class ShippingRequestError extends Error {}
 
-export function ShippingCalculator({ productId, quantity, available }: { productId?: number; quantity: number; available: boolean }) {
+export function ShippingCalculator({ productId, quantity, blockReason }: { productId?: number; quantity: number; blockReason: string | null }) {
   const id = useId();
   const [postcode, setPostcode] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ key: string; data?: ShippingEstimate; error?: string } | null>(null);
   const controller = useRef<AbortController | null>(null);
   const key = `${productId}:${quantity}:${postcode}`;
-  const current = result?.key === key ? result : null;
+  const current = !blockReason && result?.key === key ? result : null;
   useEffect(() => () => controller.current?.abort(), []);
 
   return <section className="shipping-calculator" aria-labelledby={`${id}-title`}>
     <h2 id={`${id}-title`}>Calcule o frete e o prazo</h2>
     <form onSubmit={async (event) => {
       event.preventDefault();
-      if (busy) return;
+      if (busy || blockReason) return;
       setResult(null);
       let input;
       try { input = parseShippingInput({ productId, quantity, postcode }); }
@@ -38,9 +38,9 @@ export function ShippingCalculator({ productId, quantity, available }: { product
       <label htmlFor={`${id}-cep`}>CEP de entrega</label>
       <div className="shipping-input-row">
         <input id={`${id}-cep`} name="postcode" inputMode="numeric" autoComplete="postal-code" maxLength={9} placeholder="00000-000" value={postcode} aria-describedby={`${id}-help`} onChange={(event) => { setPostcode(event.target.value.replace(/\D/g, "").slice(0,8).replace(/^(\d{5})(\d)/, "$1-$2")); setResult(null); }} />
-        <button className="commerce-button" type="submit" disabled={busy || !productId || !available}>{busy ? "Calculando…" : "Calcular"}</button>
+        <button className="commerce-button" type="submit" aria-describedby={`${id}-help`} disabled={busy || Boolean(blockReason)}>{busy ? "Calculando…" : "Calcular"}</button>
       </div>
-      <p id={`${id}-help`} className="shipping-help">{!productId ? "Selecione uma opção do produto para consultar." : "Para este produto e a quantidade selecionada."}</p>
+      <p id={`${id}-help`} className="shipping-help">{blockReason ?? "Para este produto e a quantidade selecionada."}</p>
     </form>
     <div aria-live="polite" aria-busy={busy}>
       {current?.error ? <p className="commerce-error" role="alert">{current.error}</p> : null}

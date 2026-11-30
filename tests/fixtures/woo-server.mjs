@@ -40,6 +40,13 @@ const promotionProducts = [
   product(9000, "Produto em promoção", "produto-em-promocao", 3000, { type: "variable", prices: { ...prices(3000), price_range: { min_amount: "3000", max_amount: "14500" } }, price_html: promotionHtml([3000, 14500], [2400, 11600]), variations: [10, 20, 50, 100].map((weight, index) => ({ id: 9001 + index, attributes: [{ name: "Peso", value: `${weight}g` }] })) }),
   ...[[10, 3000, 2400], [20, 5700, 4560], [50, 14500, 11600], [100, 25000, 20000]].map(([weight, regular, sale], index) => product(9001 + index, "Produto em promoção", `produto-em-promocao-${weight}g`, regular, { type: "variation", variation: `Peso: ${weight}g`, is_in_stock: index !== 3, price_html: promotionHtml([regular], [sale]), testSaleAmount: sale, permalink: "http://127.0.0.1:4010/product/produto-em-promocao/" })),
   product(9010, "Produto com oferta", "produto-com-oferta", 2400, { on_sale: true, prices: { ...prices(2400), regular_price: "3000", sale_price: "2400" }, price_html: promotionHtml([3000], [2400]) }),
+  product(9020, "Colar & sementes", "colar-sob-consulta", "", { price_html: "", is_purchasable: false }),
+  product(9030, "Pulseira colorida", "pulseira-colorida", 2500, { type: "variable", variations: [
+    { id: 9031, attributes: [{ name: "Cor", value: "Açaí & areia" }] },
+    { id: 9032, attributes: [{ name: "Cor", value: "Verde" }] },
+  ] }),
+  product(9031, "Pulseira colorida", "pulseira-acai", "", { type: "variation", price_html: "", is_purchasable: false }),
+  product(9032, "Pulseira colorida", "pulseira-verde", 2500, { type: "variation" }),
 ];
 const findProduct = id => products.find(p => p.id === id) ?? promotionProducts.find(p => p.id === id);
 // Alternate primary and secondary matches; one product has both (no duplicates).

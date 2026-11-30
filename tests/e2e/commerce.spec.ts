@@ -1,5 +1,50 @@
 import { expect, test } from "@playwright/test";
 
+test("a sacola indica qual ação está em andamento", async ({ page }) => {
+  await page.goto("/product/colar-de-sementes/");
+  await page.getByRole("button", { name: "Adicionar à sacola" }).click();
+  const drawer = page.getByRole("dialog");
+  await expect(drawer).toBeVisible();
+
+  async function whilePending(endpoint: string, click: () => Promise<void>, check: () => Promise<void>) {
+    let release!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    await page.route(endpoint, async route => {
+      await gate;
+      await route.continue();
+    }, { times: 1 });
+    try {
+      await click();
+      await check();
+    } finally {
+      release();
+    }
+  }
+
+  const checkout = page.getByRole("button", { name: "Continuar para pagamento" });
+  const increase = page.getByRole("button", { name: /Aumentar quantidade/ });
+  const checkQuantity = async () => {
+    await expect(page.getByText("Atualizando quantidade…", { exact: true })).toBeVisible();
+    await expect(checkout).toBeDisabled();
+  };
+  await whilePending("**/api/cart/", () => increase.click(), checkQuantity);
+  await expect(drawer).toContainText("Quantidade: 2");
+  await drawer.getByRole("link", { name: "Ver minha sacola" }).click();
+  await expect(page.locator(".bag-item-price")).toContainText("118,00");
+  await whilePending("**/api/cart/", () => increase.click(), checkQuantity);
+  await expect(page.locator(".bag-item-price")).toContainText("177,00");
+  await page.getByLabel("Tem um cupom?").fill("PROMO10");
+  await whilePending("**/api/cart/", () => page.getByRole("button", { name: "Aplicar", exact: true }).click(), async () => {
+    await expect(page.getByRole("button", { name: "Aplicando cupom…" })).toBeDisabled();
+    await expect(checkout).toBeDisabled();
+  });
+  await expect(page.locator(".bag-subtotal")).toContainText("167,00");
+  await whilePending("**/api/checkout/", () => checkout.click(), async () => {
+    await expect(page.getByRole("button", { name: "Preparando sua compra…" })).toBeDisabled();
+  });
+  await expect(page).toHaveURL(/127\.0\.0\.1:4010\/checkout\//);
+});
+
 test("sacola persiste, edita quantidades, trata cupons e transfere valores ao checkout", async ({ page }) => {
   await page.goto("/product/colar-de-sementes/");
   await page.getByRole("button", { name: "Adicionar à sacola" }).click();

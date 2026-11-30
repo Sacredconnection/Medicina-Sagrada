@@ -30,8 +30,17 @@ test("calcula com quantidade e mantém a sacola intacta, sem propagar cookies", 
 test("respeita variação, CEP inválido, indisponibilidade e resultados antigos", async ({ page }) => {
   await page.goto("/product/pulseira-artesanal/");
   await page.locator("details.product-delivery > summary").click();
-  await expect(page.getByRole("button", { name: "Calcular", exact: true })).toBeDisabled();
+  const calculate = page.getByRole("button", { name: "Calcular", exact: true });
+  await expect(calculate).toBeDisabled();
+  await expect(calculate).toHaveAccessibleDescription(/Selecione uma opção/);
   await page.getByRole("radio", { name: /P R\$ 39,00/ }).check();
+  const quantity = page.getByLabel("Quantidade", { exact: true });
+  await quantity.fill("");
+  await expect(calculate).toBeDisabled();
+  await expect(calculate).toHaveAccessibleDescription(/Informe uma quantidade válida/);
+  await quantity.fill("1");
+  await expect(calculate).toBeEnabled();
+  await expect(calculate).toHaveAccessibleDescription("Para este produto e a quantidade selecionada.");
   await page.getByLabel("CEP de entrega").fill("123");
   await page.getByRole("button", { name: "Calcular", exact: true }).click();
   await expect(page.locator(".shipping-calculator [role=alert]")).toContainText("8 números");
@@ -51,6 +60,20 @@ test("respeita variação, CEP inválido, indisponibilidade e resultados antigos
   await page.getByLabel("Quantidade", { exact: true }).fill("2");
   await pending;
   await expect(page.locator(".shipping-results")).toHaveCount(0);
+});
+
+test("explica o bloqueio do frete por estoque e por indisponibilidade de compra", async ({ page }) => {
+  for (const [slug, message] of [
+    ["artesanato-1", "produto está esgotado"],
+    ["colar-sob-consulta", "item não está disponível para compra"],
+  ]) {
+    await page.goto(`/product/${slug}/`);
+    await page.locator("details.product-delivery > summary").click();
+    const calculate = page.getByRole("button", { name: "Calcular", exact: true });
+    await expect(calculate).toBeDisabled();
+    await expect(calculate).toHaveAccessibleDescription(new RegExp(message));
+    await expect(page.locator(".shipping-help").first()).toBeVisible();
+  }
 });
 
 test("API restringe origem, produto e quantidade", async ({ request }) => {

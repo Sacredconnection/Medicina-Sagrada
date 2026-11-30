@@ -55,8 +55,13 @@ export function parseCartAction(input: unknown): CartAction {
 export function isSameOrigin(request: Request, siteUrl: string) {
   const origin = request.headers.get("origin");
   const fetchSite = request.headers.get("sec-fetch-site");
-  if (fetchSite === "cross-site" || !origin) return false;
-  return origin === new URL(request.url).origin || origin === new URL(siteUrl).origin;
+  if (fetchSite === "cross-site" || !origin || origin === "null") return false;
+  // The browser sees the public storefront even when Next receives an internal URL.
+  if (fetchSite === "same-origin") return true;
+  const target = new URL(request.url);
+  const host = request.headers.get("host");
+  return origin === target.origin || origin === new URL(siteUrl).origin ||
+    (host !== null && origin === `${target.protocol}//${host}`);
 }
 
 // Read with a limit even if Content-Length is missing or incorrect.

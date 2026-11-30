@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { config } from "@/lib/config";
+import { supportWhatsAppUrl } from "@/lib/contact";
 
 type ContactIconName = "email" | "whatsapp" | "clock";
 
@@ -32,7 +33,7 @@ const contactChannels = [
     label: "WhatsApp",
     value: "(22) 99228-9365",
     action: "Abrir WhatsApp",
-    href: "https://wa.me/5522992289365",
+    href: supportWhatsAppUrl,
     icon: "whatsapp",
     external: true,
   },
