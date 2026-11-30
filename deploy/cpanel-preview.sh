@@ -24,7 +24,27 @@ NPM="$NODE_HOME/lib/node_modules/npm/bin/npm-cli.js"
 "$NODE" --version
 "$NODE" "$NPM" --version
 # Next loads these same public endpoint settings at build and runtime.
-"$NODE" -e 'const fs=require("fs"); const names=["NODE_ENV","NEXT_PUBLIC_SITE_URL","WORDPRESS_SITE_URL","WORDPRESS_API_URL","WOOCOMMERCE_STORE_API_URL","WOOCOMMERCE_CHECKOUT_URL","WOOCOMMERCE_ACCOUNT_URL","CONTENT_REVALIDATE_SECONDS"]; fs.writeFileSync(".env.production.local",names.map(k=>k+"="+process.env[k]).join("\n")+"\n",{mode:0o600});'
+"$NODE" <<'NODE_ENV_FILE'
+const fs = require("node:fs");
+const path = ".env.production.local";
+const names = ["NODE_ENV", "NEXT_PUBLIC_SITE_URL", "WORDPRESS_SITE_URL", "WORDPRESS_API_URL",
+  "WOOCOMMERCE_STORE_API_URL", "WOOCOMMERCE_CHECKOUT_URL", "WOOCOMMERCE_ACCOUNT_URL",
+  "CONTENT_REVALIDATE_SECONDS"];
+let contents = fs.existsSync(path) ? fs.readFileSync(path, "utf8") : "";
+for (const name of names) {
+  const assignment = name + "=" + process.env[name];
+  const existing = new RegExp("^([ \\t]*(?:export[ \\t]+)?)" + name + "[ \\t]*=[^\\r\\n]*", "gm");
+  if (existing.test(contents)) {
+    contents = contents.replace(existing, (_, prefix) => prefix + assignment);
+  } else {
+    if (contents && !contents.endsWith("\n")) contents += "\n";
+    contents += assignment + "\n";
+  }
+}
+const tempPath = path + "." + process.pid + ".tmp";
+fs.writeFileSync(tempPath, contents, { mode: 0o600, flag: "wx" });
+fs.renameSync(tempPath, path);
+NODE_ENV_FILE
 # The hosting account does not expose the cloudlinux-selector CLI.
 # Next.js reads .env.production.local itself, so the settings also survive restarts.
 # Install in CloudLinux's virtual environment and preserve its module symlink.
