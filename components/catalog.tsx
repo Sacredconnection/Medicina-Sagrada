@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CatalogFilters, CatalogSort } from "@/components/catalog-filters";
+import { CatalogFilters, CatalogLayout, CatalogSort } from "@/components/catalog-filters";
 import { ProductCard } from "@/components/product-card";
 import { catalogSearch, type CatalogQuery } from "@/lib/catalog-query";
 import { getAllProductCategories, getCatalog } from "@/lib/woocommerce";
@@ -31,7 +31,7 @@ export async function Catalog({ query: inputQuery, basePath, categoryId, tagId, 
     const path = archive && target > 1 ? `${basePath}page/${target}/` : basePath;
     return `${path}${next.size ? `?${next}` : ""}`;
   };
-  return <div className="catalog-layout">
+  return <CatalogLayout>
     <CatalogFilters key={basePath} query={query} basePath={basePath} categories={allowed} categoryId={categoryId} />
     <div className="catalog-results">
       {query.intention ? <div className="catalog-active-filters" aria-label="Filtros de intenção aplicados" role="group">
@@ -50,5 +50,5 @@ export async function Catalog({ query: inputQuery, basePath, categoryId, tagId, 
       {result.data.length ? <section className="product-grid" aria-label="Produtos encontrados">{result.data.map(product => <ProductCard key={product.id} product={product} intentionSlug={query.intention} />)}</section> : <div className="catalog-empty"><h2>Nenhum produto encontrado</h2><p>Tente outra busca ou remova alguns filtros.</p><Link href={basePath} className="commerce-text-button">Recomeçar a busca</Link></div>}
       {page > 1 || page < result.totalPages ? <nav className="pagination" aria-label="Paginação de produtos">{page > 1 ? <Link href={href(page - 1)}>Página anterior</Link> : <span />}<span aria-current="page">Página {page}{result.totalPages ? ` de ${result.totalPages}` : ""}</span>{page < result.totalPages ? <Link href={href(page + 1)}>Próxima página</Link> : <span />}</nav> : null}
     </div>
-  </div>;
+  </CatalogLayout>;
 }

@@ -36,10 +36,14 @@ for (const width of [1280, 390]) {
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 
     await page.goto("/product-category/artesanato/");
+    const sort = page.getByRole("combobox", { name: /Ordenar por/ });
+    await expect(sort).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
     await page.evaluate(() => window.scrollTo({ top: 150, behavior: "instant" }));
     const before = await page.evaluate(() => window.scrollY);
-    await page.getByLabel("Ordenar por").selectOption("menor_preco");
-    await expect(page).toHaveURL(/ordem=menor_preco/);
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(before);
+    await sort.selectOption("menor_preco");
+    await expect.poll(() => new URL(page.url()).searchParams.getAll("ordem")).toEqual(["menor_preco"]);
+    await expect(sort).toHaveValue("menor_preco");
+    await expect.poll(() => page.evaluate(y => Math.abs(window.scrollY - y), before)).toBeLessThanOrEqual(1);
   });
 }

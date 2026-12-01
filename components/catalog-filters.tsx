@@ -2,14 +2,23 @@
 
 import Link from "next/link";
 import Form from "next/form";
-import { useLayoutEffect, useRef, useState } from "react";
+import { createContext, useContext, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { catalogSearch, sortOptions, type CatalogQuery } from "@/lib/catalog-query";
 import type { WooCategory } from "@/lib/types";
 import { pathnameFromUrl } from "@/lib/url";
 import { canonicalizeEthnicityNames } from "@/lib/ethnicity-colors";
 import { intentions } from "@/lib/intencoes";
 
+const CatalogFormId = createContext("");
+
+export function CatalogLayout({ children }: { children: ReactNode }) {
+  const formId = useId();
+  return <CatalogFormId.Provider value={formId}><div className="catalog-layout">{children}</div></CatalogFormId.Provider>;
+}
+
 export function CatalogFilters({ query, categories, basePath, categoryId }: { query: CatalogQuery; categories: WooCategory[]; basePath: string; categoryId?: number }) {
+  const formId = useContext(CatalogFormId);
+  const fieldsId = `${formId}-fields`;
   const [open, setOpen] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const appliedSearch = catalogSearch(query).toString();
@@ -30,14 +39,14 @@ export function CatalogFilters({ query, categories, basePath, categoryId }: { qu
   }, [appliedSearch, query.invalidPrice, query.intention, query.sort]);
   return <aside className="catalog-sidebar" aria-label="Filtros do catálogo">
     <noscript><style>{".catalog-filter-fields{display:block!important}.catalog-filter-toggle{display:none!important}"}</style></noscript>
-    <button className="catalog-filter-toggle commerce-button" aria-expanded={open} aria-controls="catalog-filter-fields" onClick={() => setOpen(!open)}>Filtros {open ? "−" : "+"}</button>
-    <Form ref={formRef} id="catalog-filter-form" action={basePath} scroll={false} className="catalog-filter-fields" data-open={open} onChange={event => {
+    <button className="catalog-filter-toggle commerce-button" aria-expanded={open} aria-controls={fieldsId} onClick={() => setOpen(!open)}>Filtros {open ? "−" : "+"}</button>
+    <Form ref={formRef} id={formId} action={basePath} scroll={false} className="catalog-filter-fields" data-open={open} onChange={event => {
       const field = event.target;
       if (field instanceof HTMLSelectElement || (field instanceof HTMLInputElement && field.type === "checkbox")) {
         event.currentTarget.requestSubmit();
       }
     }}>
-      <div id="catalog-filter-fields">
+      <div id={fieldsId}>
         <h2>Refinar sua busca</h2>
         {query.q ? <input type="hidden" name="q" value={query.q} /> : null}
         <fieldset className="catalog-intention-filters"><legend>Intenção</legend>
@@ -63,5 +72,6 @@ export function CatalogFilters({ query, categories, basePath, categoryId }: { qu
 }
 
 export function CatalogSort({ value }: { value: CatalogQuery["sort"] }) {
-  return <label className="catalog-sort">Ordenar por<select name="ordem" form="catalog-filter-form" defaultValue={value} onChange={event => event.currentTarget.form?.requestSubmit()}>{Object.entries(sortOptions).map(([key, item]) => <option key={key} value={key}>{item.label}</option>)}</select><noscript><button form="catalog-filter-form">Ordenar</button></noscript></label>;
+  const formId = useContext(CatalogFormId);
+  return <label className="catalog-sort">Ordenar por<select name="ordem" form={formId} defaultValue={value} onChange={event => event.currentTarget.form?.requestSubmit()}>{Object.entries(sortOptions).map(([key, item]) => <option key={key} value={key}>{item.label}</option>)}</select><noscript><button form={formId}>Ordenar</button></noscript></label>;
 }

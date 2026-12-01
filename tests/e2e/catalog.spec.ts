@@ -6,7 +6,7 @@ test("catálogo filtra, ordena e preserva a consulta na paginação", async ({ p
   await expect(page.locator(".product-card")).toHaveCount(12);
   await expect(page.getByRole("link", { name: "Próxima página" })).toHaveCount(0);
   await expect(page.locator(".product-card h2").first()).toHaveText("Artesanato 1");
-  const sort = page.getByLabel("Ordenar por");
+  const sort = page.getByRole("combobox", { name: /Ordenar por/ });
   await sort.focus();
   await sort.selectOption("maior_preco");
   await expect(page.locator(".product-card h2").first()).toHaveText("Artesanato 12");
