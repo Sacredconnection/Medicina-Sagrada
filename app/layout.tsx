@@ -1,4 +1,5 @@
 import { HomeNewsletterSection } from "@/components/home-newsletter-section";
+import { InstagramSection } from "@/components/instagram-section";
 import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
@@ -63,6 +64,7 @@ export default function RootLayout({
           <Header />
           <main id="conteudo">{children}</main>
           <HomeNewsletterSection />
+          <InstagramSection />
           <Footer />
         </CartProvider>
         <JsonLd data={[organizationSchema, websiteSchema]} />

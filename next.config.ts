@@ -14,7 +14,7 @@ const reportOnlyCsp = [
   `script-src 'self'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline' https://use.typekit.net https://p.typekit.net",
   "font-src 'self' data: https://use.typekit.net https://p.typekit.net",
-  `img-src 'self' data: blob: ${wordpressOrigin.origin} https://i.ytimg.com https://img.youtube.com`,
+  `img-src 'self' data: blob: ${wordpressOrigin.origin} https://i.ytimg.com https://img.youtube.com https://*.cdninstagram.com https://*.fbcdn.net`,
   `connect-src 'self'${process.env.NODE_ENV === "development" ? " ws: wss:" : ""}`,
   `frame-src ${allowedPlayers}`,
   "object-src 'none'",
