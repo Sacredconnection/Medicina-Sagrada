@@ -135,7 +135,7 @@ test("produto mostra galeria, avaliações da API e acesso seguro para avaliar",
   await page.getByRole("button", { name: "Carregar mais avaliações" }).click();
   await expect(page.locator(".review")).toHaveCount(7);
   await expect(page.getByRole("heading", { name: "Compartilhe sua experiência" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Acessar a loja para avaliar" })).toHaveAttribute("href", "http://127.0.0.1:4010/product/colar-de-sementes/#reviews");
+  await expect(page.getByRole("link", { name: "Faça login para avaliar" })).toHaveAttribute("href", "http://127.0.0.1:4010/product/colar-de-sementes/#reviews");
   await expect(page.locator('input[type="password"]')).toHaveCount(0);
 });
 
