@@ -1,4 +1,4 @@
-import { CategoryEditorialIndex } from "@/components/category-editorial-index";
+import { SectionIndex } from "@/components/section-index";
 import { RichText } from "@/components/rich-text";
 import { buildCategoryEditorial } from "@/lib/category-editorial";
 import { cleanHtml } from "@/lib/html";
@@ -14,7 +14,7 @@ export function CategoryEditorial({ html, categoryName }: { html: string; catego
     <section className={`category-editorial${content.items.length > 1 ? " category-editorial-with-index" : ""}`} aria-label={categoryName}>
       <style>{ethnicityStyles}</style>
       {content.items.length > 1 ? (
-        <CategoryEditorialIndex items={content.items} categoryName={categoryName} />
+        <SectionIndex items={content.items} title="Neste conteúdo" label={`Índice do conteúdo de ${categoryName}`} />
       ) : null}
       <RichText html={content.html} />
     </section>

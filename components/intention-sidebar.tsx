@@ -3,7 +3,7 @@ import { intentions } from "@/lib/intencoes";
 
 function IntentionLinks({ currentSlug }: { currentSlug: string }) {
   return <>
-    <ul className="intention-sidebar-links">
+    <ul className="section-index-links">
       {intentions.map(({ slug, name }) => <li key={slug}>
         <Link href={`/intencoes/${slug}/`} aria-current={slug === currentSlug ? "page" : undefined}>
           {name}
@@ -20,8 +20,8 @@ export function IntentionSidebar({ currentSlug }: { currentSlug: string }) {
       <h2>Intenções</h2>
       <IntentionLinks currentSlug={currentSlug} />
     </nav>
-    <details className="intention-sidebar-mobile" key={currentSlug}>
-      <summary>Escolher intenção <span aria-hidden="true">⌄</span></summary>
+    <details className="intention-sidebar-mobile section-index-mobile" key={currentSlug}>
+      <summary>Escolher intenção</summary>
       <nav aria-label="Escolher intenção"><IntentionLinks currentSlug={currentSlug} /></nav>
     </details>
   </aside>;

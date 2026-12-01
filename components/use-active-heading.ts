@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState, type RefObject } from "react";
+import { useEffect, useState } from "react";
 
-export function useActiveHeading(items: readonly { id: string }[], navRef?: RefObject<HTMLElement | null>) {
+export function useActiveHeading(items: readonly { id: string }[]) {
   const [activeId, setActiveId] = useState(items[0]?.id ?? "");
   useEffect(() => {
     const headings = items
@@ -14,9 +14,7 @@ export function useActiveHeading(items: readonly { id: string }[], navRef?: RefO
     let frame = 0;
     const updateActiveHeading = () => {
       frame = 0;
-      const activationLine = navRef?.current
-        ? (Number.parseFloat(getComputedStyle(navRef.current).top) || 0) + 24
-        : (Number.parseFloat(getComputedStyle(headings[0]).scrollMarginTop) || 0) + 2;
+      const activationLine = (Number.parseFloat(getComputedStyle(headings[0]).scrollMarginTop) || 0) + 2;
       let nextActiveId = headings[0].id;
 
       for (const heading of headings) {
@@ -39,7 +37,7 @@ export function useActiveHeading(items: readonly { id: string }[], navRef?: RefO
       window.removeEventListener("resize", scheduleUpdate);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [items, navRef]);
+  }, [items]);
 
   return [activeId, setActiveId] as const;
 }
