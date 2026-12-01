@@ -586,6 +586,25 @@ strong, b { font-weight: var(--weight-bold); }
 .home-hero-slide { position: absolute; inset: 0; min-height: inherit; opacity: 0; pointer-events: none; background-color: var(--forest-800); isolation: isolate; background-position: center; background-size: cover; transition: opacity 650ms cubic-bezier(0.16, 1, 0.3, 1); }
 .home-hero-slide::after { position: absolute; z-index: 0; inset: 0; background: linear-gradient(0deg, rgba(3, 13, 9, 0.18), transparent 32%), linear-gradient(90deg, rgba(3, 13, 9, 0.76) 0%, rgba(3, 13, 9, 0.48) 34%, rgba(3, 13, 9, 0.12) 70%, rgba(3, 13, 9, 0.02) 100%); pointer-events: none; content: ""; }
 .home-hero-slide.is-active { z-index: 1; opacity: 1; pointer-events: auto; }
+
+@supports (animation-range: exit) and (view-timeline-name: --hero-scroll) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-hero { view-timeline-name: --hero-scroll; }
+    .home-hero-slide > .surface-image {
+      --hero-travel: clamp(4rem, 12vw, 10rem);
+      inset-block-start: calc(-1 * var(--hero-travel));
+      animation: hero-parallax linear both;
+      animation-timeline: --hero-scroll;
+      animation-range: exit;
+    }
+  }
+}
+
+@keyframes hero-parallax {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--hero-travel)); }
+}
+
 .home-hero[data-draggable] .home-hero-slide { touch-action: pan-y pinch-zoom; }
 @media (any-pointer: fine) {
   .home-hero[data-draggable] .home-hero-slide { cursor: grab; user-select: none; }
@@ -598,6 +617,9 @@ strong, b { font-weight: var(--weight-bold); }
 .home-hero h1 { max-width: 46rem; }
 .hero-title-primary,
 .hero-title-secondary { display: block; }
+
+.home-hero-slide:not(.is-active) .home-hero-copy { visibility: hidden; }
+
 .hero-title-primary { font-size: clamp(2.65rem, 4.7vw, 4.85rem); font-weight: var(--weight-extrabold); line-height: 0.94; letter-spacing: -0.035em; text-transform: uppercase; white-space: pre-line; }
 .hero-title-secondary { max-width: 22ch; margin-top: 0.38em; color: rgba(255, 254, 250, 0.94); font-size: clamp(1.8rem, 2.45vw, 2.65rem); font-weight: var(--weight-semibold); line-height: 1.06; letter-spacing: -0.025em; }
 .hero-title::after { display: block; width: 3rem; height: 0.125rem; margin-top: 1.25rem; background: var(--white); content: ""; }

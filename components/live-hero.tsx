@@ -1,8 +1,9 @@
 "use client";
 
+import { gsap } from "gsap";
 import Link from "next/link";
 import type { PointerEvent } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ResponsiveSurfaceImage } from "@/components/responsive-surface-image";
 
 export type HeroSlide = {
@@ -44,8 +45,27 @@ export function LiveHero({ slides }: LiveHeroProps) {
     })),
   );
   const currentVersions = useRef<Record<string, string>>({});
+  const activeCopy = useRef<HTMLDivElement>(null);
   const dragStart = useRef<{ pointerId: number; x: number; y: number } | null>(null);
   const suppressClick = useRef(false);
+
+  useLayoutEffect(() => {
+    const copy = activeCopy.current;
+    if (!copy) return;
+
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const entrance = gsap.timeline({
+        defaults: { ease: "sine.out", opacity: 0 },
+      });
+      entrance
+        .from(".hero-title-primary", { duration: 0.48, y: 22 })
+        .from(".hero-title-secondary, p", { duration: 0.8, y: 18 }, "<50%")
+        .from(".hero-actions", { duration: 0.9, y: 14 }, "<50%");
+    }, copy);
+
+    return () => media.revert();
+  }, [activeSlide]);
 
   function startDrag(event: PointerEvent<HTMLDivElement>) {
     if (!event.isPrimary) {
@@ -204,7 +224,7 @@ export function LiveHero({ slides }: LiveHeroProps) {
           >
             <ResponsiveSurfaceImage key={`${images.desktop}:${images.mobile}`} src={images.desktop} mobileSrc={images.mobile} fallbackSrc={slide.fallbackDesktopImage} fallbackMobileSrc={slide.fallbackMobileImage} eager={isActive} />
             <div className="container home-hero-inner">
-              <div className="home-hero-copy">
+              <div className="home-hero-copy" ref={isActive ? activeCopy : undefined}>
                 <h1 className="hero-title">
                   <span className="hero-title-primary">{slide.titlePrimary}</span>
                   <span className="hero-title-secondary">{slide.titleSecondary}</span>
