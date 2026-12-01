@@ -81,6 +81,11 @@ export function buildCategoryEditorial(html: string) {
         <img src="/assets/partners/sacred-connection-logo.svg" alt="Sacred Connection" width="200" height="72" loading="lazy">
         <div><p>Nos Estados Unidos, você encontra nossos rapés na <strong>Sacred Connection</strong>, nossa loja parceira.</p>
         <a href="https://sacred-snuff.com/product-category/sacred-snuff-rape/">Ver rapés na Sacred Connection</a></div>
+      </div>
+      <div class="international-partner">
+        <img src="/assets/partners/maya-herbs-logo.svg" alt="Maya Herbs" width="200" height="72" loading="lazy">
+        <div><p>Na Europa, você encontra nossos rapés na <strong>Maya Herbs</strong>.</p>
+        <a href="https://www.mayaherbs.com/">Ver rapés na Maya Herbs</a></div>
       </div>`;
     }
     if (/^(img|picture)$/.test(node.name)) block = `<figure class="category-editorial-media">${block}</figure>`;
