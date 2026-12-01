@@ -49,6 +49,7 @@
   --group-space-medium: 1.5rem;
   --group-space-large: 2.5rem;
   --sticky-offset: 6.5rem;
+  --recommendation-rail-bottom: 1rem;
   --radius: 0.75rem;
   --shadow: 0 1.25rem 3rem rgba(11, 38, 29, 0.09);
 }
@@ -1198,6 +1199,17 @@ strong, b { font-weight: var(--weight-bold); }
 }
 .other-ethnicity-products { margin-top: var(--section-space-standard); padding-top: var(--section-space-compact); border-top: 1px solid var(--line); }
 .content-page:has(.category-recommendations) { padding-bottom: var(--group-space-large); }
+.content-page:has(+ .newsletter-note) { padding-bottom: 0; }
+.content-page + .newsletter-note { padding-block: var(--section-space-standard); }
+.content-page + .newsletter-note strong {
+  font-size: clamp(1rem, 3.5cqi, 3.25rem);
+  white-space: normal;
+  text-wrap: balance;
+}
+.content-page:has(.category-recommendations) + .newsletter-note {
+  /* The card rail already contributes bottom padding for its shadows. */
+  padding-top: calc(var(--section-space-standard) - var(--recommendation-rail-bottom));
+}
 .category-recommendations { container-type: inline-size; margin-top: var(--group-space-large); padding-top: var(--group-space-large); border-top: 1px solid var(--line); }
 .category-recommendations h2 { margin-bottom: var(--group-space-medium); font-size: var(--type-section-title); line-height: 1.1; }
 .category-recommendations-list {
@@ -1208,7 +1220,7 @@ strong, b { font-weight: var(--weight-bold); }
   gap: 1.25rem;
   overflow-x: auto;
   list-style: none;
-  padding: .25rem .25rem 1rem;
+  padding: .25rem .25rem var(--recommendation-rail-bottom);
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
   scrollbar-color: var(--forest-650) transparent;
