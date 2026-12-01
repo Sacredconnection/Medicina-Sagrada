@@ -2173,11 +2173,12 @@ strong, b { font-weight: var(--weight-bold); }
   grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.45fr);
 }
 .about-page .article-header::after {
-  width: min(100%, 8rem);
-  height: 0.25rem;
+  width: min(100%, 17rem);
+  aspect-ratio: 3.3;
   align-self: end;
   justify-self: end;
-  background: var(--cta-accent);
+  background: url("/assets/logo/medicina-sagrada-logo-01.svg") center top / contain no-repeat;
+  border-bottom: 0.25rem solid var(--cta-accent);
   content: "";
 }
 .about-page .article-header h1 {
@@ -2282,7 +2283,7 @@ strong, b { font-weight: var(--weight-bold); }
 }
 @media (max-width: 800px) {
   .about-page .article-header { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .about-page .article-header::after { width: 4rem; justify-self: start; }
+  .about-page .article-header::after { width: min(100%, 11rem); justify-self: end; }
   .about-page .article-header h1 { font-size: clamp(3.4rem, 16vw, 5rem); }
   .about-content { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .about-content > p { max-width: 100%; }
