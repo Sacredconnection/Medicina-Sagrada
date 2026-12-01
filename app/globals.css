@@ -1022,7 +1022,8 @@ strong, b { font-weight: var(--weight-bold); }
   gap: .75rem 2rem;
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
-.instagram-heading h2 { margin: 0; color: var(--forest-950); font-size: var(--type-section-title); letter-spacing: -.035em; line-height: 1.05; text-wrap: balance; }
+.instagram-heading h2 { display: flex; align-items: flex-start; gap: .22em; margin: 0; color: var(--forest-950); font-size: var(--type-section-title); letter-spacing: -.035em; line-height: 1.05; text-wrap: balance; }
+.instagram-heading h2 svg { flex: none; }
 .instagram-heading p { grid-column: 1; max-width: 64ch; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
 .instagram-profile {
   grid-column: 2;

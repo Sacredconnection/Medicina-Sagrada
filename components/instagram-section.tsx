@@ -50,8 +50,12 @@ export function InstagramSection() {
       <div className="container">
         <header className="instagram-heading">
           <h2 id="instagram-title">
-            Siga a Medicina Sagrada
-            <span className="sr-only"> no Instagram</span>
+            <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <path d="M17.5 6.5h.01" />
+            </svg>
+            <span>Siga a Medicina Sagrada<span className="sr-only"> no Instagram</span></span>
           </h2>
           <p>Conheça quem está por trás de cada preparo e acompanhe as histórias dos povos da floresta.</p>
           <a className="instagram-profile" href={profile} aria-label="Seguir @medicinasagradabr no Instagram">
