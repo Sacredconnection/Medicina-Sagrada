@@ -28,6 +28,15 @@ import {
 
 export const revalidate = 900;
 
+const categoryTributes: Record<string, string> = {
+  "/product-category/rape/": "Cada povo tem seu jeito de preparar o rapé.",
+  "/product-category/medicinais/sananga-medicinais/": "O cuidado começa na colheita da raiz.",
+  "/product-category/incensos/": "Que cada aroma nos lembre da floresta.",
+  "/product-category/acessorios/": "Honra às mãos que dão forma a cada peça.",
+  "/product-category/artesanato/": "Celebramos o saber de quem cria com as mãos.",
+  "/product-category/kits/": "Cada escolha carrega uma história que honramos.",
+};
+
 type CategoryPageProps = {
   params: Promise<{ slug: string[] }>;
   searchParams: Promise<SearchValues>;
@@ -217,13 +226,17 @@ export default async function ProductCategoryPage({
   );
 
   if (!ethnicityTheme && !bannerAsset) {
+    const tribute = categoryTributes[parsed.basePath];
     return (
-      <div className="container content-page">
-        {pageHeader}
-        {catalogContent}
-        {recommendations}
-        <JsonLd data={breadcrumbSchema(breadcrumbs)} />
-      </div>
+      <>
+        <div className="container content-page">
+          {pageHeader}
+          {catalogContent}
+          {recommendations}
+          <JsonLd data={breadcrumbSchema(breadcrumbs)} />
+        </div>
+        {tribute && <p className="newsletter-note"><strong>{tribute}</strong></p>}
+      </>
     );
   }
 
