@@ -1,5 +1,4 @@
-import { HomeNewsletterSection } from "@/components/home-newsletter-section";
-import { InstagramSection } from "@/components/instagram-section";
+import { HomeAndAboutSections } from "@/components/home-and-about-sections";
 import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
@@ -63,8 +62,7 @@ export default function RootLayout({
         <CartProvider checkoutUrl={config.wooCheckoutUrl}>
           <Header />
           <main id="conteudo">{children}</main>
-          <InstagramSection />
-          <HomeNewsletterSection />
+          <HomeAndAboutSections />
           <Footer />
         </CartProvider>
         <JsonLd data={[organizationSchema, websiteSchema]} />
