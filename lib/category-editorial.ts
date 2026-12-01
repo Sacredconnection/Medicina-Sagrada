@@ -1,9 +1,18 @@
 import { parseDocument } from "htmlparser2";
 import { findAll, getOuterHTML, textContent } from "domutils";
+import { getEthnicityTheme } from "./ethnicity-colors.ts";
 
 /** Adapt already sanitized legacy HTML without rewriting its content. */
 export function buildCategoryEditorial(html: string) {
   const document = parseDocument(html);
+  for (const element of findAll(el => /^h[1-6]$/.test(el.name) || el.name === "a", document.children)) {
+    const category = element.name === "a"
+      ? element.attribs.href?.match(/^(?:(?:https?:)?\/\/(?:www\.)?medicinasagrada\.com\.br)?\/product-category\/rape\/([^/?#]+)\/?(?:[?#].*)?$/i)?.[1]
+      : textContent(element);
+    if (!category) continue;
+    const theme = getEthnicityTheme([{ name: category, slug: category }]);
+    if (theme) element.attribs.class = `${element.attribs.class ?? ""} editorial-ethnicity-${theme.aliases[0]}`.trim();
+  }
   const items: { id: string; label: string }[] = [];
   const usedIds = new Set(findAll(e => Boolean(e.attribs.id), document.children).map(e => e.attribs.id));
   type ContentNode = (typeof document.children)[number];
