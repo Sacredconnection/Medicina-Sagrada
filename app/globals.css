@@ -1009,10 +1009,10 @@ strong, b { font-weight: var(--weight-bold); }
 }
 .newsletter-note strong {
   display: block;
-  font-size: min(4.25rem, 4.5cqi);
+  font-size: clamp(1rem, 3.5cqi, 3.25rem);
   font-weight: var(--weight-extrabold);
   letter-spacing: -0.035em;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 .instagram-section { padding-block: clamp(3rem, 5vw, 5rem); }
 .instagram-heading {
@@ -1202,11 +1202,6 @@ strong, b { font-weight: var(--weight-bold); }
 .content-page:has(.category-recommendations) { padding-bottom: var(--group-space-large); }
 .content-page:has(+ .newsletter-note) { padding-bottom: 0; }
 .content-page + .newsletter-note { padding-block: var(--section-space-standard); }
-.content-page + .newsletter-note strong {
-  font-size: clamp(1rem, 3.5cqi, 3.25rem);
-  white-space: normal;
-  text-wrap: balance;
-}
 .content-page:has(.category-recommendations) + .newsletter-note {
   /* The card rail already contributes bottom padding for its shadows. */
   padding-top: calc(var(--section-space-standard) - var(--recommendation-rail-bottom));
