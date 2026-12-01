@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoria de espaçamento e fluxo · Medicina Sagrada</title>
+<style>
+* { box-sizing: border-box }
+body { max-width: 54rem; margin: auto; padding: 2rem clamp(1rem,4vw,3rem) 4rem; color: #183425; font: 1rem/1.6 system-ui,sans-serif }
+h1,h2,h3 { line-height: 1.2; text-wrap: balance }
+h2 { margin-top: 2.5rem; border-top: 1px solid #becbc2; padding-top: 1.25rem }
+h3 { margin: 1.75rem 0 .5rem }
+p { margin: .5rem 0 1rem }
+code { overflow-wrap: anywhere }
+table { width: 100%; border-collapse: collapse }
+th,td { padding: .6rem .4rem; border-bottom: 1px solid #d2dcd5; text-align: left; vertical-align: top }
+</style>
+<main>
+<p>Medicina Sagrada · 1 de dezembro de 2026</p>
+<h1>Auditoria de espaçamento e fluxo das seções</h1>
+<p>A correção prioritária está na descrição de produto, onde um link estoura a largura da tela. Em Atendimento e Aprenda, o maior ganho vem da ordem em que o visitante encontra as ações. A home já tem uma regra consistente de separação externa.</p>
+<h2>Achados em ordem de prioridade</h2>
+<h3>1. A descrição de produto cria rolagem horizontal no celular</h3>
+<p>Na ficha Rapé Yawanawá – Tsunu, a URL do Instituto Socioambiental ocupa cerca de 415 px numa coluna de 358 px. Em uma tela de 390 px, o documento chega a 430–431 px. O transbordamento afeta a página inteira, inclusive fora da descrição.</p>
+<p><strong>Correção verificada no navegador.</strong> Apliquei temporariamente <code>.product-description a { overflow-wrap: anywhere }</code>. O documento voltou a medir exatamente 320, 360 e 390 px nas três larguras correspondentes, preservando o link. Origem do conteúdo em <code>app/product/[slug]/page.tsx:126</code>.</p>
+<h3>2. Em Atendimento, os horários empurram o primeiro canal para a segunda tela</h3>
+<p>Em 390 × 844, o primeiro link de contato começa a 1.347 px do topo. Em 768 px, começa a 1.342 px. Na coluna única, o visitante passa pela introdução, símbolo, nota e quadro completo de horários antes de encontrar o canal prometido pelo título.</p>
+<p><strong>Ajuste.</strong> Na próxima revisão, colocar os canais logo após a apresentação e os horários em seguida, com a mesma ordem de leitura e de teclado. Preservar a composição lado a lado no desktop. Validar se o primeiro canal aparece na primeira tela de 844 px. Ver <code>components/contact-page.tsx:76</code> e <code>app/globals.css:1689</code>.</p>
+<h3>3. A enciclopédia de Aprenda distancia os guias do blog</h3>
+<p>Em 390 px, os dez cards dos povos ocupam uma seção de 7.588 px. Ela começa a 1.908 px e a seção que leva ao blog começa a aproximadamente 9.495 px. Em 768 px são 3.999 px de enciclopédia e, em 1.440 px, 3.290 px. A maior diferença vem da mudança de uma para duas e três colunas. Reduzir apenas o vão de 24 px entre cards teria pouco efeito.</p>
+<p><strong>Ajuste.</strong> Oferecer junto à entrada da enciclopédia um atalho para a continuação editorial. Cada povo mantém seu espaço e o visitante pode escolher o percurso. Ver <code>app/aprenda/page.tsx:30</code> e <code>app/aprenda/aprenda.css:48</code>.</p>
+<h3>4. Na categoria de etnia, duas vitrines consecutivas mudam o sentido da navegação no tablet</h3>
+<p>Em Katukina, a 768 px, “Conheça rapés de outros povos” distribui quatro produtos em duas linhas de 358 px por card. A grade mede 1.185 px de altura. Logo depois, “Aplicadores selecionados” exibe os quatro produtos numa faixa horizontal, com cards de 240 px e 461 px de altura total. Em 1.440 px, ambas exibem quatro cards lado a lado. Em 390 px, ambas permitem deslizar.</p>
+<p><strong>Ajuste.</strong> Compartilhar o comportamento de tablet entre essas duas vitrines. Para manter o foco no catálogo da etnia e encurtar o final da página, usar a faixa horizontal nas duas, com indicação de continuação e acesso por teclado. Ver <code>app/globals.css:1161</code> e <code>app/globals.css:1187</code>. A medição inclui a implementação local de recomendações em andamento.</p>
+<h2>Ritmo compartilhado</h2>
+<table>
+<thead><tr><th>Transição</th><th>390 e 768 px</th><th>1.440 px</th></tr></thead>
+<tbody>
+<tr><td>Hero → benefícios</td><td>0 px</td><td>0 px</td></tr>
+<tr><td>Margem entre as demais seções da home</td><td>16 px</td><td>24 px</td></tr>
+<tr><td>Busca → conteúdo da newsletter, somando padding inferior da página, margem externa e padding superior da newsletter</td><td>64 + 16 + 56 = 136 px</td><td>101 + 24 + 86 ≈ 211 px</td></tr>
+</tbody></table>
+<p>A home cumpre o padrão de <code>docs/ESPACAMENTO.md</code>. A margem ao redor da newsletter também segue o padrão. Se for necessário aproximá-la do conteúdo em uma rota, a revisão deve começar pelo padding de encerramento daquela página. Uma redução global atingiria também páginas que já têm um fechamento compacto, como as categorias com recomendações.</p>
+<h2>Cobertura e limites</h2>
+<p>Inspeção do código dos 19 arquivos de página do App Router, do layout compartilhado e dos estilos globais, de Aprenda e de Conta. No servidor local, 26 URLs foram abertas em Chrome com larguras de 390, 768 e 1.440 px. Os achados acima foram conferidos com medidas do DOM após a renderização. Valores de altura variam com o conteúdo do CMS e as fontes carregadas.</p>
+<ul>
+<li><strong>Descoberta e compra.</strong> Home, busca, categoria Rapé, subcategoria Katukina, tag de produto, ficha Yawanawá – Tsunu, índice e detalhe de intenção, questionário, sacola e entrada do checkout.</li>
+<li><strong>Editorial.</strong> Aprenda, guia Primeiro Rapé, blog, artigo Rapé, arquivo de categoria e arquivo de tag Kuntanawa.</li>
+<li><strong>Institucional e serviço.</strong> Sobre Nós, Atacado, Atendimento, Privacidade, Trocas e devoluções, acesso à conta, diagnóstico e página inexistente. A tentativa com uma tag inexistente também exibiu a página 404.</li>
+<li><strong>Estados.</strong> Sacola vazia confirmada. O GET do checkout encaminha à sacola. Conta autenticada, sacola cheia, pagamento externo e demais variações de conteúdo do CMS ficaram fora da validação visual. As medições usam viewports emulados.</li>
+</ul>
+</main>
+</html>

@@ -1155,6 +1155,32 @@ strong, b { font-weight: var(--weight-bold); }
   .category-editorial-index { display: none; }
 }
 .other-ethnicity-products { margin-top: var(--section-space-standard); padding-top: var(--section-space-compact); border-top: 1px solid var(--line); }
+.content-page:has(.category-recommendations) { padding-bottom: var(--group-space-large); }
+.category-recommendations { container-type: inline-size; margin-top: var(--group-space-large); padding-top: var(--group-space-large); border-top: 1px solid var(--line); }
+.category-recommendations h2 { margin-bottom: var(--group-space-medium); font-size: var(--type-section-title); line-height: 1.1; }
+.category-recommendations-list {
+  margin: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max(calc((100% - 3.75rem) / 4), min(76%, 15rem));
+  gap: 1.25rem;
+  overflow-x: auto;
+  list-style: none;
+  padding: .25rem .25rem 1rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--forest-650) transparent;
+}
+.category-recommendations-list > li { min-width: 0; scroll-snap-align: start; }
+.category-recommendations-list .product-card { height: 100%; }
+.recommendations-scroll-hint { margin: 0 0 .75rem; color: var(--muted); }
+/* Each card tops out at 15rem here, with 1.25rem gaps and .5rem of list padding. */
+@container (width < 31.75rem) {
+  .recommendations-scroll-hint { display: flex; }
+}
+@container (width < 48rem) {
+  .recommendations-scroll-hint:is([data-count="3"], [data-count="4"]) { display: flex; }
+}
 .other-ethnicity-products-heading { margin-bottom: var(--group-space-large); text-align: center; }
 .other-ethnicity-products-heading h2 { font-size: var(--type-section-title); font-weight: var(--weight-bold); line-height: 1.1; }
 .other-ethnicity-products-heading p { margin-top: .75rem; color: var(--muted); font-size: var(--type-body); line-height: 1.6; }

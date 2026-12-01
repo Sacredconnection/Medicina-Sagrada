@@ -12,6 +12,15 @@
         ],
         "createdAt": "2026-11-26T13:44:54.877Z",
         "reason": "Revisão de UX: a borda acompanha o ícone e o texto Inscrição recebida no estado de sucesso da newsletter."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/AUDITORIA-ESPACAMENTOS-2026-12-01.html"
+        ],
+        "createdAt": "2026-12-01T13:57:30.240Z",
+        "reason": "Revisão Codex: Chrome em 390 e 1440 px renderiza h1/h2/h3/p em 32/24/18,72/16 px. Dois degraus excedem 1,25x."
       }
     ]
   }

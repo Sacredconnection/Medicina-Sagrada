@@ -14,6 +14,7 @@ import { RichText } from "@/components/rich-text";
 import { getCategoryContent } from "@/lib/category-content";
 import { getCategoryDescription } from "@/lib/category-descriptions";
 import { CategoryEditorial } from "@/components/category-editorial";
+import { CategoryRecommendations } from "@/components/category-recommendations";
 import { getEthnicityBannerAsset } from "@/lib/ethnicity-banner-assets";
 import {
   breadcrumbSchema,
@@ -209,11 +210,18 @@ export default async function ProductCategoryPage({
     </>
   );
 
+  const recommendations = (
+    <Suspense fallback={null}>
+      <CategoryRecommendations categories={categories} recommendApplicators={inRapeCategory} />
+    </Suspense>
+  );
+
   if (!ethnicityTheme && !bannerAsset) {
     return (
       <div className="container content-page">
         {pageHeader}
         {catalogContent}
+        {recommendations}
         <JsonLd data={breadcrumbSchema(breadcrumbs)} />
       </div>
     );
@@ -252,6 +260,7 @@ export default async function ProductCategoryPage({
             <OtherEthnicityProducts category={category} categories={categories} />
           </Suspense>
         ) : null}
+        {recommendations}
       </div>
       <JsonLd data={breadcrumbSchema(breadcrumbs)} />
     </div>
