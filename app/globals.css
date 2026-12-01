@@ -1008,6 +1008,22 @@ strong, b { font-weight: var(--weight-bold); }
 .newsletter-section { margin-block: var(--home-section-gap); --newsletter-background-image: url("/assets/home/newsletter/background/medicina-sagrada-newsletter-background-desktop.webp"); padding-block: var(--section-space-standard); background-color: var(--white); background-image: var(--newsletter-background-image); background-position: center; background-repeat: no-repeat; background-size: cover; background-attachment: scroll; }
 .newsletter-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem clamp(2.5rem, 5vw, 5rem); }
 .newsletter-layout > * { grid-column: 1; }
+.newsletter-section:has(+ .newsletter-note) { margin-bottom: 0; }
+.newsletter-note {
+  container-type: inline-size;
+  margin: 0;
+  padding: clamp(2.5rem, 5vw, 5rem) clamp(.5rem, 2vw, 1.25rem);
+  color: var(--forest-650);
+  line-height: 1.05;
+  text-align: center;
+}
+.newsletter-note strong {
+  display: block;
+  font-size: min(4.25rem, 4.5cqi);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
 .instagram-section { padding-block: clamp(3rem, 5vw, 5rem); }
 .instagram-heading {
   display: grid;

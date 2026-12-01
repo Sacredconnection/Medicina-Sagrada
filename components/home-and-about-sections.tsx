@@ -12,6 +12,7 @@ export function HomeAndAboutSections() {
     <>
       <InstagramSection />
       <HomeNewsletterSection />
+      <p className="newsletter-note"><strong>Feito com respeito à floresta e aos seus povos.</strong></p>
     </>
   );
 }
