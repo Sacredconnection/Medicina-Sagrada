@@ -54,8 +54,7 @@ export function Footer() {
               height={300}
             />
           </ScrollToTopLink>
-          <p>Conhecimentos ancestrais, arte e cultura das populações indígenas e tradicionais do Brasil.</p>
-          <span className="footer-note">Feito com respeito à floresta e aos seus povos.</span>
+          <p>A <strong>Medicina Sagrada</strong> propõe valorizar e promover conhecimentos ancestrais de medicinas, arte e cultura<br />das populações indígenas e tradicionais do Brasil, gerando renda para suas comunidades.</p>
         </div>
         <nav className="footer-nav" aria-label="Produtos">
           <p className="footer-title">Explore</p>
