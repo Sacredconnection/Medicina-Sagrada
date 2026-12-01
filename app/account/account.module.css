@@ -27,7 +27,7 @@
 .login label { display: grid; gap: .45rem; font-weight: 600; }
 .login input { width: 100%; min-height: 46px; border: 1px solid #99a79c; border-radius: .5rem; padding-inline: .8rem; font: inherit; }
 .login button { background: var(--forest-800); border: 0; color: white; }
-.login p[role="alert"] { margin: 0; color: #87371f; }
+.login p[role="alert"] { margin: 0; color: var(--error-text); }
 .tabs { display: flex; border-bottom: 1px solid var(--line); }
 .tabs a { flex: 1; padding: .8rem; text-align: center; }
 .tabs a[aria-current] { border-bottom: 3px solid var(--forest-800); font-weight: 700; }

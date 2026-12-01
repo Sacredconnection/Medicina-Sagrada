@@ -29,6 +29,7 @@ test("a sacola indica qual ação está em andamento", async ({ page }) => {
   };
   await whilePending("**/api/cart/", () => increase.click(), checkQuantity);
   await expect(drawer).toContainText("Quantidade: 2");
+  await expect(drawer.getByText("Atualizando quantidade…", { exact: true })).toBeHidden();
   await drawer.getByRole("link", { name: "Ver minha sacola" }).click();
   await expect(page.locator(".bag-item-price")).toContainText("118,00");
   await whilePending("**/api/cart/", () => increase.click(), checkQuantity);

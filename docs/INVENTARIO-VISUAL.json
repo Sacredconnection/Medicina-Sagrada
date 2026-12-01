@@ -3,7 +3,12 @@
   "method": "Leitura estática de app/, components/ e lib/. Inclui somente tokens globais com referências var(). Declarações locais registram uso no CSS, não visibilidade ou precedência na cascata. Não determina seletores mortos, carregamento de fontes ou disponibilidade externa. SVGs, bitmaps e estilos remotos não são inventariados.",
   "sources": [
     "app/[...slug]/page.tsx",
-    "app/account/route.ts",
+    "app/account/account-edit-form.tsx",
+    "app/account/account.module.css",
+    "app/account/actions.ts",
+    "app/account/api.ts",
+    "app/account/customer-area.tsx",
+    "app/account/page.tsx",
     "app/api/cart/route.ts",
     "app/api/checkout/route.ts",
     "app/api/commerce-status/route.ts",
@@ -21,6 +26,7 @@
     "app/aprenda/aprenda.css",
     "app/aprenda/layout.tsx",
     "app/aprenda/page.tsx",
+    "app/atendimento/page.tsx",
     "app/blog/[[...page]]/page.tsx",
     "app/blog/error.tsx",
     "app/blog/layout.tsx",
@@ -47,11 +53,13 @@
     "app/sitemap.ts",
     "app/tag/[...slug]/page.tsx",
     "components/about-contact-section.tsx",
+    "components/about-video.tsx",
     "components/adobe-fonts-stylesheet.tsx",
     "components/article-content.tsx",
     "components/article-sidebar.tsx",
     "components/benefits-strip.tsx",
     "components/blog-article.tsx",
+    "components/blog-product-sidebar.tsx",
     "components/breadcrumbs.tsx",
     "components/cart-drawer.tsx",
     "components/cart-link.tsx",
@@ -76,6 +84,7 @@
     "components/home-newsletter-section.tsx",
     "components/home-product-grid.tsx",
     "components/home-youtube-section.tsx",
+    "components/intention-card-media.tsx",
     "components/intention-sidebar.tsx",
     "components/json-ld.tsx",
     "components/learn-header-background.tsx",
@@ -103,6 +112,7 @@
     "components/route-scroll-reset.tsx",
     "components/scroll-to-top-link.tsx",
     "components/shipping-calculator.tsx",
+    "components/use-active-heading.ts",
     "components/wholesale-page.tsx",
     "lib/api.ts",
     "lib/archive-path.ts",
@@ -118,6 +128,7 @@
     "lib/commerce-diagnostics.ts",
     "lib/commerce.ts",
     "lib/config.ts",
+    "lib/contact.ts",
     "lib/diagnostic-request.ts",
     "lib/diagnostics.ts",
     "lib/ethnicity-banner-assets.ts",
@@ -130,6 +141,7 @@
     "lib/newsletter.ts",
     "lib/other-ethnicity-products.ts",
     "lib/plain-text.ts",
+    "lib/product-intentions.ts",
     "lib/purchase-price.ts",
     "lib/rate-limit.ts",
     "lib/revalidation.ts",
@@ -155,6 +167,10 @@
       "referenced": true,
       "references": [
         {
+          "file": "app/account/account.module.css",
+          "count": 1
+        },
+        {
           "file": "app/globals.css",
           "count": 60
         }
@@ -177,12 +193,16 @@
       "referenced": true,
       "references": [
         {
+          "file": "app/account/account.module.css",
+          "count": 4
+        },
+        {
           "file": "app/aprenda/aprenda.css",
           "count": 4
         },
         {
           "file": "app/globals.css",
-          "count": 149
+          "count": 151
         }
       ]
     },
@@ -245,7 +265,7 @@
         },
         {
           "file": "app/globals.css",
-          "count": 18
+          "count": 19
         }
       ]
     },
@@ -255,12 +275,16 @@
       "referenced": true,
       "references": [
         {
+          "file": "app/account/account.module.css",
+          "count": 6
+        },
+        {
           "file": "app/aprenda/aprenda.css",
           "count": 1
         },
         {
           "file": "app/globals.css",
-          "count": 96
+          "count": 98
         }
       ]
     },
@@ -285,12 +309,31 @@
       "referenced": true,
       "references": [
         {
+          "file": "app/account/account.module.css",
+          "count": 1
+        },
+        {
           "file": "app/aprenda/aprenda.css",
           "count": 15
         },
         {
           "file": "app/globals.css",
-          "count": 93
+          "count": 94
+        }
+      ]
+    },
+    {
+      "name": "--error-text",
+      "value": "#7a2820",
+      "referenced": true,
+      "references": [
+        {
+          "file": "app/account/account.module.css",
+          "count": 1
+        },
+        {
+          "file": "app/globals.css",
+          "count": 1
         }
       ]
     },
@@ -305,7 +348,7 @@
         },
         {
           "file": "app/globals.css",
-          "count": 114
+          "count": 115
         }
       ]
     },
@@ -331,7 +374,7 @@
         },
         {
           "file": "app/globals.css",
-          "count": 37
+          "count": 38
         }
       ]
     },
@@ -372,7 +415,7 @@
         },
         {
           "file": "app/globals.css",
-          "count": 21
+          "count": 20
         }
       ]
     },
@@ -420,7 +463,7 @@
       "references": [
         {
           "file": "app/globals.css",
-          "count": 51
+          "count": 52
         }
       ]
     },
@@ -431,7 +474,7 @@
       "references": [
         {
           "file": "app/globals.css",
-          "count": 83
+          "count": 84
         }
       ]
     },
@@ -464,7 +507,7 @@
       "references": [
         {
           "file": "app/globals.css",
-          "count": 30
+          "count": 31
         }
       ]
     },
@@ -563,7 +606,7 @@
       "references": [
         {
           "file": "app/globals.css",
-          "count": 8
+          "count": 7
         }
       ]
     },
@@ -604,7 +647,7 @@
       "references": [
         {
           "file": "app/globals.css",
-          "count": 4
+          "count": 5
         }
       ]
     },
@@ -663,7 +706,7 @@
       "references": [
         {
           "file": "app/globals.css",
-          "count": 1
+          "count": 2
         }
       ]
     },
@@ -674,7 +717,7 @@
       "references": [
         {
           "file": "app/globals.css",
-          "count": 7
+          "count": 8
         }
       ]
     },
@@ -696,7 +739,7 @@
       "references": [
         {
           "file": "app/globals.css",
-          "count": 17
+          "count": 19
         }
       ]
     },
@@ -788,9 +831,16 @@
   ],
   "mediaQueries": [
     {
+      "file": "app/account/account.module.css",
+      "queries": [
+        "(max-width:650px)"
+      ]
+    },
+    {
       "file": "app/aprenda/aprenda.css",
       "queries": [
         "(min-width: 1024px)",
+        "(hover: hover) and (prefers-reduced-motion: no-preference)",
         "(max-width: 767px)",
         "(max-width: 639px)",
         "(min-width: 640px)",
@@ -810,13 +860,14 @@
         "(max-width: 1000px)",
         "(max-width: 950px)",
         "(max-width: 550px)",
-        "(max-width: 767px)",
+        "(any-pointer: fine)",
         "(min-width: 761px)",
         "(min-width: 901px)",
         "(min-width: 1001px)",
         "(hover: hover)",
         "(min-width: 1101px)",
         "(max-width: 1100px)",
+        "(max-width: 767px)",
         "(pointer: coarse)",
         "(max-width: 800px)",
         "(max-width: 520px)",
@@ -826,11 +877,121 @@
         "(max-width: 760px)",
         "(max-width: 800px) and (prefers-reduced-motion: reduce)",
         "(min-width: 1001px) and (max-width: 1100px)",
-        "(max-width: 350px)"
+        "(max-width: 350px)",
+        "(min-width: 960px)",
+        "(max-width: 42rem)"
       ]
     }
   ],
   "cssDeclarations": [
+    {
+      "file": "app/account/account.module.css",
+      "selector": ".header h1",
+      "property": "font-size",
+      "value": "clamp(2rem, 4vw, 3rem)"
+    },
+    {
+      "file": "app/account/account.module.css",
+      "selector": ".header h1",
+      "property": "line-height",
+      "value": "1.15"
+    },
+    {
+      "file": "app/account/account.module.css",
+      "selector": ".exit, .login button",
+      "property": "font-weight",
+      "value": "600"
+    },
+    {
+      "file": "app/account/account.module.css",
+      "selector": ".exit",
+      "property": "background",
+      "value": "white"
+    },
+    {
+      "file": "app/account/account.module.css",
+      "selector": ".panel, .login",
+      "property": "background",
+      "value": "white"
+    },
+    {
+      "file": "app/account/account.module.css",
+      "selector": ".panel h2",
+      "property": "font-size",
+      "value": "1.45rem"
+    },
+    {
+      "file": "app/account/account.module.css",
+      "selector": ".panel thead",
+      "property": "font-size",
+      "value": ".85rem"
+    },
+    {
+      "file": "app/account/account.module.css",
+      "selector": ".status",
+      "property": "background",
+      "value": "#edf2ed"
+    },
+    {
+      "file": "app/account/account.module.css",
+      "selector": ".status",
+      "property": "color",
+      "value": "#254730"
+    },
+    {
+      "file": "app/account/account.module.css",
+      "selector": ".status",
+      "property": "font-size",
+      "value": ".85rem"
+    },
+    {
+      "file": "app/account/account.module.css",
+      "selector": ".login label",
+      "property": "font-weight",
+      "value": "600"
+    },
+    {
+      "file": "app/account/account.module.css",
+      "selector": ".login input",
+      "property": "border",
+      "value": "1px solid #99a79c"
+    },
+    {
+      "file": "app/account/account.module.css",
+      "selector": ".login button",
+      "property": "color",
+      "value": "white"
+    },
+    {
+      "file": "app/account/account.module.css",
+      "selector": ".tabs a[aria-current]",
+      "property": "font-weight",
+      "value": "700"
+    },
+    {
+      "file": "app/account/account.module.css",
+      "selector": ".login h2",
+      "property": "font-size",
+      "value": "1.4rem"
+    },
+    {
+      "file": "app/account/account.module.css",
+      "selector": ".accountNav a[aria-current]",
+      "property": "background",
+      "value": "#edf2ed"
+    },
+    {
+      "file": "app/account/account.module.css",
+      "selector": ".accountNav a[aria-current]",
+      "property": "font-weight",
+      "value": "700"
+    },
+    {
+      "file": "app/account/account.module.css",
+      "selector": ".sectionBody h3",
+      "property": "font-size",
+      "value": "1.25rem"
+    },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-page",
@@ -935,7 +1096,7 @@
     },
     {
       "file": "app/aprenda/aprenda.css",
-      "selector": ".learn-intro-home h1",
+      "selector": ".learn-intro-home .learn-label, .learn-intro-home h1",
       "property": "color",
       "value": "var(--white)"
     },
@@ -1548,6 +1709,12 @@
     {
       "file": "app/globals.css",
       "selector": ":root",
+      "property": "--error-text",
+      "value": "#7a2820"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ":root",
       "property": "--white",
       "value": "#ffffff"
     },
@@ -1733,6 +1900,18 @@
     },
     {
       "file": "app/globals.css",
+      "selector": ".review-form > .review-stars",
+      "property": "font-size",
+      "value": "1.25rem"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".review-form > .review-stars",
+      "property": "line-height",
+      "value": "1"
+    },
+    {
+      "file": "app/globals.css",
       "selector": ".review-form h3",
       "property": "font-size",
       "value": "clamp(1.4rem, 2vw, 1.7rem)"
@@ -1910,12 +2089,6 @@
       "selector": ".cart-drawer-items",
       "property": "scrollbar-color",
       "value": "var(--forest-650) var(--white)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".cart-drawer-item-price",
-      "property": "font-size",
-      "value": "1.125rem"
     },
     {
       "file": "app/globals.css",
@@ -2267,13 +2440,19 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".intention-products .section-heading h2",
+      "selector": ".intention-detail h1",
+      "property": "font-size",
+      "value": "clamp(1.75rem, 8vw, 2.25rem)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".intention-count.section-heading h2",
       "property": "font-size",
       "value": "var(--type-subsection-title)"
     },
     {
       "file": "app/globals.css",
-      "selector": ".intention-products .section-heading h2",
+      "selector": ".intention-count.section-heading h2",
       "property": "line-height",
       "value": "1.1"
     },
@@ -2568,12 +2747,6 @@
     {
       "file": "app/globals.css",
       "selector": ".commerce-error",
-      "property": "color",
-      "value": "#7a2820"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".commerce-error",
       "property": "font-size",
       "value": "var(--type-body-small)"
     },
@@ -2843,6 +3016,12 @@
     },
     {
       "file": "app/globals.css",
+      "selector": ".site-header",
+      "property": "box-shadow",
+      "value": "0 6px 12px -6px rgba(11, 38, 29, 0.28)"
+    },
+    {
+      "file": "app/globals.css",
       "selector": ".brand-symbol",
       "property": "font-family",
       "value": "var(--font-primary)"
@@ -3056,12 +3235,6 @@
       "selector": ".home-hero-slide::after",
       "property": "background",
       "value": "linear-gradient(0deg, rgba(3, 13, 9, 0.18), transparent 32%), linear-gradient(90deg, rgba(3, 13, 9, 0.76) 0%, rgba(3, 13, 9, 0.48) 34%, rgba(3, 13, 9, 0.12) 70%, rgba(3, 13, 9, 0.02) 100%)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".hero-dust-particle",
-      "property": "background",
-      "value": "radial-gradient(circle, rgba(255, 241, 209, 0.95) 0%, rgba(239, 214, 167, 0.55) 40%, rgba(239, 214, 167, 0) 75%)"
     },
     {
       "file": "app/globals.css",
@@ -3428,12 +3601,6 @@
       "selector": ".category-tile:is(:hover, :focus-visible) .category-tile-cta",
       "property": "box-shadow",
       "value": "0 0.45rem 1.1rem rgba(11, 38, 29, 0.22)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".incense-section",
-      "property": "--incense-background-color-previous",
-      "value": "var(--white)"
     },
     {
       "file": "app/globals.css",
@@ -4541,6 +4708,24 @@
     },
     {
       "file": "app/globals.css",
+      "selector": ".matcher-selection-note",
+      "property": "color",
+      "value": "var(--white)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".matcher-selection-note",
+      "property": "font-size",
+      "value": "1rem"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".matcher-selection-note",
+      "property": "font-weight",
+      "value": "var(--weight-semibold)"
+    },
+    {
+      "file": "app/globals.css",
       "selector": ".matcher-cart-error",
       "property": "font-size",
       "value": "var(--type-label)"
@@ -5204,6 +5389,12 @@
       "selector": ".product-card-link",
       "property": "background",
       "value": "var(--white)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".product-card-link",
+      "property": "box-shadow",
+      "value": "0 5px 14px -4px rgba(11, 38, 29, 0.14)"
     },
     {
       "file": "app/globals.css",
@@ -7025,6 +7216,12 @@
     },
     {
       "file": "app/globals.css",
+      "selector": ":is(.policy-index, .policy-index-mobile) a[aria-current=\"location\"]",
+      "property": "font-weight",
+      "value": "var(--weight-bold)"
+    },
+    {
+      "file": "app/globals.css",
       "selector": ".policy-content h2",
       "property": "font-size",
       "value": "clamp(1.75rem, 3vw, 2.4rem)"
@@ -7703,13 +7900,13 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".about-content > .video-container",
+      "selector": ".about-video-frame",
       "property": "box-shadow",
       "value": "0 1.5rem 3.5rem rgba(11, 38, 29, 0.16)"
     },
     {
       "file": "app/globals.css",
-      "selector": ".about-content > .video-container",
+      "selector": ".about-video-frame",
       "property": "line-height",
       "value": "0"
     },
@@ -7867,7 +8064,7 @@
       "file": "app/globals.css",
       "selector": ".blog-header h1",
       "property": "font-size",
-      "value": "clamp(3.75rem, 7vw, 6rem)"
+      "value": "clamp(3rem, 5vw, 4.5rem)"
     },
     {
       "file": "app/globals.css",
@@ -7879,55 +8076,19 @@
       "file": "app/globals.css",
       "selector": ".blog-header h1",
       "property": "letter-spacing",
-      "value": "-0.04em"
+      "value": "-.04em"
     },
     {
       "file": "app/globals.css",
       "selector": ".blog-header h1",
       "property": "line-height",
-      "value": "0.84"
+      "value": "1"
     },
     {
       "file": "app/globals.css",
-      "selector": ".blog-header-introduction p:first-child",
+      "selector": ".blog-description",
       "property": "font-size",
-      "value": "var(--type-action)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".blog-header-introduction p:first-child",
-      "property": "font-weight",
-      "value": "var(--weight-bold)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".blog-header-introduction p:first-child",
-      "property": "letter-spacing",
-      "value": "0.08em"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".blog-header-introduction p:first-child",
-      "property": "line-height",
-      "value": "1.3"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".blog-header-introduction p:last-child",
-      "property": "font-size",
-      "value": "clamp(1rem, 1.4vw, 1.15rem)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".blog-header-introduction p:last-child",
-      "property": "line-height",
-      "value": "1.55"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".blog-featured",
-      "property": "background",
-      "value": "transparent"
+      "value": "var(--type-body)"
     },
     {
       "file": "app/globals.css",
@@ -8807,25 +8968,19 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ":is(.nav-list, .mobile-nav-list) .navigation-disclosure > summary > a",
-      "property": "letter-spacing",
-      "value": "inherit"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".nav-list > li > .navigation-disclosure > summary",
+      "selector": ".nav-list > li > .navigation-branch > .navigation-disclosure > summary",
       "property": "font-size",
       "value": "var(--type-label)"
     },
     {
       "file": "app/globals.css",
-      "selector": ".nav-list > li > .navigation-disclosure > summary",
+      "selector": ".nav-list > li > .navigation-branch > .navigation-disclosure > summary",
       "property": "font-weight",
       "value": "var(--weight-semibold)"
     },
     {
       "file": "app/globals.css",
-      "selector": ".nav-list > li > .navigation-disclosure > summary",
+      "selector": ".nav-list > li > .navigation-branch > .navigation-disclosure > summary",
       "property": "letter-spacing",
       "value": ".04em"
     },
@@ -8867,31 +9022,31 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".nav-list > li > .navigation-disclosure > summary",
+      "selector": ".nav-list > li > .navigation-branch > .navigation-branch-link",
       "property": "font-size",
       "value": "var(--type-caption)"
     },
     {
       "file": "app/globals.css",
-      "selector": ".nav-list > li > .navigation-disclosure > summary",
+      "selector": ".nav-list > li > .navigation-branch > .navigation-branch-link",
       "property": "letter-spacing",
       "value": ".035em"
     },
     {
       "file": "app/globals.css",
-      "selector": ".mobile-nav-list > li > .navigation-disclosure > summary",
+      "selector": ".mobile-nav-list > li > .navigation-branch > .navigation-branch-link,\r\n  .mobile-nav-list > li > .navigation-branch > details > summary",
       "property": "font-size",
       "value": "var(--type-label)"
     },
     {
       "file": "app/globals.css",
-      "selector": ".mobile-nav-list > li > .navigation-disclosure > summary",
+      "selector": ".mobile-nav-list > li > .navigation-branch > .navigation-branch-link,\r\n  .mobile-nav-list > li > .navigation-branch > details > summary",
       "property": "font-weight",
       "value": "var(--weight-bold)"
     },
     {
       "file": "app/globals.css",
-      "selector": ".mobile-nav-list > li > .navigation-disclosure > summary",
+      "selector": ".mobile-nav-list > li > .navigation-branch > .navigation-branch-link,\r\n  .mobile-nav-list > li > .navigation-branch > details > summary",
       "property": "letter-spacing",
       "value": ".04em"
     },
@@ -9362,6 +9517,42 @@
       "selector": ".matcher-section-intro::before",
       "property": "background",
       "value": "color-mix(in srgb, var(--forest-800) 88%, transparent)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".blog-products h2",
+      "property": "color",
+      "value": "var(--white)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".blog-products h2",
+      "property": "font-size",
+      "value": "1.125rem"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".blog-products h2",
+      "property": "font-weight",
+      "value": "var(--weight-bold)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".blog-products h2",
+      "property": "line-height",
+      "value": "1.3"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".blog-products li div",
+      "property": "font-size",
+      "value": ".95rem"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".blog-products li span, .blog-products small",
+      "property": "font-size",
+      "value": ".85rem"
     }
   ]
 }

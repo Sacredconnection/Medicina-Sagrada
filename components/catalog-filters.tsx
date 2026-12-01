@@ -13,9 +13,14 @@ export function CatalogFilters({ query, categories, basePath, categoryId }: { qu
   const [open, setOpen] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const appliedSearch = catalogSearch(query).toString();
+  const previousQuery = useRef({ appliedSearch, invalidPrice: query.invalidPrice });
   useLayoutEffect(() => {
     const form = formRef.current;
     if (!form) return;
+    // The server already rendered the initial defaults. A change can reach
+    // the select before hydration, so resetting on mount would erase it.
+    if (previousQuery.current.appliedSearch === appliedSearch && previousQuery.current.invalidPrice === query.invalidPrice) return;
+    previousQuery.current = { appliedSearch, invalidPrice: query.invalidPrice };
     // Restore the applied filters on history navigation without replacing focused controls.
     form.reset();
     const intention = form.elements.namedItem("intencao");

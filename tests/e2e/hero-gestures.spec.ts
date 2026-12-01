@@ -2,6 +2,29 @@ import { expect, test } from "@playwright/test";
 
 test.use({ reducedMotion: "reduce" });
 
+test.describe("rotação automática", () => {
+  test.use({ reducedMotion: "no-preference" });
+
+  test("preserva o foco no link quando o ponteiro sai do banner", async ({ page }) => {
+    await page.clock.install();
+    await page.goto("/");
+    const second = page.getByRole("button", { name: "Mostrar banner 2 de 2" });
+    await second.click();
+    await expect(second).toHaveAttribute("aria-pressed", "true");
+    const link = page.locator(".home-hero-slide.is-active a");
+    await link.hover();
+    await link.focus();
+    await page.mouse.move(0, 0);
+    await page.clock.fastForward(8000);
+    await expect(second).toHaveAttribute("aria-pressed", "true");
+    await expect(link).toBeFocused();
+
+    await page.getByRole("button", { name: "Buscar produtos" }).focus();
+    await page.clock.fastForward(8000);
+    await expect(second).toHaveAttribute("aria-pressed", "false");
+  });
+});
+
 test.describe("banner no celular", () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
 

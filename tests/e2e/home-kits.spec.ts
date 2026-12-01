@@ -1,25 +1,45 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type APIRequestContext } from "@playwright/test";
 
 test.skip(process.env.HOME_KITS_FIXTURE !== "1", "Requires the home kits fixture.");
 
-test("a home alterna os kits ao recarregar e ao voltar da categoria", async ({ page }) => {
-  await page.goto("/");
+// Both catalogs use the same local WooCommerce URL and Next fetch cache.
+async function invalidateCatalog({ request }: { request: APIRequestContext }) {
+  const response = await request.post("/api/revalidate/", {
+    headers: { Authorization: "Bearer test-only-revalidation-secret-not-for-production" },
+    data: { path: "/" },
+  });
+  expect(response.ok()).toBe(true);
+}
+test.beforeAll(invalidateCatalog);
+test.afterAll(invalidateCatalog);
+
+test("a home alterna os kits ao recarregar e ao voltar da categoria", async ({ page, request }) => {
+  const response = await request.get("http://127.0.0.1:4010/wp-json/wc/store/v1/products?category=12");
+  expect(response.ok()).toBe(true);
+  const kits: { id: number; permalink: string }[] = await response.json();
+  expect(kits).toHaveLength(7);
+  const paths = new Map(kits.map(kit => [String(kit.id), new URL(kit.permalink).pathname]));
   const cards = page.locator(".kits-grid .kit-card-item");
-  async function selection() {
-    const links = await cards.evaluateAll(items => items.map(item => item.getAttribute("href")));
-    return links;
+  async function selectionAfterVisit(distinctKits: number) {
+    const readHistory = () => page.evaluate((): string[] => JSON.parse(
+      localStorage.getItem("medicina-sagrada:home-kits") ?? "[]",
+    ));
+    await expect.poll(readHistory).toHaveLength(distinctKits);
+    const selection = (await readHistory()).slice(-3);
+    const expectedLinks = selection.map(id => paths.get(id));
+    await expect.poll(() => cards.evaluateAll(items => items.map(item => item.getAttribute("href")))).toEqual(expectedLinks);
+    return selection;
   }
-  await expect(cards).toHaveCount(3);
-  await expect.poll(() => page.evaluate(() => localStorage.getItem("medicina-sagrada:home-kits"))).not.toBeNull();
-  const first = await selection();
+
+  await page.goto("/");
+  const first = await selectionAfterVisit(3);
   await page.reload();
-  await expect.poll(async () => (await selection()).filter(link => !first.includes(link)).length).toBe(3);
-  const second = await selection();
+  const second = await selectionAfterVisit(6);
+  expect(second.every(id => !first.includes(id))).toBe(true);
   await page.getByRole("link", { name: "Explorar todos os kits" }).click();
   await expect(page).toHaveURL(/\/product-category\/kits\//);
   await page.goBack();
-  await expect.poll(async () => {
-    const third = await selection();
-    return third.length === 3 && third.every(link => !second.includes(link)) && new Set([...first, ...second, ...third]).size === 7;
-  }).toBe(true);
+  const third = await selectionAfterVisit(7);
+  expect(third.every(id => !second.includes(id))).toBe(true);
+  expect(new Set([...first, ...second, ...third]).size).toBe(7);
 });

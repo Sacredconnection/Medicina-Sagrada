@@ -44,9 +44,11 @@ async function scan(directory) {
 
 for (const directory of ["app", "components", "lib"]) await scan(directory);
 // Brand vectors only: partner identities and ethnicity accents have their own palettes.
+const partnerLogos = new Set(["public/assets/logo/mastercard.svg", "public/assets/logo/visa.svg"]);
 for (const directory of ["public/assets/logo", "public/assets/contato"]) {
   for (const file of await readdir(new URL(`${directory}/`, root))) {
-    if (file.endsWith(".svg")) validate(await readFile(new URL(`${directory}/${file}`, root), "utf8"), `${directory}/${file}`);
+    const asset = `${directory}/${file}`;
+    if (file.endsWith(".svg") && !partnerLogos.has(asset)) validate(await readFile(new URL(asset, root), "utf8"), asset);
   }
 }
 if (failures.length) {

@@ -30,6 +30,7 @@ Todos os demais verdes são apoios. Não representam alternativas às duas cores
 | `--line` | `#D9D6C7` | Neutro: bordas e divisórias |
 | `--ink` | `#14251D` | Texto principal de apoio |
 | `--muted` | `#68736B` | Texto secundário de apoio |
+| `--error-text` | `#7A2820` | Apoio local |
 | `--white` | `#FFFFFF` | Neutro: superfícies e texto invertido |
 | `--header-white` | `#FFFFFF` | Neutro: fundo do header |
 | `--cta-on-accent` | `#06140F` | Texto escuro sobre preenchimento laranja |
@@ -63,7 +64,9 @@ O laranja de marca usa sempre #EF4929 sólido, sem transparência, mistura ou gr
 
 | Arquivo | Cores literais presentes |
 | --- | --- |
+| `public/assets/logo/mastercard.svg` | `#000000`, `#FF5F00`, `#EB001B`, `#F79E1B` |
 | `public/assets/logo/medicina-sagrada-logo-01.svg` | `#EF4929`, `#1A4020` |
+| `public/assets/logo/visa.svg` | `#222357`, `#254AA5` |
 | `public/assets/contato/simbolo-contato-fundo-claro.svg` | `#EF4929`, `#19401F` |
 | `public/assets/partners/maya-herbs-logo.svg` | `#CC6632`, `#989836` |
 | `public/assets/partners/sacred-connection-logo.svg` | `#268072` |

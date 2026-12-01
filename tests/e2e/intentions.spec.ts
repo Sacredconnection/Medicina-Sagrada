@@ -6,6 +6,10 @@ test("intenção inclui principais e secundárias, preserva paginação e aparec
   await expect(page).toHaveURL(/intencao=foco-e-clareza/);
   await expect(page.locator(".catalog-toolbar")).toContainText("13 produtos encontrados");
   await expect(page.locator(".product-card")).toHaveCount(12);
+  await page.goBack();
+  await expect(page.getByRole("combobox", { name: /Buscar por intenção/ })).toHaveValue("");
+  await page.goForward();
+  await expect(page.getByRole("combobox", { name: /Buscar por intenção/ })).toHaveValue("foco-e-clareza");
   await page.getByRole("link", { name: "Próxima página" }).click();
   await expect(page).toHaveURL(/intencao=foco-e-clareza/);
   await expect(page.locator(".product-card")).toHaveCount(1);

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { CSSProperties, PointerEvent } from "react";
+import type { PointerEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { ResponsiveSurfaceImage } from "@/components/responsive-surface-image";
 
@@ -29,22 +29,12 @@ type HeroImages = {
 
 const AUTOPLAY_DELAY = 7000;
 const SWIPE_DISTANCE = 48;
-// Ajuste aqui a quantidade de poeira; no mobile mostramos uma a cada duas.
-const DUST_PARTICLE_COUNT = 234;
-// Posições determinísticas espalhadas pelo banner, sem repetir os pontos de origem.
-const dustParticles = Array.from({ length: DUST_PARTICLE_COUNT }, (_, index) => ({
-  "--dust-x": `${((((index + 1) * 0.7548776662466927) % 1) * 100).toFixed(3)}%`,
-  "--dust-y": `${((((index + 1) * 0.5698402909980532) % 1) * 100).toFixed(3)}%`,
-  "--dust-size": `${1.5 + ((index * 7) % 6) * 0.5}px`,
-  "--dust-opacity": 0.22 + ((index * 3) % 7) * 0.055,
-  "--dust-duration": `${18 + ((index * 7) % 17)}s`,
-  "--dust-delay": `${-((index * 13) % 35)}s`,
-  "--dust-drift": `${20 + ((index * 11) % 55)}px`,
-}) as CSSProperties);
 
 export function LiveHero({ slides }: LiveHeroProps) {
   const [activeSlide, setActiveSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [hasFocusWithin, setHasFocusWithin] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const isPaused = hasFocusWithin || isHovered;
   const [isAutoplayStopped, setIsAutoplayStopped] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [currentImages, setCurrentImages] = useState<HeroImages[]>(() =>
@@ -179,11 +169,12 @@ export function LiveHero({ slides }: LiveHeroProps) {
       aria-roledescription="carrossel"
       className="home-hero"
       data-draggable={slides.length > 1 || undefined}
-      data-dust-paused={isAutoplayStopped || undefined}
-      onBlurCapture={() => setIsPaused(false)}
-      onFocusCapture={() => setIsPaused(true)}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      onBlurCapture={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setHasFocusWithin(false);
+      }}
+      onFocusCapture={() => setHasFocusWithin(true)}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
       {slides.map((slide, index) => {
         const isActive = index === activeSlide;
@@ -212,11 +203,6 @@ export function LiveHero({ slides }: LiveHeroProps) {
             }}
           >
             <ResponsiveSurfaceImage key={`${images.desktop}:${images.mobile}`} src={images.desktop} mobileSrc={images.mobile} fallbackSrc={slide.fallbackDesktopImage} fallbackMobileSrc={slide.fallbackMobileImage} eager={isActive} />
-            <div aria-hidden="true" className="hero-dust">
-              {dustParticles.map((style, particleIndex) => (
-                <span className="hero-dust-particle" key={particleIndex} style={style} />
-              ))}
-            </div>
             <div className="container home-hero-inner">
               <div className="home-hero-copy">
                 <h1 className="hero-title">

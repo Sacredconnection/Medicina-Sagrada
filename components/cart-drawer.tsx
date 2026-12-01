@@ -60,11 +60,12 @@ export function CartDrawer({ open, onClose, trigger }: { open: boolean; onClose:
             <div className="cart-drawer-item-actions">
               {editable ? <div className="bag-quantity" role="group" aria-label={`Quantidade de ${name}`}>
                 <button type="button" disabled={busy || loading || item.quantity - limits.multiple_of < limits.minimum} aria-label={`Diminuir quantidade de ${name}`} onClick={() => void mutate({ action: "update", key: item.key, quantity: item.quantity - limits.multiple_of })}>−</button>
-                <span aria-live="polite"><span className="sr-only">{updating ? "Atualizando quantidade: " : "Quantidade: "}</span>{item.quantity}</span>
+                <span aria-live="polite"><span className="sr-only">Quantidade: </span>{item.quantity}</span>
                 <button type="button" disabled={busy || loading || item.quantity + limits.multiple_of > limits.maximum} aria-label={`Aumentar quantidade de ${name}`} onClick={() => void mutate({ action: "update", key: item.key, quantity: item.quantity + limits.multiple_of })}>+</button>
               </div> : <p>Quantidade: {item.quantity}</p>}
               <button type="button" className="commerce-text-button" disabled={busy || loading} aria-label={`Remover ${name}`} onClick={() => void mutate({ action: "remove", key: item.key })}>Remover</button>
             </div>
+            {updating && <p className="purchase-detail" role="status">Atualizando quantidade…</p>}
           </div>
         </article>;
       })}
