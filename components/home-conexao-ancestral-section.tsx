@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import { motion, type Variants } from "motion/react";
 
 const assetBase = "/assets/home/conexao-ancestral";
 
@@ -89,9 +89,6 @@ const photoVariants: Variants = {
 };
 
 export function HomeConexaoAncestralSection() {
-  const reduceMotion = useReducedMotion();
-  const motionState = reduceMotion ? false : "hidden";
-
   return (
     <section
       className="ancestral-section"
@@ -112,7 +109,7 @@ export function HomeConexaoAncestralSection() {
           <div className="ancestral-layout">
             <motion.div
               className="ancestral-copy"
-              initial={motionState}
+              initial="hidden"
               variants={copyVariants}
               viewport={{ once: true, amount: 0.15 }}
               whileInView="visible"
@@ -161,7 +158,7 @@ export function HomeConexaoAncestralSection() {
 
             <motion.div
               className="ancestral-gallery"
-              initial={motionState}
+              initial="hidden"
               variants={galleryVariants}
               viewport={{ once: true, amount: 0.15 }}
               whileInView="visible"

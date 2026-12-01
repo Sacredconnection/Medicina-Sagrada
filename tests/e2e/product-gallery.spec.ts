@@ -5,7 +5,7 @@ for (const width of [390, 768, 1920]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 2 });
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:3017/product/colar-de-sementes/");
-    const main = page.locator(".product-main-image img");
+    const main = page.getByRole("button", { name: /^Imagem 1 de 2 de Colar de sementes\./ }).locator("img");
     await expect(main).toBeVisible();
     await expect.poll(() => main.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     const optimizedWidth = await main.evaluate(img => Number(new URL((img as HTMLImageElement).currentSrc).searchParams.get("w")));

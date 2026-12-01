@@ -1,17 +1,6 @@
-import { expect, test, type APIRequestContext } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 test.skip(process.env.HOME_KITS_FIXTURE !== "1", "Requires the home kits fixture.");
-
-// Both catalogs use the same local WooCommerce URL and Next fetch cache.
-async function invalidateCatalog({ request }: { request: APIRequestContext }) {
-  const response = await request.post("/api/revalidate/", {
-    headers: { Authorization: "Bearer test-only-revalidation-secret-not-for-production" },
-    data: { path: "/" },
-  });
-  expect(response.ok()).toBe(true);
-}
-test.beforeAll(invalidateCatalog);
-test.afterAll(invalidateCatalog);
 
 test("a home alterna os kits ao recarregar e ao voltar da categoria", async ({ page, request }) => {
   const response = await request.get("http://127.0.0.1:4010/wp-json/wc/store/v1/products?category=12");

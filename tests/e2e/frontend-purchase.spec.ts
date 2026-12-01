@@ -3,12 +3,13 @@ import { expect, test } from "@playwright/test";
 test("consulta de preço identifica o produto e acompanha a variação selecionada", async ({ page }) => {
   const consult = page.getByRole("link", { name: "Consultar preço pelo WhatsApp" });
   const add = page.getByRole("button", { name: "Adicionar à sacola", exact: true });
+  const unavailable = page.getByRole("button", { name: "Produto indisponível", exact: true });
   await page.goto("/product/colar-sob-consulta/");
   await expect(consult).toBeVisible();
   const simpleUrl = new URL((await consult.getAttribute("href"))!);
   expect(simpleUrl.origin + simpleUrl.pathname).toBe("https://wa.me/5522992289365");
   expect(simpleUrl.searchParams.get("text")).toContain("Colar & sementes");
-  await expect(page.locator(".purchase-panel button[type=submit]")).toBeDisabled();
+  await expect(unavailable).toBeDisabled();
 
   await page.goto("/product/pulseira-colorida/");
   await expect(consult).toHaveCount(0);
@@ -16,7 +17,7 @@ test("consulta de preço identifica o produto e acompanha a variação seleciona
   await expect(consult).toBeVisible();
   const variantUrl = new URL((await consult.getAttribute("href"))!);
   expect(variantUrl.searchParams.get("text")).toContain("Pulseira colorida (Cor: Açaí & areia)");
-  await expect(page.locator(".purchase-panel button[type=submit]")).toBeDisabled();
+  await expect(unavailable).toBeDisabled();
   await page.getByRole("radio", { name: /Verde/ }).check();
   await expect(consult).toHaveCount(0);
   await expect(add).toBeEnabled();

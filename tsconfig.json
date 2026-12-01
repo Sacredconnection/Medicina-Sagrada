@@ -35,8 +35,14 @@
     ".next/dev/types/**/*.ts",
     "**/*.ts",
     "**/*.tsx",
-    ".next-e2e/types/**/*.ts",
-    ".next-e2e/dev/types/**/*.ts"
+    ".next-e2e/standard/types/**/*.ts",
+    ".next-e2e/standard/dev/types/**/*.ts",
+    ".next-e2e/kits/types/**/*.ts",
+    ".next-e2e/kits/dev/types/**/*.ts",
+    ".next-e2e/ritual/types/**/*.ts",
+    ".next-e2e/ritual/dev/types/**/*.ts",
+    ".next-e2e/kits-ritual/types/**/*.ts",
+    ".next-e2e/kits-ritual/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

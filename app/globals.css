@@ -969,6 +969,9 @@ strong, b { font-weight: var(--weight-bold); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Override Motion's inline entrance styles from the first paint. */
+  .ancestral-copy, .ancestral-photo { opacity: 1 !important; transform: none !important; }
+  .ancestral-photo:hover img { transform: none; }
   .ancestral-card, .ancestral-pillar-icon, .ancestral-photo, .ancestral-photo::after, .ancestral-photo img { transition: none; }
 }
 

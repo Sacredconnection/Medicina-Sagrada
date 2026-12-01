@@ -84,7 +84,7 @@ npm.cmd run build
 Remove-Item Env:NEXT_DIST_DIR
 ```
 
-E2E fixa `.next-e2e` no próprio config: variável no terminal não substitui esse valor. Não aplicar npm audit fix automaticamente nem reescrever módulos inteiros para um problema localizado.
+O Playwright guarda os dados de cada catálogo em uma subpasta de `.next-e2e`: `standard`, `kits`, `ritual` ou `kits-ritual`, conforme as fixtures ativas. Isso mantém as respostas do WooCommerce e as páginas geradas vinculadas ao catálogo de cada execução. A configuração do Playwright define `NEXT_DIST_DIR`. Não aplicar npm audit fix automaticamente nem reescrever módulos inteiros para um problema localizado.
 
 ## Evidência da revisão atual
 
