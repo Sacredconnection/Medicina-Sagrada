@@ -63,8 +63,8 @@ export default function RootLayout({
         <CartProvider checkoutUrl={config.wooCheckoutUrl}>
           <Header />
           <main id="conteudo">{children}</main>
-          <HomeNewsletterSection />
           <InstagramSection />
+          <HomeNewsletterSection />
           <Footer />
         </CartProvider>
         <JsonLd data={[organizationSchema, websiteSchema]} />

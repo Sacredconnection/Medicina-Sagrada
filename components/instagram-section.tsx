@@ -55,28 +55,28 @@ export function InstagramSection() {
           </h2>
           <p>Conheça quem está por trás de cada preparo e acompanhe as histórias dos povos da floresta.</p>
           <a className="instagram-profile" href={profile} aria-label="Seguir @medicinasagradabr no Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
-              <circle cx="12" cy="12" r="4.4" />
-              <circle cx="17.7" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
+            <Image src="/assets/instagram/perfil.webp" width={40} height={40} alt="" />
+            <span>
+              <strong>Seguir no Instagram</strong>
+              <small>@medicinasagradabr</small>
+            </span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              <path d="M6 18 18 6M6 6h12v12" />
             </svg>
-            Seguir no Instagram
           </a>
         </header>
         <ul className="instagram-posts">
           {posts.map(post => (
             <li key={post.id}>
-              <a href={`https://www.instagram.com/${post.format}/${post.id}/`} aria-label={post.title} title={post.title}>
+              <a href={`https://www.instagram.com/${post.format}/${post.id}/`} aria-label={`${post.format === "reel" ? "Reel" : "Publicação"}: ${post.title}`} title={post.title}>
                 <Image className="instagram-cover" src={post.cover ?? `/assets/instagram/${post.id}.webp`}
                   unoptimized={Boolean(post.cover)} width={640} height={800}
                   sizes="(max-width: 600px) 48vw, (max-width: 1100px) 32vw, (max-width: 1280px) 16vw, 208px" alt="" />
-                <span className="instagram-byline" aria-hidden="true">
-                  <Image className="instagram-avatar" src="/assets/instagram/perfil.webp" width={30} height={30} alt="" />
-                  <span className="instagram-byline-text">
-                    <strong>@medicinasagradabr</strong>
-                    <small>{post.format === "reel" ? "Reel" : "Publicação"}</small>
+                {post.format === "reel" && (
+                  <span className="instagram-reel" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3v10l8-5z" /></svg>
                   </span>
-                </span>
+                )}
               </a>
             </li>
           ))}
