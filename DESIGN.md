@@ -155,6 +155,8 @@ ser promovidas automaticamente a regra de toda a loja.
 
 ## Colors
 
+**Decisão de Danilo, 01/12/2026.** As cores atuais e suas aplicações estão aprovadas. Preserve a cor de cada texto, fundo, borda, ícone e estado de interação existente. As decisões de cor futuras se restringem aos novos elementos que Danilo solicitar. Achados de contraste em componentes existentes podem ser documentados e tratados por ajustes de tipografia ou composição que preservem suas cores.
+
 As duas cores principais fixas são **verde #1A4020** e **laranja #EF4929**.
 Não aproximar, substituir ou criar variações dessas cores principais sem nova
 orientação explícita de Danilo. Todos os outros verdes e as cores das etnias

@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Cores do site
+
+Preserve as cores existentes e os lugares onde cada uma é usada, inclusive nos estados de interação. Essa regra também vale para revisões de tipografia, contraste e acessibilidade. Quando Danilo solicitar um elemento novo, defina as cores somente para esse acréscimo.
