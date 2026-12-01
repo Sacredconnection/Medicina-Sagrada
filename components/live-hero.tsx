@@ -1,6 +1,6 @@
 "use client";
 
-import { gsap } from "gsap";
+import { animateTextEntrance } from "@/lib/text-entrance";
 import Link from "next/link";
 import type { PointerEvent } from "react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -53,18 +53,11 @@ export function LiveHero({ slides }: LiveHeroProps) {
     const copy = activeCopy.current;
     if (!copy) return;
 
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      const entrance = gsap.timeline({
-        defaults: { ease: "sine.out", opacity: 0 },
-      });
-      entrance
-        .from(".hero-title-primary", { duration: 0.48, y: 22 })
-        .from(".hero-title-secondary, p", { duration: 0.8, y: 18 }, "<50%")
-        .from(".hero-actions", { duration: 0.9, y: 14 }, "<50%");
-    }, copy);
-
-    return () => media.revert();
+    return animateTextEntrance(copy, {
+      title: ".hero-title-primary",
+      description: ".hero-title-secondary, p",
+      actions: ".hero-actions",
+    });
   }, [activeSlide]);
 
   function startDrag(event: PointerEvent<HTMLDivElement>) {
