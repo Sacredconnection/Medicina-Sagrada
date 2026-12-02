@@ -1018,11 +1018,24 @@ strong, b { font-weight: var(--weight-bold); }
   margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  gap: clamp(2rem, 4vw, 4rem);
 }
 .amazon-curiosity-heading { display: flex; align-items: flex-start; gap: .875rem; }
 .amazon-curiosity-heading svg { flex: none; width: 2rem; height: 2rem; }
+.amazon-curiosity-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  margin-top: .5rem;
+  color: inherit;
+  font-size: var(--type-body-small);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.amazon-curiosity-link:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
 .amazon-curiosity h2 {
   margin: 0;
   color: inherit;

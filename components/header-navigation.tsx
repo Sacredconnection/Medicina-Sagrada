@@ -193,7 +193,16 @@ export function HeaderNavigation({ items, mobile = false }: { items: NavigationI
       }
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || !menu?.open) return;
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (!mobile) {
+        const open = list.current?.querySelector<HTMLDetailsElement>("details.navigation-disclosure[open]");
+        if (open) {
+          open.open = false;
+          event.preventDefault();
+        }
+        return;
+      }
+      if (!menu?.open) return;
       if ((event.target as Element).closest("details.navigation-disclosure[open]")) return;
       event.preventDefault();
       closeMenu(true);
@@ -205,12 +214,14 @@ export function HeaderNavigation({ items, mobile = false }: { items: NavigationI
       if (event.relatedTarget && !menu?.contains(event.relatedTarget as Node)) closeMenu();
     };
     document.addEventListener("pointerdown", closeOutside);
-    menu?.addEventListener("keydown", closeOnEscape);
+    if (mobile) menu?.addEventListener("keydown", closeOnEscape);
+    else document.addEventListener("keydown", closeOnEscape);
     menu?.addEventListener("click", closeOnLink);
     menu?.addEventListener("focusout", closeOnFocusLeave);
     return () => {
       document.removeEventListener("pointerdown", closeOutside);
-      menu?.removeEventListener("keydown", closeOnEscape);
+      if (mobile) menu?.removeEventListener("keydown", closeOnEscape);
+      else document.removeEventListener("keydown", closeOnEscape);
       menu?.removeEventListener("click", closeOnLink);
       menu?.removeEventListener("focusout", closeOnFocusLeave);
     };

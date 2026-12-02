@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 const stories = [
   // Instituto Socioambiental, Povos Indígenas no Brasil, verbete Apurinã; pesquisa na comunidade Santa Rita, Beruri.
@@ -413,7 +414,15 @@ export function AmazonCuriosity() {
           </svg>
           <h2>{title}</h2>
         </div>
-        <p>{story}</p>
+        <div>
+          <p>{story}</p>
+          <Link className="amazon-curiosity-link" href="/blog/">
+            Leia mais histórias no blog
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 12h15m-6-6 6 6-6 6" />
+            </svg>
+          </Link>
+        </div>
       </div>
     </aside>
   );
