@@ -3,7 +3,7 @@ import Image from "next/image";
 import { config } from "@/lib/config";
 import { supportWhatsAppUrl } from "@/lib/contact";
 
-type ContactIconName = "email" | "whatsapp" | "clock";
+type ContactIconName = "email" | "whatsapp" | "clock" | "package" | "return";
 
 function ContactIcon({ name }: { name: ContactIconName }) {
   return (
@@ -18,6 +18,10 @@ function ContactIcon({ name }: { name: ContactIconName }) {
           <circle cx="12" cy="12" r="9" />
           <path d="M12 7v5l3 2" />
         </>
+      ) : name === "package" ? (
+        <path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10M7.5 4.5l9 5" />
+      ) : name === "return" ? (
+        <path d="m9 4-6 6 6 6m-6-6h12a5 5 0 0 1 0 10h-3" />
       ) : (
         <>
           <path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 20.5 11.6Z" />
@@ -134,6 +138,7 @@ export function ContactPage() {
         </div>
         <nav className="contact-shortcuts" aria-label="Atalhos de atendimento">
           <a href={config.wooAccountUrl}>
+            <ContactIcon name="package" />
             <span>
               <strong>Acompanhar pedidos</strong>
               <small>Acessar minha conta</small>
@@ -141,6 +146,7 @@ export function ContactPage() {
             <span className="contact-shortcut-action">Acessar</span>
           </a>
           <Link href="/refund_returns/">
+            <ContactIcon name="return" />
             <span>
               <strong>Trocas e devoluções</strong>
               <small>Ver orientações</small>
