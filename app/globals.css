@@ -941,18 +941,18 @@ strong, b { font-weight: var(--weight-bold); }
 .youtube-player-copy p { max-width: 70ch; margin: 0.65rem 0 0; color: rgba(255, 255, 255, 0.76); font-size: var(--type-body-small); line-height: 1.55; }
 
 /* Conexão Ancestral partnership */
-.ancestral-section { --ancestral-green: var(--forest-800); --ancestral-accent: #cfe1ae; --ancestral-red: #dc251e; scroll-margin-top: var(--sticky-offset); padding-block: var(--section-space-compact); background: var(--ancestral-green); }
+.ancestral-section { --ancestral-green: var(--forest-800); --ancestral-accent: #cfe1ae; --ancestral-red: #dc251e; scroll-margin-top: var(--sticky-offset); padding-block: clamp(1.25rem, 2.5vw, 2.5rem); background: var(--ancestral-green); }
 .ancestral-card { position: relative; overflow: hidden; padding: clamp(1.5rem, 4vw, 4rem); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: var(--radius); isolation: isolate; background: var(--ancestral-green); box-shadow: 0 1.5rem 3.75rem rgba(8, 31, 16, 0.24); color: var(--white); transition: border-color 300ms ease; }
 .ancestral-card:hover { border-color: rgba(255, 255, 255, 0.48); }
 .ancestral-watermark { position: absolute; z-index: -1; right: clamp(-11rem, -8vw, -6rem); bottom: clamp(-12rem, -10vw, -7rem); width: clamp(31rem, 52vw, 47rem); height: auto; opacity: 0.055; pointer-events: none; user-select: none; }
-.ancestral-layout { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(20rem, 5fr); align-items: center; gap: clamp(2.5rem, 5vw, 4rem); }
-.ancestral-copy { display: flex; min-width: 0; align-items: flex-start; flex-direction: column; gap: clamp(1.75rem, 3vw, 2.5rem); }
-.ancestral-logo { width: auto; height: clamp(4rem, 6vw, 5rem); object-fit: contain; }
+.ancestral-layout { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 3fr) minmax(20rem, 2fr); align-items: center; gap: clamp(2.5rem, 5vw, 4rem); }
+.ancestral-copy { display: flex; min-width: 0; align-items: flex-start; flex-direction: column; gap: clamp(1.25rem, 2vw, 2rem); }
+.ancestral-logo { width: auto; height: clamp(3.5rem, 5vw, 4.5rem); object-fit: contain; }
 .ancestral-introduction { display: grid; gap: 1rem; }
 .ancestral-introduction h2 { max-width: 17ch; color: var(--white); font-size: clamp(2.35rem, 4.35vw, 3.8rem); font-weight: var(--weight-black); letter-spacing: -0.04em; line-height: 1.02; text-wrap: balance; }
 .ancestral-introduction h2 span { color: var(--ancestral-accent); }
 .ancestral-introduction > p { max-width: 62ch; margin: 0; color: rgba(255, 255, 255, 0.84); font-size: clamp(1rem, 1.35vw, 1.125rem); line-height: 1.6; text-wrap: pretty; }
-.ancestral-pillars { display: grid; width: 100%; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.22); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2vw, 1.75rem); }
+.ancestral-pillars { display: grid; width: 100%; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.22); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2vw, 1.75rem); }
 .ancestral-pillar { display: flex; min-width: 0; align-items: flex-start; flex-direction: column; gap: 0.8rem; }
 .ancestral-pillar-icon { display: grid; width: 2.5rem; height: 2.5rem; flex: 0 0 auto; place-items: center; border-radius: 0.5rem; background: rgba(255, 255, 255, 0.1); color: var(--ancestral-accent); transition: background-color 220ms ease, color 220ms ease; }
 .ancestral-pillar:hover .ancestral-pillar-icon { background: rgba(255, 255, 255, 0.17); color: var(--white); }
@@ -974,20 +974,20 @@ strong, b { font-weight: var(--weight-bold); }
 
 @media (min-width: 1001px) {
   .ancestral-section { position: relative; overflow: hidden; isolation: isolate; background: var(--ancestral-green); }
-  .ancestral-card { position: static; padding-block: clamp(1.5rem, 3vw, 3rem); padding-inline: 0; border: 0; border-radius: 0; isolation: auto; box-shadow: none; }
+  .ancestral-card { position: static; padding-block: 0; padding-inline: 0; border: 0; border-radius: 0; isolation: auto; box-shadow: none; }
   .ancestral-watermark { z-index: 0; right: -7rem; bottom: -7rem; width: clamp(28rem, 35vw, 36rem); }
 }
 
 @media (max-width: 1000px) {
-  .ancestral-layout { grid-template-columns: minmax(0, 1fr); }
-  .ancestral-gallery { width: min(100%, 44rem); }
+  .ancestral-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .ancestral-gallery { width: min(100%, 36rem); margin-inline: auto; }
 }
 
 @media (max-width: 600px) {
-  .ancestral-card { padding: 1.5rem; }
-  .ancestral-copy { gap: 1.75rem; }
+  .ancestral-card { padding: 1.25rem; }
+  .ancestral-copy { gap: 1rem; }
   .ancestral-introduction h2 { max-width: 15ch; font-size: clamp(2.15rem, 10.5vw, 3rem); }
-  .ancestral-pillars { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .ancestral-pillars { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .ancestral-pillar { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.9rem; }
   .ancestral-cta { width: 100%; padding-inline: 1.15rem; }
   .ancestral-gallery, .ancestral-photo-grid { gap: 0.75rem; }
