@@ -371,6 +371,206 @@ const stories = [
     "A aliança pela\nfloresta em pé",
     "Unidos pelo respeito à natureza e às medicinas da mata, os povos Apurinã, Huni Kuin, Katukina, Kuntanawa, Nukini, Puyanawa, Shanenawa, Shawãdawa, Yawanawá e os caboclos amazônicos mostram todos os dias que cuidar da cultura é cuidar da própria vida da Amazônia.",
   ],
+  [
+    "A força da cinza\nde mulateiro",
+    "Entre os povos Huni Kuin, Katukina e Yawanawá, a árvore mulateiro — conhecida como a árvore da juventude por trocar de casca todos os anos — fornece uma cinza muito apreciada para o preparo de medicinas tradicionais voltadas à renovação e vitalidade.",
+  ],
+  [
+    "O festival\nda cultura Apurinã",
+    "Nas aldeias às margens do Rio Purus, o povo Apurinã realiza encontros culturais marcados pelo toque das flautas de taboca, apresentações de danças circulares e a partilha de pratos típicos feitos com peixe fresco, pupunha e farinha d'água.",
+  ],
+  [
+    "O preparo\nda sananga fresca",
+    "A extração do líquido da raiz da sananga pelos mestres raizeiros Katukina e Huni Kuin exige conhecimento preciso do tempo da lua e da idade do arbusto. O sumo leitoso é coado em fibras finas para garantir pureza e eficácia na limpeza visual e energética.",
+  ],
+  [
+    "A resistência\nda língua Kuntanawa",
+    "Após décadas de dispersão no período da borracha, o povo Kuntanawa iniciou um intenso movimento de revitalização linguística no Alto Juruá, resgatando palavras antigas com os anciãos e ensinando cantos tradicionais às crianças nas escolas das aldeias.",
+  ],
+  [
+    "O saber caboclo\ndas garrafadas",
+    "Nas comunidades caboclas da Amazônia, as garrafadas são preparadas pela maceração de raízes, cascas e sementes nativas em água ou destilados artesanais. Cada fórmula guarda segredos familiares transmitidos oralmente para fortalecer o organismo.",
+  ],
+  [
+    "O simbolismo\nda borboleta no Kenê",
+    "Nos grafismos geométricos do povo Huni Kuin, o padrão conhecido como txana ou o desenho das asas da borboleta representa a leveza, a transformação espiritual e a conexão com os espíritos alegres da floresta.",
+  ],
+  [
+    "A festa do peixe\nno Rio Gregório",
+    "Durante a época da vazante, quando os cardumes sobem os rios, famílias Yawanawá e Katukina reúnem-se nas praias de areia para celebrar a fartura da pesca, assando peixes na brasa e entoando cantos de agradecimento às águas.",
+  ],
+  [
+    "Os guardiões\ndas nascentes do Juruá",
+    "Habitantando regiões estratégicas do Vale do Juruá, os povos Nukini, Shawãdawa e Puyanawa protegem dezenas de nascentes e igarapés que alimentam os grandes rios da Amazônia, garantindo água limpa e biodiversidade preservada.",
+  ],
+  [
+    "A dança do jabuti\nentre os Shawãdawa",
+    "Nas celebrações da aldeia Foz do Nilo, a dança do jabuti traz humor e sabedoria para a roda. Os participantes imitam os passos lentos e firmes desse animal, lembrando que a paciência e a persistência superam qualquer obstáculo na mata.",
+  ],
+  [
+    "O uso ritual\ndo cachimbo caboclo",
+    "Entre os mestres curadores caboclos da Amazônia, o cachimbo esculpido em madeira de lei ou barro é usado para soprar fumaça aromática de tabaco e ervas secas, limpando o ambiente e guiando as rezas de cura.",
+  ],
+  [
+    "O canto da chuva\ndos Shanenawa",
+    "Em Feijó, no Acre, o povo Shanenawa preserva cantos específicos dedicados às chuvas que chegam após o verão amazônico. As melodias agradecem pela água que refresca a terra, enche os igarapés e faz brotar os roçados.",
+  ],
+  [
+    "A cinza de paricá\nna tradição amazônica",
+    "Utilizada em preparos tradicionais de povos como os Apurinã e comunidades ribeirinhas, a cinza obtida das vagens e cascas da árvore paricá carrega a força ancestral das grandes árvores da floresta tropical.",
+  ],
+  [
+    "O trançado\ndas redes de algodão",
+    "As mulheres Huni Kuin e Yawanawá dominam a arte do tear manual para confeccionar redes de dormir resistentes e macias. Tingidas com pigmentos naturais de cascas e folhas, essas peças acompanham a vida da família por gerações.",
+  ],
+  [
+    "A hospitalidade\nnas aldeias Puyanawa",
+    "Em Mâncio Lima, a chegada de visitantes às aldeias Puyanawa é sempre marcada pela partilha imediata do caiçuma fresco servido em cuias e pela apresentação das histórias de conquista e demarcação do território.",
+  ],
+  [
+    "O segredo da folha\nde chacrona",
+    "Cultivada com cuidado nos quintais agroflorestais dos povos Yawanawá, Huni Kuin e Katukina, a folha de chacrona deve ser colhida em horários específicos do dia para preservar sua energia e luz no preparo das medicinas sagradas.",
+  ],
+  [
+    "O som do búzio\ne da flauta de taquara",
+    "Nas alvoradas de festa entre os Noke Koî, o sopro forte em grandes caramujos ou flautas grossas de taquara ecoa pela mata, despertando a aldeia para o banho matinal no rio e o início das celebrações.",
+  ],
+  [
+    "A medicina do rapé\nsem tabaco de ervas finas",
+    "Preparado pelos raizeiros Kuntanawa e Shawãdawa, o rapé sem tabaco combina cinzas selecionadas de murici ou tsunu com pós aromáticos de folhas como alfazema-da-mata, eucalipto e manjericão, oferecendo limpeza suave e foco mental.",
+  ],
+  [
+    "Os contadores\nde histórias Nukini",
+    "Na Serra do Divisor, os anciãos Nukini mantêm vivo o costume de narrar os mitos do povo da onça ao entardecer, explicando aos jovens como os animais e os humanos falavam a mesma língua nos tempos antigos.",
+  ],
+  [
+    "A coleta do óleo\nde patauá",
+    "Nas comunidades caboclas e aldeias Apurinã, o óleo extraído da polpa do fruto da palmeira patauá é valorizado tanto na culinária quanto no cuidado com os cabelos e a pele, substituindo óleos industrializados com pureza total.",
+  ],
+  [
+    "O festival\nda amizade Yawanawá",
+    "Além do tradicional Festival Mariri, as aldeias Yawanawá promovem encontros menores voltados exclusivamente ao intercâmbio cultural, onde jovens aprendem com os mais velhos a arte da oratória, da pintura e do canto tradicional.",
+  ],
+  [
+    "A pintura corporal\ndo rastro da anta",
+    "Entre os Katukina e Huni Kuin, um dos padrões tradicionais aplicados com jenipapo nas pernas e braços imita as pegadas da anta na lama, simbolizando força, equilíbrio e firmeza ao caminhar pelas trilhas da floresta.",
+  ],
+  [
+    "O preparo do beiju\nde tapioca",
+    "Nas casas de farinha Puyanawa e Nukini, a goma decantada da mandioca é peneirada sobre chapas quentes de barro ou ferro, transformando-se em beijus crocantes servidos com castanha ralada ou peixe assado.",
+  ],
+  [
+    "A conexão com os espíritos\ndas árvores",
+    "Para os pajés Yawanawá e Shanenawa, árvores centenárias como a samaúma, o cumaru e a gameleira possuem guardiões espirituais. Antes de retirar qualquer casca ou resina, pede-se licença em silêncio e respeito.",
+  ],
+  [
+    "O jogo da corrida\ncom paneiro",
+    "Nos festivais culturais do povo Nukini, mulheres e homens competem carregando paneiros cheios de frutos da mata presos à testa por tiras de envira, celebrando a força e a resistência do trabalho cotidiano na aldeia.",
+  ],
+  [
+    "A sabedoria cabocla\ndas fases da lua",
+    "Os agricultores e extrativistas caboclos da Amazônia planejam todo o seu trabalho pelo calendário lunar: plantam raízes na lua minguante, colhem madeiras e palhas na lua nova e evitam cortar cipós na lua cheia.",
+  ],
+  [
+    "O canto da arara\nvermelha Shawãdawa",
+    "Nas cerimônias do povo Shawãdawa, os cantos que evocam a arara vermelha celebram a beleza das penas coloridas, a liberdade de voar sobre as copas das árvores e a alegria de viver em harmonia com a mata.",
+  ],
+  [
+    "A medicina\nda casca de cumaru",
+    "Utilizada tanto no preparo de rapés aromáticos quanto em banhos e defumações pelos povos Katukina e Kuntanawa, a casca do cumaru exala um perfume adocicado que acalma o coração e eleva o ânimo.",
+  ],
+  [
+    "O respeito aos rios\nna cultura Apurinã",
+    "Para os Apurinã do Rio Purus, os grandes rios e lagos são caminhos vivos habitados por seres encantados. Ao navegar por trechos profundos ou rebojos, os canoeiros mantêm o silêncio e o respeito às águas.",
+  ],
+  [
+    "Os adornos\nde sementes de jarina",
+    "Conhecida como o marfim vegetal da Amazônia, a semente da palmeira jarina é polida pelos artesãos Huni Kuin, Yawanawá e caboclos para esculpir pingentes, anéis e contas brancas que contrastam com o vermelho do urucum.",
+  ],
+  [
+    "O festival\nda cultura Katukina",
+    "Na Terra Indígena Campinas, os encontros do povo Noke Koî destacam a participação ativa das crianças nas danças circulares, garantindo que os passos, os ritmos e os cantos sejam transmitidos naturalmente desde a infância.",
+  ],
+  [
+    "A bebida\nde macaxeira doce",
+    "Diferente das bebidas fermentadas de festa, o caldo doce de macaxeira cozida e batida é servido diariamente nas aldeias Shanenawa e Puyanawa como alimento energético para crianças e trabalhadores dos roçados.",
+  ],
+  [
+    "O uso da palha\nde ouricuri nos telhados",
+    "As folhas da palmeira ouricuri são trançadas com precisão pelos construtores Yawanawá e Nukini para cobrir as malocas e casas comunitárias, criando telhados impermeáveis que duram muitos anos sob as chuvas tropicais.",
+  ],
+  [
+    "O sopro de cura\ncom tabaco e cinzas",
+    "Entre os mestres curadores caboclos e indígenas do Vale do Juruá, o rapé é utilizado não apenas em rituais noturnos, mas também para aliviar dores de cabeça, desobstruir a respiração na umidade da mata e trazer clareza imediata.",
+  ],
+  [
+    "A dança da cobra\ngrande Huni Kuin",
+    "Durante o festival Xinã Bena, filas extensas de dançarinos Huni Kuin serpenteiam pelo terreiro da aldeia de mãos dadas, imitando o movimento sinuoso da sucuri nos rios amazônicos em celebração à força da vida.",
+  ],
+  [
+    "Os guardiões\ndo Alto Rio Tejo",
+    "Vivendo na Reserva Extrativista do Alto Juruá, o povo Kuntanawa trabalha lado a lado com famílias ribeirinhas caboclas na proteção da floresta, unindo saberes indígenas e extrativistas na gestão sustentável do território.",
+  ],
+  [
+    "A pesca tradicional\ncom arco no igapó",
+    "Durante a cheia dos rios, quando as águas invadem a floresta, os pescadores Apurinã e Shawãdawa remam silenciosamente entre as árvores alagadas usando arcos e flechas especiais para capturar peixes que se alimentam dos frutos caídos.",
+  ],
+  [
+    "O preparo da tinta\nde jenipapo",
+    "Para obter o tom azul-escuro quase preto na pele, as artesãs Yawanawá e Huni Kuin ralam o fruto verde do jenipapo, espremem o sumo e o misturam com carvão vegetal fino antes de aplicar os traços com palitos de bambu.",
+  ],
+  [
+    "A festa da colheita\ndo amendoim",
+    "Nos roçados de praia dos rios do Acre, o amendoim nativo é colhido no verão amazônico. As famílias Puyanawa e Katukina celebram a colheita torrando os grãos e preparando paçocas tradicionais no pilão de madeira.",
+  ],
+  [
+    "O canto dos pássaros\nna língua Shanenawa",
+    "Como povo do pássaro azul, os Shanenawa possuem dezenas de cantos tradicionais que reproduzem a musicalidade das aves da floresta, celebrando o despertar da mata ao amanhecer.",
+  ],
+  [
+    "A resina de jatobá\nna cerâmica",
+    "Após queimar suas peças de barro, as ceramistas Apurinã e caboclas aplicam resina natural da árvore jatobá sobre a cerâmica ainda quente, criando um verniz impermeável e brilhante sem uso de produtos químicos.",
+  ],
+  [
+    "O ritual de agradecimento\npela caça",
+    "Quando um caçador Nukini retorna à aldeia com caça farta, a carne é dividida entre os parentes e os mais velhos, reafirmando o princípio amazônico de que o alimento da floresta pertence a toda a comunidade.",
+  ],
+  [
+    "A força da sananga\nnos rituais noturnos",
+    "Antes de iniciar os trabalhos espirituais com os cantos sagrados, muitos participantes Huni Kuin e Yawanawá aplicam gotas de sananga para limpar a visão interior e abrir a percepção para os ensinamentos da noite.",
+  ],
+  [
+    "Os grafismos nas cuias\nde beber caiçuma",
+    "As mulheres Katukina e Shawãdawa gravam desenhos geométricos na parte externa das cuias naturais usando pontas metálicas aquecidas, transformando cada recipiente de bebida em uma obra de arte única.",
+  ],
+  [
+    "A sabedoria cabocla\ndas marés e repiquetes",
+    "Os moradores caboclos das margens dos rios amazônicos reconhecem imediatamente o fenômeno do repiquete — a subida repentina das águas fora de época — observando a espuma na correnteza e o comportamento dos peixes.",
+  ],
+  [
+    "O encontro das mulheres\nartesãs do Juruá",
+    "Mulheres Yawanawá, Huni Kuin, Shanenawa e Puyanawa reúnem-se periodicamente para trocar técnicas de tecelagem, padrões de miçangas e conhecimentos sobre o tingimento natural de fibras da floresta.",
+  ],
+  [
+    "O cultivo da pimenta\nmurupi nas aldeias",
+    "Presente em quase todas as hortas familiares dos povos do Acre e Amazonas, a pimenta murupi é consumida fresca ou conservada no tucupi, trazendo sabor intenso e propriedades estimulantes à culinária amazônica.",
+  ],
+  [
+    "A música das maracas\ne tambores Kuntanawa",
+    "Nos festivais da aldeia Sete Estrelas, o povo Kuntanawa une o som grave dos tambores ao chocalhar sincronizado das maracas, criando uma atmosfera vibrante que convida todos a entrar na roda de dança.",
+  ],
+  [
+    "O respeito aos animais\nsagrados da mata",
+    "Para etnias como os Yawanawá, Nukini e Shawãdawa, certos animais — como a onça, a queixada, a arara e a jiboia — carregam significados espirituais profundos e são homenageados em cantos, nomes próprios e pinturas.",
+  ],
+  [
+    "A transmissão dos saberes\nna casa de farinha",
+    "Mais do que um local de trabalho, a casa de farinha nas comunidades caboclas e nas aldeias Puyanawa e Apurinã funciona como uma escola viva, onde os jovens aprendem paciência, cooperação e respeito aos alimentos da terra.",
+  ],
+  [
+    "O legado vivo\ndos povos da floresta",
+    "Através de seus festivais, cantos, artesanatos e medicinas tradicionais, os povos Apurinã, Huni Kuin, Katukina, Kuntanawa, Nukini, Puyanawa, Shanenawa, Shawãdawa, Yawanawá e os caboclos mantêm pulsar o coração cultural da Amazônia.",
+  ],
 ] as const;
 
 const excludedPages = new Set([
