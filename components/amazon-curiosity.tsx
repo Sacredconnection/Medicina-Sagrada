@@ -373,12 +373,22 @@ const stories = [
   ],
 ] as const;
 
+const excludedPages = new Set([
+  "/atacado",
+  "/atendimento",
+  "/politica-de-privacidade",
+  "/sobre-nos",
+  "/refund_returns",
+]);
+
 export function AmazonCuriosity() {
   const pathname = usePathname();
+  const storyPage = excludedPages.has(pathname.replace(/\/$/, "")) ? null : pathname;
   const [index, setIndex] = useState(0);
   const seenTitles = useRef<string[]>([]);
 
   useEffect(() => {
+    if (storyPage === null) return;
     const frame = requestAnimationFrame(() => {
       const storageKey = "medicina-sagrada:curiosidades-vistas";
       let seen = seenTitles.current;
@@ -402,8 +412,9 @@ export function AmazonCuriosity() {
       setIndex(next);
     });
     return () => cancelAnimationFrame(frame);
-  }, [pathname]);
+  }, [storyPage]);
 
+  if (storyPage === null) return null;
   const [title, story] = stories[index];
   return (
     <aside className="amazon-curiosity" aria-label="Curiosidades da Amazônia indígena">
