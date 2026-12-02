@@ -148,7 +148,7 @@ export function HomeConexaoAncestralSection() {
 
               <a
                 className="button ancestral-cta"
-                href="https://www.conexaoancestral.org/"
+                href="https://www.conexaoancestral.org/pt-BR/projetos"
                 rel="noopener noreferrer"
                 target="_blank"
               >
