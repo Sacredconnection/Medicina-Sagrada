@@ -1007,17 +1007,21 @@ strong, b { font-weight: var(--weight-bold); }
 .newsletter-layout > * { grid-column: 1; }
 .newsletter-section:has(+ .amazon-curiosity) { margin-bottom: 0; }
 .amazon-curiosity {
+  display: grid;
+  align-content: center;
+  min-height: 25vw;
   margin: var(--home-section-gap) 0;
   padding: clamp(1.5rem, 3vw, 2.5rem) var(--page-gutter);
   background-color: var(--white);
-  background-image: url("/assets/curiosidades/background/medicina-sagrada-curiosidades-fundo-desktop.webp");
+  background-image: var(--curiosity-desktop-preview, url("../public/assets/curiosidades/background/medicina-sagrada-curiosidades-fundo-desktop.webp"));
   background-position: center;
-  background-size: cover;
+  background-size: 100% auto;
   background-repeat: no-repeat;
   color: var(--forest-650);
   line-height: 1.35;
 }
 .amazon-curiosity-inner {
+  width: 100%;
   max-width: 72rem;
   margin-inline: auto;
   display: grid;
@@ -1086,7 +1090,10 @@ strong, b { font-weight: var(--weight-bold); }
   text-wrap: pretty;
 }
 @media (max-width: 880px) {
-  .amazon-curiosity { background-image: url("/assets/curiosidades/background/medicina-sagrada-curiosidades-fundo-mobile.webp"); }
+  .amazon-curiosity {
+    min-height: 100vw;
+    background-image: var(--curiosity-mobile-preview, url("../public/assets/curiosidades/background/medicina-sagrada-curiosidades-fundo-mobile.webp"));
+  }
   .amazon-curiosity-inner { max-width: 38rem; grid-template-columns: 1fr; gap: .875rem; }
   .amazon-curiosity-heading { align-items: center; }
 }

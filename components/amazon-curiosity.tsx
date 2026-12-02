@@ -589,6 +589,42 @@ export function AmazonCuriosity() {
   const [index, setIndex] = useState(0);
   const seenTitles = useRef<string[]>([]);
   const bulbRef = useRef<SVGSVGElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (process.env.NODE_ENV !== "development" || !section) return;
+    const versions = new Map<string, string>();
+    const controller = new AbortController();
+    const mobile = window.matchMedia("(max-width: 880px)");
+    let timer: number;
+    const refresh = async () => {
+      const variant = mobile.matches ? "mobile" : "desktop";
+      const path = `/assets/curiosidades/background/medicina-sagrada-curiosidades-fundo-${variant}.webp`;
+      try {
+        const response = await fetch(`/api/dev/asset-version/?path=${encodeURIComponent(path)}`, {
+          cache: "no-store", signal: controller.signal,
+        });
+        if (response.ok && response.status !== 204) {
+          const { version } = await response.json() as { version: string | null };
+          if (version && version !== versions.get(variant)) {
+            const image = new Image();
+            image.src = `${path}?v=${encodeURIComponent(version)}`;
+            await image.decode();
+            if (controller.signal.aborted) return;
+            section.style.setProperty(`--curiosity-${variant}-preview`, `url("${image.src}")`);
+            versions.set(variant, version);
+          }
+        }
+      } catch { /* Allow the editor to finish exporting, then retry. */ }
+      if (!controller.signal.aborted) timer = window.setTimeout(refresh, 1500);
+    };
+    void refresh();
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+    };
+  }, [storyPage]);
 
   useEffect(() => {
     const bulb = bulbRef.current;
@@ -633,7 +669,7 @@ export function AmazonCuriosity() {
   if (storyPage === null) return null;
   const [title, story] = stories[index];
   return (
-    <aside className="amazon-curiosity" aria-label="Curiosidades da Amazônia indígena">
+    <aside ref={sectionRef} className="amazon-curiosity" aria-label="Curiosidades da Amazônia indígena">
       <div className="amazon-curiosity-inner">
         <div className="amazon-curiosity-heading">
           <svg ref={bulbRef} viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
