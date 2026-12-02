@@ -588,6 +588,20 @@ export function AmazonCuriosity() {
   const storyPage = excludedPages.has(pathname.replace(/\/$/, "")) ? null : pathname;
   const [index, setIndex] = useState(0);
   const seenTitles = useRef<string[]>([]);
+  const bulbRef = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    const bulb = bulbRef.current;
+    if (!bulb || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      bulb.classList.toggle("curiosity-lit", entry.isIntersecting);
+    });
+    observer.observe(bulb.closest("aside") ?? bulb);
+    return () => {
+      observer.disconnect();
+      bulb.classList.remove("curiosity-lit");
+    };
+  }, [storyPage]);
 
   useEffect(() => {
     if (storyPage === null) return;
@@ -622,8 +636,10 @@ export function AmazonCuriosity() {
     <aside className="amazon-curiosity" aria-label="Curiosidades da Amazônia indígena">
       <div className="amazon-curiosity-inner">
         <div className="amazon-curiosity-heading">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 23c0-3.7-4-4.8-4-10a8 8 0 1 1 16 0c0 5.2-4 6.3-4 10zM12.5 26h7M14 29h4M16 23v-7l-3-3m3 3 3-3M16 1v1M3 12h2m22 0h2M5 4l2 2m18 0 2-2" />
+          <svg ref={bulbRef} viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 23c0-3.7-4-4.8-4-10a8 8 0 1 1 16 0c0 5.2-4 6.3-4 10zM12.5 26h7M14 29h4" />
+            <path className="curiosity-filament" pathLength="1" d="M16 23v-7l-3-3m3 3 3-3" />
+            <path className="curiosity-rays" d="M16 1v1M3 12h2m22 0h2M5 4l2 2m18 0 2-2" />
           </svg>
           <h2>{title}</h2>
         </div>

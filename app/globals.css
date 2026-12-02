@@ -1022,7 +1022,7 @@ strong, b { font-weight: var(--weight-bold); }
   gap: clamp(2rem, 4vw, 4rem);
 }
 .amazon-curiosity-heading { container-type: inline-size; display: flex; align-items: flex-start; gap: .875rem; }
-.amazon-curiosity-heading svg { flex: none; width: 2rem; height: 2rem; }
+.amazon-curiosity-heading svg { flex: none; width: clamp(3rem, 4.5vw, 3.75rem); height: auto; }
 .amazon-curiosity-link {
   display: inline-flex;
   align-items: center;
@@ -1036,6 +1036,34 @@ strong, b { font-weight: var(--weight-bold); }
   text-underline-offset: .22em;
 }
 .amazon-curiosity-link:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
+@keyframes curiosity-filament {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes curiosity-rays {
+  0%, 100% { opacity: 0; transform: scale(.84); }
+  50% { opacity: 1; transform: scale(1); }
+}
+@keyframes curiosity-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-.375rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .curiosity-lit { animation: curiosity-float 3.2s ease-in-out infinite; }
+  .curiosity-lit .curiosity-filament {
+    stroke-dasharray: 1;
+    animation: curiosity-filament 320ms ease-out;
+  }
+  .curiosity-lit .curiosity-rays {
+    transform-origin: 16px 13px;
+    animation: curiosity-rays 3.2s ease-in-out infinite;
+  }
+  .amazon-curiosity-link svg { transition: transform 180ms ease-out; }
+  .amazon-curiosity-link:focus-visible svg { transform: translateX(.25rem); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .amazon-curiosity-link:hover svg { transform: translateX(.25rem); }
+}
 .amazon-curiosity h2 {
   margin: 0;
   color: inherit;
@@ -1056,13 +1084,11 @@ strong, b { font-weight: var(--weight-bold); }
 @media (max-width: 880px) {
   .amazon-curiosity-inner { max-width: 38rem; grid-template-columns: 1fr; gap: .875rem; }
   .amazon-curiosity-heading { align-items: center; }
-  .amazon-curiosity-heading svg { width: 1.5rem; height: 1.5rem; }
 }
 @media (max-width: 600px) {
   .amazon-curiosity { padding: 1.5rem clamp(1.25rem, 6vw, 2rem); }
   .amazon-curiosity-inner { gap: .75rem; }
   .amazon-curiosity-heading { flex-direction: column; align-items: flex-start; gap: .625rem; }
-  .amazon-curiosity-heading svg { width: 2.25rem; height: 2.25rem; }
   .amazon-curiosity h2 { font-size: clamp(1.5rem, 8.5cqi, 2.125rem); }
   .amazon-curiosity-link { margin-top: .375rem; }
 }
