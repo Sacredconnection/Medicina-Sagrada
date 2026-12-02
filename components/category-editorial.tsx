@@ -8,8 +8,8 @@ const ethnicityStyles = ethnicityThemes.map(theme =>
   `.category-editorial .editorial-ethnicity-${theme.aliases[0]} { --editorial-ethnicity-color: ${theme.accent}; }`
 ).join("\n");
 
-export function CategoryEditorial({ html, categoryName }: { html: string; categoryName: string }) {
-  const content = buildCategoryEditorial(cleanHtml(html));
+export function CategoryEditorial({ html, categoryName, pathname }: { html: string; categoryName: string; pathname: string }) {
+  const content = buildCategoryEditorial(cleanHtml(html), pathname);
   return (
     <section className={`category-editorial${content.items.length > 1 ? " category-editorial-with-index" : ""}`} aria-label={categoryName}>
       <style>{ethnicityStyles}</style>

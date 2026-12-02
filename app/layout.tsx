@@ -1,4 +1,5 @@
 import { HomeAndAboutSections } from "@/components/home-and-about-sections";
+import { AmazonCuriosity } from "@/components/amazon-curiosity";
 import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
@@ -63,6 +64,7 @@ export default function RootLayout({
           <Header />
           <main id="conteudo">{children}</main>
           <HomeAndAboutSections />
+          <AmazonCuriosity />
           <Footer />
         </CartProvider>
         <JsonLd data={[organizationSchema, websiteSchema]} />

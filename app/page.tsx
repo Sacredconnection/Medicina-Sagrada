@@ -4,7 +4,6 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { BenefitsStrip } from "@/components/benefits-strip";
 import { HomeApplicatorsSection } from "@/components/home-applicators-section";
-import { HomeConexaoAncestralSection } from "@/components/home-conexao-ancestral-section";
 import { HomeCraftsSection } from "@/components/home-crafts-section";
 import { HomeKits, HomeProducts, HomeVideos, RitualJourney } from "@/components/home-live-sections";
 import { JsonLd } from "@/components/json-ld";
@@ -227,10 +226,6 @@ export default function Home() {
       </section>
 
       <Suspense fallback={null}><HomeVideos /></Suspense>
-
-      <HomeConexaoAncestralSection />
-
-
       </div>
 
       <JsonLd data={pageSchema} />

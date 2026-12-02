@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { HomeConexaoAncestralSection } from "./home-conexao-ancestral-section";
 import { HomeNewsletterSection } from "./home-newsletter-section";
 import { InstagramSection } from "./instagram-section";
 
@@ -12,7 +13,7 @@ export function HomeAndAboutSections() {
     <>
       <InstagramSection />
       <HomeNewsletterSection />
-      <p className="newsletter-note"><strong>Feito com respeito à floresta e aos seus povos.</strong></p>
+      {pathname === "/" && <HomeConexaoAncestralSection />}
     </>
   );
 }

@@ -2,8 +2,27 @@ import { parseDocument } from "htmlparser2";
 import { findAll, getOuterHTML, textContent } from "domutils";
 import { getEthnicityTheme } from "./ethnicity-colors.ts";
 
+const partnerProducts: Record<string, string> = {
+  "/product-category/medicinais/sananga-medicinais/": "nossas medicinas",
+  "/product-category/acessorios/": "nossos aplicadores",
+};
+
+export function internationalPartnerCards(pathname?: string) {
+  const products = partnerProducts[pathname ?? ""] ?? "nossos rapés";
+  return `<div class="international-partner international-partner-us">
+        <img src="/assets/partners/sacred-connection-logo.svg" alt="Sacred Connection" width="200" height="72" loading="lazy">
+        <div><p>Nos Estados Unidos, você encontra ${products} na <strong>Sacred Connection</strong>, nossa loja parceira.</p>
+        <a href="https://sacred-snuff.com/product-category/sacred-snuff-rape/">Ver rapés na Sacred Connection</a></div>
+      </div>
+      <div class="international-partner international-partner-eu">
+        <img src="/assets/partners/maya-herbs-logo.svg" alt="Maya Herbs" width="200" height="72" loading="lazy">
+        <div><p>Na Europa, você encontra ${products} na <strong>Maya Herbs</strong>.</p>
+        <a href="https://www.mayaherbs.com/">Ver rapés na Maya Herbs</a></div>
+      </div>`;
+}
+
 /** Adapt already sanitized legacy HTML without rewriting its content. */
-export function buildCategoryEditorial(html: string) {
+export function buildCategoryEditorial(html: string, pathname?: string) {
   const document = parseDocument(html);
   for (const element of findAll(el => /^h[1-6]$/.test(el.name) || el.name === "a", document.children)) {
     const category = element.name === "a"
@@ -86,16 +105,7 @@ export function buildCategoryEditorial(html: string) {
     let block = getOuterHTML(node, { encodeEntities: false });
     if (node.name === "p" && items.at(-1)?.label === "Compras internacionais" &&
       findAll(el => el.name === "a" && textContent(el).trim() === "Sacred Connection", node.children).length) {
-      block = `<div class="international-partner international-partner-us">
-        <img src="/assets/partners/sacred-connection-logo.svg" alt="Sacred Connection" width="200" height="72" loading="lazy">
-        <div><p>Nos Estados Unidos, você encontra nossos rapés na <strong>Sacred Connection</strong>, nossa loja parceira.</p>
-        <a href="https://sacred-snuff.com/product-category/sacred-snuff-rape/">Ver rapés na Sacred Connection</a></div>
-      </div>
-      <div class="international-partner international-partner-eu">
-        <img src="/assets/partners/maya-herbs-logo.svg" alt="Maya Herbs" width="200" height="72" loading="lazy">
-        <div><p>Na Europa, você encontra nossos rapés na <strong>Maya Herbs</strong>.</p>
-        <a href="https://www.mayaherbs.com/">Ver rapés na Maya Herbs</a></div>
-      </div>`;
+      block = internationalPartnerCards(pathname);
     }
     if (/^(img|picture)$/.test(node.name)) block = `<figure class="category-editorial-media">${block}</figure>`;
     sections.at(-1)!.push(block);

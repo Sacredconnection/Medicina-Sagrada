@@ -13,6 +13,7 @@ import { canonicalizeEthnicityNames, getEthnicityTheme } from "@/lib/ethnicity-c
 import { RichText } from "@/components/rich-text";
 import { getCategoryContent } from "@/lib/category-content";
 import { getCategoryDescription } from "@/lib/category-descriptions";
+import { internationalPartnerCards } from "@/lib/category-editorial";
 import { CategoryEditorial } from "@/components/category-editorial";
 import { CategoryRecommendations } from "@/components/category-recommendations";
 import { getEthnicityBannerAsset } from "@/lib/ethnicity-banner-assets";
@@ -27,15 +28,6 @@ import {
 } from "@/lib/woocommerce";
 
 export const revalidate = 900;
-
-const categoryTributes: Record<string, string> = {
-  "/product-category/rape/": "Cada povo tem seu jeito de preparar o rapé.",
-  "/product-category/medicinais/sananga-medicinais/": "O cuidado começa na colheita da raiz.",
-  "/product-category/incensos/": "Que cada aroma nos lembre da floresta.",
-  "/product-category/acessorios/": "Honra às mãos que dão forma a cada peça.",
-  "/product-category/artesanato/": "Celebramos o saber de quem cria com as mãos.",
-  "/product-category/kits/": "Cada escolha carrega uma história que honramos.",
-};
 
 type CategoryPageProps = {
   params: Promise<{ slug: string[] }>;
@@ -106,7 +98,7 @@ async function AdditionalCategoryContent({ pathname, categoryId, categoryName }:
     console.warn("Não foi possível carregar o conteúdo complementar da categoria.", error);
     return "";
   });
-  return html ? <CategoryEditorial html={html} categoryName={categoryName} /> : null;
+  return html ? <CategoryEditorial pathname={pathname} html={html} categoryName={categoryName} /> : null;
 }
 
 export default async function ProductCategoryPage({
@@ -226,16 +218,19 @@ export default async function ProductCategoryPage({
   );
 
   if (!ethnicityTheme && !bannerAsset) {
-    const tribute = categoryTributes[parsed.basePath];
     return (
       <>
         <div className="container content-page">
           {pageHeader}
           {catalogContent}
           {recommendations}
+          {parsed.page === 1 && parsed.basePath === "/product-category/acessorios/" && (
+            <section className="category-editorial category-editorial-with-index category-partners-standalone" aria-labelledby="compras-internacionais">
+              <RichText html={`<section class="category-editorial-section"><h2 id="compras-internacionais">Compras internacionais</h2>${internationalPartnerCards(parsed.basePath)}</section>`} />
+            </section>
+          )}
           <JsonLd data={breadcrumbSchema(breadcrumbs)} />
         </div>
-        {tribute && <p className="newsletter-note"><strong>{tribute}</strong></p>}
       </>
     );
   }
