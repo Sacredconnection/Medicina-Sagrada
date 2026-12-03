@@ -13,7 +13,7 @@ import type { WooProduct } from "@/lib/types";
 
 export type ProductPurchaseProps = { product: WooProduct; variants: WooProduct[]; originalUrl: string };
 
-function PurchaseBar({ name, total, children }: { name: string; total?: string; children: ReactNode }) {
+export function PurchaseBar({ name, total, children }: { name: string; total?: string; children: ReactNode }) {
   const anchor = useRef<HTMLDivElement>(null);
   const [floating, setFloating] = useState(false);
 

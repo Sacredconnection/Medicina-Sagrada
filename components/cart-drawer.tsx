@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, type RefObject } from "react";
 import { useCart } from "@/components/cart-provider";
 import { CartUndo } from "@/components/cart-undo";
-import { formatMoney } from "@/lib/cart-types";
+import { formatMoney, kitName } from "@/lib/cart-types";
 import { plainText } from "@/lib/plain-text";
 import { pathnameFromUrl } from "@/lib/url";
 
@@ -47,6 +47,7 @@ export function CartDrawer({ open, onClose, trigger }: { open: boolean; onClose:
         const name = plainText(item.name);
         const image = item.images[0];
         const limits = item.quantity_limits;
+        const kit = kitName(item);
         const editable = limits.editable && limits.minimum < limits.maximum;
         const updating = pendingAction?.action === "update" && pendingAction.key === item.key;
         return <article className="cart-drawer-item" key={item.key}>
@@ -57,6 +58,7 @@ export function CartDrawer({ open, onClose, trigger }: { open: boolean; onClose:
               <strong>{money(item.totals.line_total)}</strong>
             </div>
             {item.variation.length > 0 && <p>{item.variation.map(option => `${plainText(option.attribute)}: ${plainText(option.value)}`).join(" · ")}</p>}
+            {kit && <p>{plainText(kit)}</p>}
             <div className="cart-drawer-item-actions">
               {editable ? <div className="bag-quantity" role="group" aria-label={`Quantidade de ${name}`}>
                 <button type="button" disabled={busy || loading || item.quantity - limits.multiple_of < limits.minimum} aria-label={`Diminuir quantidade de ${name}`} onClick={() => void mutate({ action: "update", key: item.key, quantity: item.quantity - limits.multiple_of })}>−</button>

@@ -11,18 +11,20 @@ const source = ts.transpileModule(readFileSync(new URL("../components/product-pu
 const compiled = { exports: {} };
 const require = name => {
   if (name === "react/jsx-runtime") return jsxRuntime;
+  if (name === "@/components/kit-purchase") return { KitPurchase: "kit-controls" };
+  if (name === "@/lib/kit-source") return { readKitForm: async () => ({ options: { rows: [] }, nonce: "server-only" }) };
   if (name === "@/lib/purchase-price") return { getPurchasePrice };
   if (name === "@/components/product-purchase-controls") return { ProductPurchaseControls: "test-controls" };
   throw new Error(`Unexpected import: ${name}`);
 };
 new Function("require", "module", "exports", source)(require, compiled, compiled.exports);
 
-test("envia preços numéricos sem HTML executável ao navegador e preserva o catálogo", () => {
+test("envia preços numéricos sem HTML executável ao navegador e preserva o catálogo", async () => {
   const prices = { price: "4900", regular_price: "4900", price_range: null, currency_symbol: "R$", currency_prefix: "R$", currency_suffix: "", currency_decimal_separator: ",", currency_thousand_separator: ".", currency_minor_unit: 2 };
-  const product = { id: 10, prices, price_html: '<span>R$ 49,00</span><script>alert(1)</script>' };
+  const product = { id: 10, categories: [], prices, price_html: '<span>R$ 49,00</span><script>alert(1)</script>' };
   const variants = [{ id: 11, prices, price_html: '<del>R$ 49,00</del><ins>R$ 39,00</ins><img src="x" onerror="alert(1)">' }];
   const original = structuredClone({ product, variants });
-  const element = compiled.exports.ProductPurchase({ product, variants, originalUrl: "https://cms.example/product/test/" });
+  const element = await compiled.exports.ProductPurchase({ product, variants, originalUrl: "https://cms.example/product/test/" });
   assert.equal(element.props.product.price_html, "");
   assert.equal(element.props.variants[0].price_html, "");
   assert.deepEqual(element.props.prices[11], { amount: "3900", regular: "4900" });

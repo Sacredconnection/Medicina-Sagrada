@@ -1,6 +1,7 @@
 export class CartInputError extends Error {}
 
 export type CartAction =
+  | { action: "add-kit"; slug: string; id: number; selected: string[] }
   | { action: "add-bundle"; items: Array<{ id: number; quantity: number }> }
   | { action: "add" | "restore-item"; id: number; quantity: number; variation?: Array<{ attribute: string; value: string }> }
   | { action: "update"; key: string; quantity: number }
@@ -12,6 +13,13 @@ const positiveInteger = (value: unknown) => typeof value === "number" && Number.
 export function parseCartAction(input: unknown): CartAction {
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new CartInputError("Não foi possível atualizar a sacola. Atualize a página e tente novamente.");
   const value = input as Record<string, unknown>;
+  if (value.action === "add-kit") {
+    if (!positiveInteger(value.id) || typeof value.slug !== "string" || !/^[a-z0-9_-]{1,160}$/.test(value.slug) ||
+      !Array.isArray(value.selected) || value.selected.length > 100 ||
+      value.selected.some(key => typeof key !== "string" || !/^[\w-]{1,60}$/.test(key)) ||
+      new Set(value.selected).size !== value.selected.length) throw new CartInputError("Confira os itens escolhidos para o kit.");
+    return { action: "add-kit", id: value.id as number, slug: value.slug, selected: value.selected };
+  }
   if (value.action === "add-bundle") {
     if (!Array.isArray(value.items) || value.items.length !== 2) throw new CartInputError("Escolha os dois produtos do ritual.");
     const items = value.items.map((entry: unknown) => {

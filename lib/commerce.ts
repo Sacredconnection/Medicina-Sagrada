@@ -2,8 +2,9 @@ import { cookies } from "next/headers";
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { config } from "@/lib/config";
+import { readKitForm } from "@/lib/kit-source";
 import { plainText } from "@/lib/html";
-import type { WooCart } from "@/lib/cart-types";
+import { kitName, type WooCart } from "@/lib/cart-types";
 import { CartInputError, type CartAction } from "@/lib/cart-validation";
 
 const CART_COOKIE = "ms_cart";
@@ -21,16 +22,17 @@ export function setCartToken(response: NextResponse, token: string) {
   });
 }
 
-export async function fetchCart(token?: string, path = "", body?: Record<string, unknown>): Promise<{ cart: WooCart; token: string }> {
+export async function fetchCart(token?: string, path = "", body?: Record<string, unknown>, nativeCookie?: string): Promise<{ cart: WooCart; token: string }> {
   let response: Response;
-  const url = new URL(`${config.wooStoreApiUrl}/cart${path}`);
+  const api = new URL(`${config.wooStoreApiUrl}/cart${path}`);
+  const url = nativeCookie ? new URL(api.pathname, config.wooCheckoutUrl) : api;
   // The live LiteSpeed host was returning cache HITs even with no-store.
   // A unique non-secret query prevents one visitor receiving another cart token.
   if (!body) url.searchParams.set("_ms_cart", randomUUID());
   try {
     response = await fetch(url, {
       method: body ? "POST" : "GET",
-      headers: { Accept: "application/json", "Cache-Control": "no-store", ...(token ? { "Cart-Token": token } : {}), ...(body ? { "Content-Type": "application/json" } : {}) },
+      headers: { Accept: "application/json", "Cache-Control": "no-store", ...(nativeCookie ? { Cookie: nativeCookie } : {}), ...(token ? { "Cart-Token": token } : {}), ...(body ? { "Content-Type": "application/json" } : {}) },
       body: body ? JSON.stringify(body) : undefined,
       cache: "no-store", signal: AbortSignal.timeout(15_000), redirect: "error",
     });
@@ -55,10 +57,67 @@ export async function fetchCart(token?: string, path = "", body?: Record<string,
   } };
 }
 
+function nativeSessionCookie(response: Response) {
+  return response.headers.getSetCookie().map(value => value.split(";")[0])
+    .find(value => /^wp_woocommerce_session_[a-zA-Z0-9_]+=[^;\s]+$/.test(value));
+}
+
+type CartSession = Awaited<ReturnType<typeof fetchCart>>;
+
+async function cloneNativeCart(source: CartSession) {
+  const url = new URL("/cart/", config.wooCheckoutUrl);
+  url.searchParams.set("session", source.token);
+  url.searchParams.set("_ms_cart", randomUUID());
+  const response = await fetch(url, { cache: "no-store", headers: { "Cache-Control": "no-store" }, redirect: "manual", signal: AbortSignal.timeout(20000) });
+  const cookie = nativeSessionCookie(response);
+  await response.body?.cancel();
+  if (!cookie || response.status >= 400) throw new CommerceError("Não foi possível transferir a sacola.", 503);
+  const copy = await fetchCart(undefined, "", undefined, cookie);
+  const before = source.cart;
+  if (copy.cart.items.length !== before.items.length || before.items.some(line =>
+    !copy.cart.items.some(item => item.key === line.key && item.quantity === line.quantity && item.totals.line_total === line.totals.line_total)) ||
+    before.coupons.length !== copy.cart.coupons.length || before.coupons.some(c => !copy.cart.coupons.some(x => x.code === c.code))) {
+    throw new CommerceError("A sacola mudou. Atualize a página e confira seus itens.", 409);
+  }
+  return { cookie, ...copy };
+}
+
+async function addConfiguredKit(action: Extract<CartAction, { action: "add-kit" }>, token?: string) {
+  const original = await fetchCart(token);
+  const cookie = original.cart.items.length || original.cart.coupons.length ? (await cloneNativeCart(original)).cookie : undefined;
+  const form = await readKitForm(action.slug, action.id, cookie, true);
+  if (!form) throw new CommerceError("Este produto não usa o configurador de kits.", 400);
+  const { rows } = form.options;
+  const chosen = rows.filter(row => row.fixed || action.selected.includes(row.key));
+  if (!chosen.length || chosen.some(row => !row.available) ||
+    action.selected.some(key => !rows.some(row => row.key === key && !row.fixed))) {
+    throw new CommerceError("A disponibilidade do kit mudou. Atualize a ficha e confira os itens.", 409);
+  }
+  const body = new URLSearchParams({ action: "skb_add_kit_to_cart", kit_product_id: String(action.id), skb_nonce: form.nonce });
+  for (const row of chosen) body.append(row.fixed ? "kit_fixed[]" : "kit_selected[]", row.key);
+  const response = await fetch(new URL("/wp-admin/admin-post.php", config.wooCheckoutUrl), {
+    method: "POST", body, headers: cookie ? { Cookie: cookie } : {}, cache: "no-store", redirect: "manual", signal: AbortSignal.timeout(20000),
+  });
+  const updatedCookie = nativeSessionCookie(response) ?? cookie;
+  const location = new URL(response.headers.get("location") ?? "/", config.wooCheckoutUrl);
+  await response.body?.cancel();
+  if (!updatedCookie || ![302, 303].includes(response.status) || location.origin !== new URL(config.wooCheckoutUrl).origin || location.pathname.replace(/\/$/, "") !== "/cart") {
+    throw new CommerceError("Não foi possível adicionar o kit. Confira a disponibilidade dos itens.", 409);
+  }
+  const result = await fetchCart(undefined, "", undefined, updatedCookie);
+  const count = chosen.reduce((sum, row) => sum + row.quantity, 0);
+  if (result.cart.errors.length || result.cart.items_count !== original.cart.items_count + count ||
+    original.cart.items.some(line => !result.cart.items.some(item => item.key === line.key && item.quantity >= line.quantity))) {
+    throw new CommerceError("Não foi possível confirmar todos os componentes. Sua sacola foi preservada.", 409);
+  }
+  return result;
+}
+
 export async function mutateCart(action: CartAction, token?: string) {
+  if (action.action === "add-kit") return addConfiguredKit(action, token);
   if (action.action === "restore-item") {
     const current = await fetchCart(token);
-    const existing = current.cart.items.find(item => item.id === action.id);
+    const existing = current.cart.items.find(item => item.id === action.id && !kitName(item));
     // Retrying after a lost response must not add the removed quantity twice.
     if (existing && existing.quantity >= action.quantity) return current;
     return existing
@@ -68,7 +127,7 @@ export async function mutateCart(action: CartAction, token?: string) {
   if (action.action === "add-bundle") {
     const original = await fetchCart(token);
     try {
-      const result = await copyCart(original.cart, action.items);
+      const result = await copyCart(original, action.items);
       if (result.cart.errors.length || !sameItems(result.cart, original.cart, action.items)) throw new CommerceError("Disponibilidade alterada.", 409);
       return result;
     } catch {
@@ -93,8 +152,12 @@ function sameItems(actual: WooCart, original: WooCart, additions: CartAddition[]
   return JSON.stringify(counts(actual.items)) === JSON.stringify(counts([...original.items, ...additions]));
 }
 
-async function copyCart(cart: WooCart, additions: CartAddition[] = []) {
-  const copy = await fetchCart();
+async function copyCart(source: CartSession, additions: CartAddition[] = []) {
+  // Re-adding a configured line by product ID loses its kit metadata and discount.
+  const native = source.cart.items.some(kitName);
+  const copy = native ? await cloneNativeCart(source) : await fetchCart();
+  if (native && !additions.length) return { token: copy.token, cart: copy.cart };
+  const cart = native ? { items: [], coupons: [] } : source.cart;
   const requests = [
     ...[...cart.items, ...additions].map(item => ({
       method: "POST", path: "/wc/store/v1/cart/add-item",
@@ -151,7 +214,7 @@ export async function prepareCheckout(token: string) {
   if (!original.cart.payment_methods.some((method) => method.startsWith("woo-pagarme-payments-"))) throw new CommerceError("O pagamento está temporariamente indisponível. Tente novamente em instantes.", 503);
   // Check destination before doing any work.
   checkoutUrl(original.token);
-  const copy = await copyCart(original.cart);
+  const copy = await copyCart(original);
   if (copy.cart.errors.length || !sameItems(copy.cart, original.cart)) throw new CommerceError("A disponibilidade mudou. Confira os itens da sacola antes de continuar.", 409);
   // No address is collected in the frontend; shipping and payment discounts are
   // calculated by the existing checkout. Item totals must still agree.

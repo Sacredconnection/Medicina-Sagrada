@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/components/cart-provider";
 import { CartUndo } from "@/components/cart-undo";
-import { formatMoney } from "@/lib/cart-types";
+import { formatMoney, kitName } from "@/lib/cart-types";
 import { plainText } from "@/lib/plain-text";
 import { pathnameFromUrl } from "@/lib/url";
 
@@ -26,10 +26,12 @@ export function CartPage() {
         {cart.items.map((item) => {
           const href = pathnameFromUrl(item.permalink);
           const limits = item.quantity_limits;
+          const kit = kitName(item);
           return <article className="bag-item" key={item.key}>
             <Link className="bag-item-image" href={href} tabIndex={-1} aria-hidden="true">{item.images[0] ? <Image src={item.images[0].thumbnail || item.images[0].src} alt="" width={140} height={140} /> : <span>Sem imagem</span>}</Link>
             <div className="bag-item-info"><h2><Link href={href}>{plainText(item.name)}</Link></h2>
               {item.variation.length ? <p>{item.variation.map((option) => `${plainText(option.attribute)}: ${plainText(option.value)}`).join(" · ")}</p> : null}
+              {kit && <p>{plainText(kit)}</p>}
               <div className="bag-item-controls"><div className="bag-quantity" aria-label={`Quantidade de ${plainText(item.name)}`}>
                 <button type="button" disabled={busy || loading || !limits.editable || item.quantity - limits.multiple_of < limits.minimum} aria-label={`Diminuir quantidade de ${plainText(item.name)}`} onClick={() => void mutate({ action: "update", key: item.key, quantity: item.quantity - limits.multiple_of })}>−</button>
                 <span aria-live="polite">{item.quantity}</span>

@@ -4,6 +4,7 @@ export type CartItem = {
   key: string;
   id: number;
   quantity: number;
+  item_data?: Array<{ key: string; value: string }>;
   name: string;
   permalink: string;
   images: WooImage[];
@@ -12,6 +13,10 @@ export type CartItem = {
   prices: WooPrices;
   totals: { line_total: string; line_subtotal: string; currency_code: string; currency_minor_unit: number };
 };
+
+export function kitName(item: CartItem) {
+  return item.item_data?.find(field => field.key === "Kit")?.value;
+}
 
 export type WooCart = {
   items: CartItem[];

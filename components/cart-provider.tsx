@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import type { WooCart, CartItem } from "@/lib/cart-types";
+import { kitName, type WooCart, type CartItem } from "@/lib/cart-types";
 import type { CartAction } from "@/lib/cart-validation";
 import { CartDrawer } from "@/components/cart-drawer";
 import { safeCheckoutDestination } from "@/lib/checkout-destination";
@@ -67,7 +67,7 @@ export function CartProvider({ children, checkoutUrl }: { children: React.ReactN
 
   const mutate = useCallback(async (action: CartAction, openDrawer = true) => {
     if (operation.current) return false;
-    const adding = action.action === "add" || action.action === "add-bundle";
+    const adding = action.action === "add" || action.action === "add-bundle" || action.action === "add-kit";
     if (adding && openDrawer) cartTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     operation.current = true;
     ++requestVersion.current;
@@ -77,7 +77,11 @@ export function CartProvider({ children, checkoutUrl }: { children: React.ReactN
       const data = await response.json();
       if (!response.ok) throw new CartRequestError(data.error);
       setCart(data.cart);
-      if (action.action === "remove") setRemovedItem(cart?.items.find(item => item.key === action.key) ?? null);
+      if (action.action === "remove") {
+        const item = cart?.items.find(item => item.key === action.key);
+        // Restoring by product ID would discard the kit price and its grouping.
+        setRemovedItem(item && !kitName(item) ? item : null);
+      }
       if (adding && openDrawer) setDrawerOpen(true);
       channel.current?.postMessage("updated");
       return true;
