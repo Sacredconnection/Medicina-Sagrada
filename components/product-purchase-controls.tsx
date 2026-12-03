@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ShippingCalculator } from "@/components/shipping-calculator";
 import { useCart } from "@/components/cart-provider";
 import { useProductVariation } from "@/components/product-variation-provider";
@@ -13,6 +13,37 @@ import type { WooProduct } from "@/lib/types";
 
 export type ProductPurchaseProps = { product: WooProduct; variants: WooProduct[]; originalUrl: string };
 
+function PurchaseBar({ name, total, children }: { name: string; total?: string; children: ReactNode }) {
+  const anchor = useRef<HTMLDivElement>(null);
+  const [floating, setFloating] = useState(false);
+
+  useEffect(() => {
+    const target = anchor.current;
+    if (!target) return;
+    const header = document.querySelector(".site-header");
+    let observer: IntersectionObserver;
+    function observe() {
+      observer?.disconnect();
+      const top = header?.getBoundingClientRect().height ?? 0;
+      observer = new IntersectionObserver(([entry]) => setFloating(entry.intersectionRatio < 0.5), {
+        rootMargin: `-${top}px 0px 0px 0px`,
+        threshold: 0.5,
+      });
+      observer.observe(target!);
+    }
+    observe();
+    const resize = new ResizeObserver(observe);
+    if (header) resize.observe(header);
+    return () => { observer.disconnect(); resize.disconnect(); };
+  }, []);
+
+  return <div ref={anchor} className="purchase-anchor"><div className={floating ? "purchase-bar" : "purchase-inline"}>
+    <div className={floating ? "container purchase-bar-inner" : undefined}>
+    {floating && <div className="purchase-bar-summary"><span>{name}</span>{total && <strong>{total}</strong>}</div>}
+    {children}
+  </div></div></div>;
+}
+
 export function ProductPurchaseControls({ product, variants, originalUrl, prices }: ProductPurchaseProps & { prices: Record<number, Price | null> }) {
   const { mutate, busy, loading, error } = useCart();
   const { setVariation } = useProductVariation();
@@ -20,6 +51,7 @@ export function ProductPurchaseControls({ product, variants, originalUrl, prices
   const [quantityInput, setQuantityInput] = useState(String(product.type === "variable" ? 1 : product.add_to_cart?.minimum ?? 1));
   const quantityHelpId = useId();
   const [added, setAdded] = useState(false);
+  const optionsRef = useRef<HTMLFieldSetElement>(null);
   const variable = product.type === "variable";
   const selected = variable ? variants.find((variant) => String(variant.id) === selection) : product;
   const selectedPrice = selected ? prices[selected.id] : null;
@@ -33,8 +65,12 @@ export function ProductPurchaseControls({ product, variants, originalUrl, prices
   const total = selected && selectedPrice && validQuantity ? formatMoney(String(Number(selectedPrice.amount) * quantity), selected.prices.currency_code, selected.prices.currency_minor_unit) : "—";
 
   if (!["simple", "variable", "variation"].includes(product.type) || (variable && !variants.length)) {
-    return <div className="purchase-panel"><p>Confira as opções disponíveis para este produto.</p><a className="commerce-button" href={originalUrl}>Escolher na loja</a></div>;
+    return <div className="purchase-panel"><p>Confira as opções disponíveis para este produto.</p><PurchaseBar name={product.name}><a className="commerce-button" href={originalUrl}>Escolher na loja</a></PurchaseBar></div>;
   }
+
+  const needsOption = variable && !selected;
+  const hasOption = variants.some(variant => variant.is_in_stock !== false && (variant.is_purchasable !== false || !prices[variant.id]));
+  const unavailable = needsOption ? !hasOption : !purchasable;
 
   const displayedProduct = selected ?? product;
   function shippingBlockReason() {
@@ -64,7 +100,7 @@ export function ProductPurchaseControls({ product, variants, originalUrl, prices
     if (await mutate({ action: "add", id: selected.id, quantity })) setAdded(true);
   }}>
     <div className="purchase-fields">
-    {variable ? <fieldset className="purchase-option" disabled={busy}>
+    {variable ? <fieldset ref={optionsRef} className="purchase-option" disabled={busy}>
       <legend>{weightOptions ? "Escolha o peso" : "Escolha uma opção"}</legend>
       <div className="purchase-swatches">
         {variants.map((variant) => <label key={variant.id} className="purchase-swatch">
@@ -91,7 +127,13 @@ export function ProductPurchaseControls({ product, variants, originalUrl, prices
         {step > 1 && minimum < maximum ? ` Comece em ${minimum} e aumente de ${step} em ${step}.` : ""}
       </p>}
     </div>
-    <button className="commerce-button" disabled={busy || loading || !selected || !selectedPrice || !purchasable || !validQuantity} type="submit">{busy ? "Atualizando…" : selected && !purchasable ? "Produto indisponível" : "Adicionar à sacola"}</button>
+    <PurchaseBar name={product.name} total={total === "—" ? undefined : total}>
+      {needsOption && !unavailable ? <button type="button" className="commerce-button" disabled={busy} onClick={() => {
+        optionsRef.current?.scrollIntoView({ block: "center" });
+        optionsRef.current?.querySelector<HTMLInputElement>("input:enabled")?.focus({ preventScroll: true });
+      }}>{weightOptions ? "Escolher peso" : "Escolher opção"}</button> :
+        <button className="commerce-button" disabled={busy || loading || !selectedPrice || unavailable || !validQuantity} type="submit">{busy ? "Atualizando…" : unavailable ? "Produto indisponível" : "Adicionar à sacola"}</button>}
+    </PurchaseBar>
     <p className="purchase-detail">Frete e condições de pagamento na finalização.</p>
     {error ? <p className="commerce-error" role="alert">{error}</p> : null}
     {added ? <p className="commerce-success" role="status">Produto adicionado. <Link href="/cart/">Ver minha sacola →</Link></p> : null}

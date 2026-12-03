@@ -24,12 +24,21 @@ test("consulta de preço identifica o produto e acompanha a variação seleciona
   await expect(page.locator(".purchase-total")).toContainText("25,00");
 });
 
-for (const width of [1280, 390]) {
+for (const width of [1280, 390, 320]) {
   test(`preço, variação e compra preservados após reduzir JavaScript (${width})`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/product/pulseira-artesanal/");
     await expect(page.locator(".purchase-price .product-price")).toContainText("39,00");
-    await expect(page.getByRole("button", { name: "Adicionar à sacola", exact: true })).toBeDisabled();
+    const choose = page.getByRole("button", { name: "Escolher opção" });
+    await expect(choose).toBeInViewport({ ratio: 1 });
+    await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+    await expect(choose).toBeInViewport({ ratio: 1 });
+    await expect(page.locator(".purchase-bar")).toBeVisible();
+    await page.locator(".purchase-anchor").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(page.locator(".purchase-inline button")).toBeInViewport({ ratio: 1 });
+    await expect(page.locator(".purchase-bar")).toHaveCount(0);
+    await choose.click();
+    await expect(page.getByRole("radio", { name: /P R\$ 39,00/ })).toBeFocused();
     await page.getByRole("radio", { name: /P R\$ 39,00/ }).check();
     await expect(page.locator(".purchase-price .product-price")).toContainText("39,00");
     const quantity = page.getByLabel("Quantidade", { exact: true });

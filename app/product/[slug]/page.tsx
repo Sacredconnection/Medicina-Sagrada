@@ -113,7 +113,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <p className="availability">
             <a className="product-review-link" href="#avaliacoes">{product.review_count ? `★ ${Number(product.average_rating).toLocaleString("pt-BR")} · ${product.review_count} avaliações` : "Seja o primeiro a avaliar"}</a>
           </p>
-          <ProductPurchase product={product} variants={variants} originalUrl={new URL(pathname, config.wordpressSiteUrl).toString()} />
+          <ProductPurchase product={{ ...product, name: productName }} variants={variants} originalUrl={new URL(pathname, config.wordpressSiteUrl).toString()} />
           <p className="purchase-detail">Entrega calculada pelo CEP. <Link href="/refund_returns/">Trocas e devoluções</Link>.</p>
 
         </div>

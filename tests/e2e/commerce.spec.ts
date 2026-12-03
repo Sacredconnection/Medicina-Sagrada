@@ -108,7 +108,7 @@ test("foto acompanha a variação, permite miniaturas e restaura a imagem geral"
 
 test("variações, remoção e sacola vazia", async ({ page }) => {
   await page.goto("/product/pulseira-artesanal/");
-  await expect(page.getByRole("button", { name: "Adicionar à sacola" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Escolher opção" })).toBeEnabled();
   await expect(page.getByRole("radio", { name: "M Esgotado" })).toBeDisabled();
   await page.getByRole("radio", { name: /P R\$ 39,00/ }).check();
   await page.getByRole("button", { name: "Adicionar à sacola" }).click();
