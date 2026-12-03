@@ -5,6 +5,7 @@ import { kitName, type WooCart, type CartItem } from "@/lib/cart-types";
 import type { CartAction } from "@/lib/cart-validation";
 import { CartDrawer } from "@/components/cart-drawer";
 import { safeCheckoutDestination } from "@/lib/checkout-destination";
+import { ecommerceEvent, measuring } from "@/lib/storefront-analytics";
 
 type PendingAction = CartAction | { action: "checkout" };
 
@@ -73,10 +74,14 @@ export function CartProvider({ children, checkoutUrl }: { children: React.ReactN
     ++requestVersion.current;
     setPendingAction(action); setError("");
     try {
-      const response = await fetch("/api/cart/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(action) });
+      const response = await fetch("/api/cart/", { method: "POST", headers: { "Content-Type": "application/json", ...(measuring() ? { "X-MS-Cart-Changes": "1" } : {}) }, body: JSON.stringify(action) });
       const data = await response.json();
       if (!response.ok) throw new CartRequestError(data.error);
       setCart(data.cart);
+      for (const event of ["add_to_cart", "remove_from_cart"] as const) {
+        const change = data.changes?.[event];
+        if (change?.items.length) ecommerceEvent(event, change);
+      }
       if (action.action === "remove") {
         const item = cart?.items.find(item => item.key === action.key);
         // Restoring by product ID would discard the kit price and its grouping.

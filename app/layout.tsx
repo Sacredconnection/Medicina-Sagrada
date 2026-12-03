@@ -6,6 +6,7 @@ import { Header } from "@/components/header";
 import { CartProvider } from "@/components/cart-provider";
 import { AdobeFontsStylesheet } from "@/components/adobe-fonts-stylesheet";
 import { RouteScrollReset } from "@/components/route-scroll-reset";
+import { StorefrontAnalytics } from "@/components/storefront-analytics";
 import { JsonLd } from "@/components/json-ld";
 import { config, isProductionSite } from "@/lib/config";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
@@ -62,6 +63,7 @@ export default function RootLayout({
         </a>
         <CartProvider checkoutUrl={config.wooCheckoutUrl}>
           <Header />
+          <StorefrontAnalytics />
           <main id="conteudo">{children}</main>
           <HomeAndAboutSections />
           <AmazonCuriosity />

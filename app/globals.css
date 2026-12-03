@@ -3136,3 +3136,23 @@ html:has(.purchase-anchor) { scroll-padding-bottom: calc(5rem + env(safe-area-in
 .purchase-bar-summary span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .purchase-bar-summary strong { font-variant-numeric: tabular-nums; }
 .purchase-bar .commerce-button { flex: none; min-height: 3rem; padding-inline: clamp(.875rem, 3vw, 3rem); }
+.measurement-consent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding: .75rem 1rem;
+  background: #f4f6f1;
+  color: #1a4020;
+}
+.measurement-consent p { margin: 0; }
+.measurement-consent button {
+  min-height: 44px;
+  padding: .4rem 1rem;
+  color: inherit;
+  background: white;
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  cursor: pointer;
+}

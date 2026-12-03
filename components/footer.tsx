@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AnalyticsSettings } from "@/components/storefront-analytics";
 import Link from "next/link";
 import { ScrollToTopLink } from "@/components/scroll-to-top-link";
 
@@ -109,6 +110,7 @@ export function Footer() {
         </div>
       </div>
       <div className="container footer-bottom">
+        <AnalyticsSettings />
         <span>© Medicina Sagrada 2026</span>
         <span>Medicinas, arte e cultura do Brasil</span>
         <div className="footer-payments" role="group" aria-label="Meios de pagamento">

@@ -7,6 +7,8 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { RichText } from "@/components/rich-text";
 import { ProductPurchase } from "@/components/product-purchase";
+import { CommerceView } from "@/components/storefront-analytics";
+import { getPurchasePrice } from "@/lib/purchase-price";
 import { ProductIntro } from "@/components/product-intro";
 import { ProductGallery } from "@/components/product-gallery";
 import { ProductVariationProvider } from "@/components/product-variation-provider";
@@ -53,6 +55,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
   if (!product || !pathMatches(product.permalink, pathname)) notFound();
 
   const primaryCategory = product.categories[0];
+  const price = getPurchasePrice(product);
+  const value = price && !price.maximum ? Number(price.amount) / 10 ** product.prices.currency_minor_unit : undefined;
   const productName = canonicalizeEthnicityNames(plainText(product.name));
   const ethnicityTheme = getEthnicityTheme(product.categories);
   const primaryCategoryName = ethnicityTheme?.name ?? canonicalizeEthnicityNames(primaryCategory?.name ?? "Medicina Sagrada");
@@ -86,6 +90,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   return (
     <>
     <article className="container content-page product-page">
+      <CommerceView event="view_item" path={pathname} data={{ currency: product.prices.currency_code, value, items: [{ item_id: String(product.id), item_name: productName, price: value, quantity: 1 }] }} />
       <Breadcrumbs
         items={breadcrumbs.map((item, index) => ({
           label: item.name,

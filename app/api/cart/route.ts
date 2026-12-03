@@ -1,4 +1,6 @@
 import { limitRequest } from "@/lib/rate-limit";
+import { cartChanges } from "@/lib/cart-measurement";
+import type { WooCart } from "@/lib/cart-types";
 import { NextResponse } from "next/server";
 import { config } from "@/lib/config";
 import { isSameOrigin, parseCartAction, readCartBody } from "@/lib/cart-validation";
@@ -18,6 +20,12 @@ export async function POST(request: Request) {
   const limited = await limitRequest(request, "cartWrite");
   if (limited) return limited;
   if (!isSameOrigin(request, config.siteUrl)) return NextResponse.json({ error: "Atualize a página da loja e tente novamente." }, { status: 403, headers: privateHeaders });
-  try { return cartResponse(await mutateCart(parseCartAction(await readCartBody(request)), await readCartToken())); }
+  try {
+    const action = parseCartAction(await readCartBody(request));
+    let before: WooCart | undefined;
+    const measure = request.headers.get("X-MS-Cart-Changes") === "1" && !action.action.endsWith("coupon");
+    const result = await mutateCart(action, await readCartToken(), measure ? cart => { before = cart; } : undefined);
+    return cartResponse(result, before && !result.cart.errors.length ? cartChanges(before, result.cart) : undefined);
+  }
   catch (error) { return commerceError(error); }
 }

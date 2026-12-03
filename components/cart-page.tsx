@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/components/cart-provider";
+import { CommerceView } from "@/components/storefront-analytics";
+import { cartMeasurement } from "@/lib/cart-measurement";
 import { CartUndo } from "@/components/cart-undo";
 import { formatMoney, kitName } from "@/lib/cart-types";
 import { plainText } from "@/lib/plain-text";
@@ -15,6 +17,7 @@ export function CartPage() {
   const money = (value: string) => formatMoney(value, cart?.totals.currency_code, cart?.totals.currency_minor_unit);
 
   return <section className="container content-page bag-page">
+    <CommerceView event="view_cart" path="/cart/" data={cart && !loading && !error ? cartMeasurement(cart) : null} />
     <div className="bag-heading"><div><p className="eyebrow">Sua escolha</p><h1>Minha sacola</h1></div><Link href="/">Continuar comprando →</Link></div>
     {error ? <div className="commerce-error" role="alert"><p>{error}</p><button className="commerce-text-button" disabled={busy || loading} onClick={() => void refresh()}>Atualizar sacola</button></div> : null}
     {loading && !cart ? <p role="status">Carregando sua sacola…</p> : null}

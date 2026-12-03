@@ -82,8 +82,11 @@ async function cloneNativeCart(source: CartSession) {
   return { cookie, ...copy };
 }
 
-async function addConfiguredKit(action: Extract<CartAction, { action: "add-kit" }>, token?: string) {
+type CartBaseline = (cart: WooCart) => void;
+
+async function addConfiguredKit(action: Extract<CartAction, { action: "add-kit" }>, token?: string, baseline?: CartBaseline) {
   const original = await fetchCart(token);
+  baseline?.(original.cart);
   const cookie = original.cart.items.length || original.cart.coupons.length ? (await cloneNativeCart(original)).cookie : undefined;
   const form = await readKitForm(action.slug, action.id, cookie, true);
   if (!form) throw new CommerceError("Este produto não usa o configurador de kits.", 400);
@@ -113,10 +116,11 @@ async function addConfiguredKit(action: Extract<CartAction, { action: "add-kit" 
   return result;
 }
 
-export async function mutateCart(action: CartAction, token?: string) {
-  if (action.action === "add-kit") return addConfiguredKit(action, token);
+export async function mutateCart(action: CartAction, token?: string, baseline?: CartBaseline) {
+  if (action.action === "add-kit") return addConfiguredKit(action, token, baseline);
   if (action.action === "restore-item") {
     const current = await fetchCart(token);
+    baseline?.(current.cart);
     const existing = current.cart.items.find(item => item.id === action.id && !kitName(item));
     // Retrying after a lost response must not add the removed quantity twice.
     if (existing && existing.quantity >= action.quantity) return current;
@@ -126,6 +130,7 @@ export async function mutateCart(action: CartAction, token?: string) {
   }
   if (action.action === "add-bundle") {
     const original = await fetchCart(token);
+    baseline?.(original.cart);
     try {
       const result = await copyCart(original, action.items);
       if (result.cart.errors.length || !sameItems(result.cart, original.cart, action.items)) throw new CommerceError("Disponibilidade alterada.", 409);
@@ -136,7 +141,9 @@ export async function mutateCart(action: CartAction, token?: string) {
       throw new CommerceError("Não foi possível adicionar o ritual completo. Sua sacola foi preservada. Confira os produtos e tente novamente.", 409);
     }
   }
-  const sessionToken = token ?? (await fetchCart()).token;
+  const original = !token ? await fetchCart() : baseline ? await fetchCart(token).catch(() => undefined) : undefined;
+  if (original) baseline?.(original.cart);
+  const sessionToken = original?.token ?? token;
   const { action: operation, ...body } = action;
   const paths = { add: "add-item", update: "update-item", remove: "remove-item", "apply-coupon": "apply-coupon", "remove-coupon": "remove-coupon" };
   return fetchCart(sessionToken, `/${paths[operation]}`, body);
@@ -184,8 +191,8 @@ async function copyCart(source: CartSession, additions: CartAddition[] = []) {
   return fetchCart(copy.token);
 }
 
-export function cartResponse(result: { cart: WooCart; token: string }) {
-  const response = NextResponse.json({ cart: result.cart }, { headers: privateHeaders });
+export function cartResponse(result: { cart: WooCart; token: string }, changes?: ReturnType<typeof import("./cart-measurement").cartChanges>) {
+  const response = NextResponse.json({ cart: result.cart, changes }, { headers: privateHeaders });
   setCartToken(response, result.token);
   return response;
 }
