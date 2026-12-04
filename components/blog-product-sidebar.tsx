@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProductImage } from "@/components/product-image";
 import Link from "next/link";
 import { plainText } from "@/lib/html";
 import { getProducts } from "@/lib/woocommerce";
@@ -33,7 +33,7 @@ export async function BlogProductSidebar() {
             {rating > 0 && product.review_count > 0 && <small aria-label={`Nota ${rating} de 5`}>★ {rating.toLocaleString("pt-BR")}/5</small>}
             {price && <span>{price.regular && <del>{money(price.regular)} </del>}{money(price.amount)}{price.maximum && ` – ${money(price.maximum)}`}</span>}
           </div>
-          {photo && <Image src={photo.thumbnail || photo.src} width={56} height={56} alt="" />}
+          {photo && <ProductImage src={photo} width={56} height={56} sizes="56px" alt="" />}
         </Link></li>;
       })}</ul>
     </section>)}

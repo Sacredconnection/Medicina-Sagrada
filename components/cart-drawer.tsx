@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ProductImage } from "@/components/product-image";
 import Link from "next/link";
 import { useEffect, useRef, type RefObject } from "react";
 import { useCart } from "@/components/cart-provider";
@@ -51,7 +51,7 @@ export function CartDrawer({ open, onClose, trigger }: { open: boolean; onClose:
         const editable = limits.editable && limits.minimum < limits.maximum;
         const updating = pendingAction?.action === "update" && pendingAction.key === item.key;
         return <article className="cart-drawer-item" key={item.key}>
-          {image && <Image src={image.thumbnail || image.src} alt="" width={72} height={72} />}
+          {image && <ProductImage src={image} alt="" width={72} height={72} sizes="clamp(48px, 16vw, 72px)" />}
           <div className="cart-drawer-item-details">
             <div className="cart-drawer-item-heading">
               <h3><Link href={pathnameFromUrl(item.permalink)} onClick={onClose}>{name}</Link></h3>

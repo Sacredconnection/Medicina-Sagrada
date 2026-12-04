@@ -9,18 +9,19 @@ type Props = {
   fallbackSrc?: string;
   fallbackMobileSrc?: string;
   sizes?: string;
+  quality?: number;
   eager?: boolean;
   mobileBreakpoint?: number;
   className?: string;
 };
 
 /** Decorative cover image; only request the fallback after the primary fails. */
-export function ResponsiveSurfaceImage({ src, mobileSrc, fallbackSrc, fallbackMobileSrc, sizes = "100vw", eager = false, mobileBreakpoint = 800, className = "" }: Props) {
+export function ResponsiveSurfaceImage({ src, mobileSrc, fallbackSrc, fallbackMobileSrc, sizes = "100vw", quality, eager = false, mobileBreakpoint = 800, className = "" }: Props) {
   const [failed, setFailed] = useState(false);
   const desktop = failed && fallbackSrc ? fallbackSrc : src;
   const mobile = failed ? fallbackMobileSrc ?? fallbackSrc ?? mobileSrc : mobileSrc;
   const options = {
-    alt: "", fill: true, sizes,
+    alt: "", fill: true, sizes, quality,
     loading: eager ? "eager" as const : "lazy" as const,
     fetchPriority: eager ? "high" as const : "auto" as const,
     // Keep development's live asset-version query strings out of the optimizer.

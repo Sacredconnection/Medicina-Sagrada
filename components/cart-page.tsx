@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ProductImage } from "@/components/product-image";
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/components/cart-provider";
@@ -31,7 +31,7 @@ export function CartPage() {
           const limits = item.quantity_limits;
           const kit = kitName(item);
           return <article className="bag-item" key={item.key}>
-            <Link className="bag-item-image" href={href} tabIndex={-1} aria-hidden="true">{item.images[0] ? <Image src={item.images[0].thumbnail || item.images[0].src} alt="" width={140} height={140} /> : <span>Sem imagem</span>}</Link>
+            <Link className="bag-item-image" href={href} tabIndex={-1} aria-hidden="true">{item.images[0] ? <ProductImage src={item.images[0]} alt="" width={140} height={140} sizes="(max-width: 550px) 80px, 112px" /> : <span>Sem imagem</span>}</Link>
             <div className="bag-item-info"><h2><Link href={href}>{plainText(item.name)}</Link></h2>
               {item.variation.length ? <p>{item.variation.map((option) => `${plainText(option.attribute)}: ${plainText(option.value)}`).join(" · ")}</p> : null}
               {kit && <p>{plainText(kit)}</p>}

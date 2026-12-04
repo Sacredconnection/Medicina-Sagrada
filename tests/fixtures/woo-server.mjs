@@ -31,7 +31,9 @@ if (process.env.RITUAL_CATALOG_FIXTURE === "1") {
     product(600, "Aplicador de teste", "kuripe-bambu-senna", 5900),
   );
 }
-products[0].images = [1, 2].map(id => ({ id, src: "/assets/home/applicators/medicina-sagrada-aplicadores-kuripes.webp", alt: `Foto ${id}` }));
+products[0].images = ["kuripes", "tepis"].map((photo, index) => ({
+  id: index + 1, src: `/assets/home/applicators/medicina-sagrada-aplicadores-${photo}.webp`, alt: `Foto ${index + 1}`,
+}));
 products[0].review_count = 7;
 products[0].average_rating = "4.4";
 products[0].categories = [categories[1]];

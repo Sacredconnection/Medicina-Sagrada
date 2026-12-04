@@ -1,10 +1,13 @@
 "use client";
 
-import Image from "next/image";
+import { ProductImage } from "@/components/product-image";
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import type { WooImage } from "@/lib/types";
 import { useProductVariation } from "@/components/product-variation-provider";
+
+// Request one detail image for the current photo and reuse it when the viewer opens.
+const detailSizes = "(max-width: 600px) calc(100vw - 2rem), (max-width: 1120px) calc(100vw - 4rem), 1088px";
 
 export function ProductGallery({ images, name }: { images: WooImage[]; name: string }) {
   const { variation } = useProductVariation();
@@ -104,13 +107,13 @@ function ProductGalleryImages({ images, name, initialIndex }: { images: WooImage
             onClick={() => setIsExpanded(true)}
             onKeyDown={handleImageKeys}
           >
-            <Image
+            <ProductImage
               loading="eager"
               fetchPriority="high"
               alt={image.alt || name}
               height={900}
-              sizes="(max-width: 600px) calc(100vw - 2rem), (max-width: 1344px) 50vw, 640px"
-              src={image.src}
+              sizes={detailSizes}
+              src={image}
               width={900}
             />
             <span className="product-image-expand-hint" aria-hidden="true">
@@ -172,14 +175,14 @@ function ProductGalleryImages({ images, name, initialIndex }: { images: WooImage
               </>
             ) : null}
             {isExpanded ? (
-              <Image
+              <ProductImage
                 className="product-expanded-image"
-                src={image.src}
+                src={image}
                 alt={image.alt || name}
                 width={1600}
                 height={1600}
                 loading="eager"
-                sizes="(max-width: 1120px) calc(100vw - 4rem), 1088px"
+                sizes={detailSizes}
               />
             ) : null}
           </dialog>
@@ -201,10 +204,11 @@ function ProductGalleryImages({ images, name, initialIndex }: { images: WooImage
                     ref={(element) => { thumbnailButtonRefs.current[imageIndex] = element; }}
                     tabIndex={imageIndex === index ? 0 : -1}
                   >
-                    <Image
+                    <ProductImage
                       alt=""
                       height={80}
-                      src={item.thumbnail || item.src}
+                      src={item}
+                      sizes="64px"
                       width={80}
                     />
                   </button>

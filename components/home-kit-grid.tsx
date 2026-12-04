@@ -84,7 +84,7 @@ function HomeKitGrid({ banners }: { banners: readonly HomeKitBanner[] }) {
           href={banner.href}
           key={banner.key}
         >
-          <ResponsiveSurfaceImage src={banner.image} fallbackSrc={banner.fallbackImage} sizes="(max-width: 760px) 82vw, 340px" />
+          <ResponsiveSurfaceImage src={banner.image} fallbackSrc={banner.fallbackImage} quality={90} sizes="auto, (max-width: 760px) 82vw, 340px" />
           <span className="kit-card-content">
             <strong className="kit-card-title">{banner.title}</strong>
           </span>

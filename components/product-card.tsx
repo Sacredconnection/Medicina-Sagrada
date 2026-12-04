@@ -1,5 +1,5 @@
 import { productIntentions } from "@/lib/product-intentions";
-import Image from "next/image";
+import { ProductImage } from "@/components/product-image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { plainText } from "@/lib/html";
@@ -47,11 +47,11 @@ export function ProductCard({ product, headingLevel = 2, intentionSlug }: Produc
         <div className="product-image" aria-hidden="true">
           {product.is_in_stock === false || product.on_sale ? <span className="product-badge">{product.is_in_stock === false ? "Esgotado" : "Oferta"}</span> : null}
           {image ? (
-            <Image
-              src={image.src}
+            <ProductImage
+              src={image}
               alt=""
               fill
-              sizes="(max-width: 360px) 100vw, (max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw"
+              sizes="auto, (max-width: 360px) 100vw, (max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw"
             />
           ) : (
             <span>Imagem indisponível</span>

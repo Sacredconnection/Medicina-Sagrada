@@ -19,6 +19,16 @@ Parte da apresentação institucional é local, mesmo quando a rota depende de p
 
 ## Limites editoriais
 
+### Descrições longas de produtos
+
+O campo **Descrição** do WooCommerce alimenta a seção de leitura. O arquivo `.env.local` da raiz configura essa origem. Com `PRODUCT_EDITORIAL_PREVIEW=1`, a vitrine lê o rascunho de cada produto em `content/produtos/editorial/<slug>.html`. Produtos novos que ainda não têm rascunho usam a descrição do catálogo. Com o valor `0`, a vitrine mostra a redação recebida do WooCommerce.
+
+Cada descrição revisada começa com um título `h2` e um parágrafo de abertura junto à foto. Divida o restante em seções com títulos `h3`, usando `h4` para subdivisões e listas para itens de um kit ou características. Um texto curto pode ter apenas a abertura.
+
+`npm run prepare:product-editorial` consulta a Store API configurada e gera `artifacts/editorial-produtos/descricoes-revisao.csv` com o ID e a proposta de descrição de cada produto que tem texto. A exportação usa os mesmos rascunhos, independentemente do modo de prévia. Para uma futura importação, confira o conteúdo bruto no editor do WooCommerce caso o produto use blocos ou shortcodes. [Importação de produtos existentes no WooCommerce](https://woocommerce.com/document/product-csv-importer-exporter/#update-existing-products)
+
+Para escolher a foto da abertura, coloque o arquivo em `public/assets/produtos/editorial/` com o slug da URL. Para `/product/apurina-awiry/`, use `apurina-awiry.webp`. A vitrine também aceita `.jpg`, `.jpeg` e `.png`. A foto tem recorte quadrado e aparece ao lado da abertura no desktop e logo abaixo dela no celular. Para descrever o que a foto mostra, salve o texto alternativo em `apurina-awiry.txt` ao lado dela. Enquanto o arquivo estiver ausente, a vitrine usa a imagem de contexto de Aprenda quando há um único povo identificado pela categoria, ou uma foto da galeria do produto. Inclua os arquivos na próxima publicação da vitrine.
+
 PRODUCT confirma origem autêntica de rapés/aplicadores e registra decisões abertas sobre atribuição por produto, fornecimento, apoio e requisitos legais/de saúde. Preserve nomes, português e textos aprovados. Não invente efeitos, produtor, quantidade de povos ou simbolismo cultural das cores. Caboclo é descrito como identidade regional ampla, não uma única nação indígena.
 
 HTML passa por `lib/html.ts`, com sanitização e preparação de artigos e mídia/shortcodes conhecidos. Isso não garante reprodução completa de Elementor ou de qualquer plugin. Confira artigo renderizado ao alterar essas regras.

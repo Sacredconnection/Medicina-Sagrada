@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense, type CSSProperties } from "react";
 import Image from "next/image";
+import { ProductImage } from "@/components/product-image";
 import { homeCategories } from "@/lib/home-content";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -132,6 +133,12 @@ export default async function ProductCategoryPage({
     : undefined;
 
   const categories = await getAllProductCategories();
+  const ethnicityLinks = ethnicityTheme ? categories.flatMap((sibling) => {
+    if (sibling.parent !== category.parent || (sibling.count === 0 && sibling.id !== category.id)) return [];
+    const theme = getEthnicityTheme([sibling]);
+    if (!theme) return [];
+    return [{ name: theme.name, accent: theme.accent, href: pathnameFromUrl(sibling.permalink) }];
+  }).sort((a, b) => a.name.localeCompare(b.name, "pt-BR")) : [];
   const ancestors = [];
   let rootCategory = category;
   const visited = new Set<number>([category.id]);
@@ -166,7 +173,7 @@ export default async function ProductCategoryPage({
       />
       <header className={circleImage ? "archive-header archive-header-circle" : "archive-header"}>
         {circleImage && <span className="category-tile-image archive-category-image">
-          <Image src={circleImage} alt="" width={208} height={208} sizes="(max-width: 600px) 5rem, clamp(8rem, 17vw, 13rem)" />
+          <ProductImage src={circleImage} alt="" width={208} height={208} sizes="(max-width: 600px) 5rem, clamp(8rem, 17vw, 13rem)" />
         </span>}
         <p className="eyebrow">{archiveTypeLabel}</p>
         <h1 className={ethnicityTheme ? "ethnicity-title" : undefined}>
@@ -201,7 +208,7 @@ export default async function ProductCategoryPage({
           <span>Carregando produtos…</span>
         </div>
       }>
-        <Catalog query={query} categoryId={category.id} page={parsed.page} basePath={parsed.basePath} />
+        <Catalog query={query} categoryId={category.id} page={parsed.page} basePath={parsed.basePath} ethnicityLinks={ethnicityLinks} />
       </Suspense>
       {parsed.page === 1 ? (
         <Suspense fallback={null}>

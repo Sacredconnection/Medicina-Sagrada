@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { ProductImage } from "@/components/product-image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { getEthnicityTheme } from "@/lib/ethnicity-colors";
@@ -90,7 +90,7 @@ function MegaPanel({ item, pathname }: { item: NavigationItem; pathname: string 
         href={item.feature.href}
       >
         <span className="mega-product-image">
-          {item.feature.image && <Image src={item.feature.image} alt="" width={480} height={480} sizes="(min-width: 1001px) 22rem, 1px" />}
+          {item.feature.image && <ProductImage src={item.feature.image} alt="" width={480} height={480} sizes="23rem" />}
         </span>
         <span className="mega-product-details">
           <span className="mega-product-name">{item.feature.name}</span>
@@ -98,7 +98,7 @@ function MegaPanel({ item, pathname }: { item: NavigationItem; pathname: string 
         </span>
       </Link> : <Link className="mega-collection" href={item.href}>
         <span className="mega-collection-image">
-          {categoryFeatureImage && <Image src={categoryFeatureImage} alt="" width={480} height={480} sizes="(min-width: 1001px) 22rem, 1px" />}
+          {categoryFeatureImage && <ProductImage src={categoryFeatureImage} alt="" width={480} height={480} sizes="23rem" />}
         </span>
         <span className="mega-collection-details">
           <span className="mega-collection-name">{isRape ? "Em breve, nossa próxima escolha" : item.label}</span>
@@ -117,7 +117,7 @@ function MobileFeaturedProduct({ feature }: { feature: NavigationFeature }) {
 
   return <Link className="mobile-featured-product" href={feature.href} style={featureStyle}>
     <span className="mobile-featured-image">
-      {feature.image && <Image src={feature.image} alt="" width={180} height={180} sizes="6.25rem" />}
+      {feature.image && <ProductImage src={feature.image} alt="" width={180} height={180} sizes="6.25rem" />}
     </span>
     <span className="mobile-featured-content">
       <span className="mobile-featured-kicker">Rapé do mês</span>

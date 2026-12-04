@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ProductImage } from "@/components/product-image";
 import Link from "next/link";
 import { AnimatePresence, motion, useInView, useReducedMotion, type Variants } from "motion/react";
 import type { CSSProperties } from "react";
@@ -127,23 +127,16 @@ const formatAmount = (amount: number, product: Pick<RitualCatalogProduct, "price
     currency: product.prices.currency_code,
   }).format(amount);
 
-function FinderImage({ image, alt, localSrc, fallbackSrc }: { image: WooProduct["images"][number]; alt: string; localSrc?: string; fallbackSrc?: string }) {
+function FinderImage({ image, alt, fallbackSrc }: { image: WooProduct["images"][number]; alt: string; fallbackSrc?: string }) {
   const [source, setSource] = useState(0);
-  const [loaded, setLoaded] = useState(false);
-  useEffect(() => {
-    if (loaded || source >= 2) return;
-    const timer = setTimeout(() => setSource((current) => current + 1), 3500);
-    return () => clearTimeout(timer);
-  }, [loaded, source]);
   return source < 2 ? (
-    <Image
+    <ProductImage
       alt={alt}
       fill
-      sizes="(max-width: 700px) 35vw, 18rem"
-      src={source === 0 ? localSrc || image.thumbnail || image.src : fallbackSrc || image.src}
-      unoptimized={Boolean(localSrc) || source > 0}
-      onLoad={() => setLoaded(true)}
-      onError={() => { setLoaded(false); setSource((current) => current + 1); }}
+      sizes="auto, (max-width: 700px) 35vw, 18rem"
+      src={source > 0 && fallbackSrc ? fallbackSrc : image}
+      unoptimized={source > 0}
+      onError={() => setSource(source + 1)}
     />
   ) : <span>Foto temporariamente indisponível</span>;
 }
@@ -192,7 +185,7 @@ function FinderProduct({
     ? (ritualVariationImages as Record<string, { src: string; original: string; label: string }>)[selectedVariationId]
     : undefined;
   const remoteImage = displayedProduct.images[0] ?? product.images[0];
-  const image = localVariationImage
+  const image = localVariationImage && !selectedVariation?.images[0]?.src
     ? { ...remoteImage, src: localVariationImage.original, thumbnail: localVariationImage.src, alt: `${plainText(product.name)} — ${localVariationImage.label}` }
     : remoteImage;
   const localImage = (ritualImages as Record<string, { src: string; original: string }>)[product.slug];
@@ -211,7 +204,6 @@ function FinderProduct({
         {image ? (
           <FinderImage
             key={image.src}
-            localSrc={localVariationImage?.src ?? (localImage?.original === image.src ? localImage.src : undefined)}
             fallbackSrc={localVariationImage?.src ?? (localImage?.original === image.src ? localImage.src : undefined)}
             alt={image.alt || canonicalizeEthnicityNames(plainText(product.name))}
             image={image}

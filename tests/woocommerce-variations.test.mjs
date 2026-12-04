@@ -11,7 +11,7 @@ const source = ts.transpileModule(
   { compilerOptions: { module: ts.ModuleKind.CommonJS } },
 ).outputText;
 
-function loader(wooFetch) {
+function loader(wooFetch, method = "getProductVariations") {
   const compiledModule = { exports: {} };
   const require = (name) => {
     if (name === "@/lib/product-intentions") return { matchesIntention };
@@ -21,7 +21,7 @@ function loader(wooFetch) {
     throw new Error(`Unexpected import: ${name}`);
   };
   new Function("require", "module", "exports", source)(require, compiledModule, compiledModule.exports);
-  return compiledModule.exports.getProductVariations;
+  return compiledModule.exports[method];
 }
 
 const product = {
@@ -30,6 +30,18 @@ const product = {
   variations: [{ id: 10 }, { id: 20 }, { id: 50 }],
 };
 const variation = (id) => ({ id, type: "variation", prices: { price: String(id * 100) } });
+
+test("a ficha e as recomendações abrem o produto pai quando uma variação tem o mesmo slug", async () => {
+  const parent = { ...product, id: 1, parent: 0, prices: { price: "2000" } };
+  const child = { ...variation(10), parent: 1, slug: parent.slug };
+  const api = async (_path, query) => [child, parent]
+    .filter(item => query.parent === undefined || item.parent === query.parent)
+    .slice(0, query.per_page);
+  const detail = await loader(api, "getProductBySlug")(parent.slug);
+  const recommendations = await loader(api, "getProductsBySlugs")([parent.slug]);
+  assert.equal(detail.id, parent.id);
+  assert.deepEqual(recommendations.map(item => item.id), [parent.id]);
+});
 
 test("consulta o preço exato de cada peso mesmo com timeout configurado", async () => {
   const calls = [];

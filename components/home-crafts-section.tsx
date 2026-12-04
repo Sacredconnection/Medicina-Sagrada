@@ -46,10 +46,10 @@ export function HomeCraftsSection() {
         <div className="crafts-gallery" aria-hidden="true">
           <div
             className="crafts-image crafts-image-primary"
-          >{primaryImage && <ResponsiveSurfaceImage src={primaryImage} sizes="(max-width: 800px) 54vw, 400px" />}</div>
+          >{primaryImage && <ResponsiveSurfaceImage src={primaryImage} quality={90} sizes="auto, (max-width: 800px) 54vw, 400px" />}</div>
           <div
             className="crafts-image crafts-image-secondary"
-          >{secondaryImage && <ResponsiveSurfaceImage src={secondaryImage} sizes="(max-width: 800px) 42vw, 320px" />}</div>
+          >{secondaryImage && <ResponsiveSurfaceImage src={secondaryImage} quality={90} sizes="auto, (max-width: 800px) 42vw, 320px" />}</div>
         </div>
 
         <Link

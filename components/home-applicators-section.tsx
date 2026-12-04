@@ -125,7 +125,7 @@ export function HomeApplicatorsSection() {
               href={applicator.href}
               key={applicator.id}
             >
-              <ResponsiveSurfaceImage src={images[applicator.id]} sizes="(max-width: 800px) 90vw, 40vw" />
+              <ResponsiveSurfaceImage src={images[applicator.id]} quality={90} sizes="auto, (max-width: 800px) 90vw, 40vw" />
               <div className="applicator-card-content">
                 <h3>{applicator.name}</h3>
                 <p>{applicator.description}</p>

@@ -1,12 +1,17 @@
-import Image from "next/image";
+import { ProductImage } from "@/components/product-image";
 import Link from "next/link";
 import { wooFetch } from "@/lib/api";
 import { plainText } from "@/lib/html";
-import { canonicalizeEthnicityNames } from "@/lib/ethnicity-colors";
+import { canonicalizeEthnicityNames, ethnicityThemes, getEthnicityTheme } from "@/lib/ethnicity-colors";
 import { getAllProductCategories } from "@/lib/woocommerce";
 import { getPurchasePrice } from "@/lib/purchase-price";
 import { PurchasePrice } from "@/components/purchase-price";
 import type { WooProduct } from "@/lib/types";
+
+const ethnicityFilterColors = ethnicityThemes.map(theme => {
+  const option = `option[data-povo="${theme.aliases[0]}"]`;
+  return `#article-rape-category ${option}, #article-rape-category:has(> ${option}:checked) { color: ${theme.accent}; }`;
+}).join("\n");
 
 function ProductList({ title, products }: { title: string; products: WooProduct[] }) {
   if (!products.length) return null;
@@ -23,7 +28,7 @@ function ProductList({ title, products }: { title: string; products: WooProduct[
               {product.review_count > 0 && rating > 0 ? <span className="article-sidebar-rating" aria-label={`${rating.toLocaleString("pt-BR")} de 5 estrelas`}>{rating.toLocaleString("pt-BR")} / 5</span> : null}
               <PurchasePrice price={getPurchasePrice(product)} currency={product.prices} compact />
             </div>
-            {image ? <Image src={image.src} alt="" width={64} height={64} sizes="64px" /> : null}
+            {image ? <ProductImage src={image} alt="" width={64} height={64} sizes="56px" /> : null}
           </Link>
         </li>;
       })}
@@ -48,10 +53,15 @@ export async function ArticleSidebar() {
         <label htmlFor="article-rape-search">Buscar rapé</label>
         <input id="article-rape-search" type="search" name="q" placeholder="Nome ou ingrediente" maxLength={80} />
         {ethnicities.length ? <>
+          <style>{ethnicityFilterColors}</style>
           <label htmlFor="article-rape-category">Povo / etnia</label>
           <select id="article-rape-category" name="categoria" defaultValue="">
             <option value="">Todos os povos</option>
-            {ethnicities.map((category) => <option key={category.id} value={category.id}>{canonicalizeEthnicityNames(plainText(category.name))}</option>)}
+            {ethnicities.map(category => (
+              <option key={category.id} value={category.id} data-povo={getEthnicityTheme([category])?.aliases[0]}>
+                {canonicalizeEthnicityNames(plainText(category.name))}
+              </option>
+            ))}
           </select>
         </> : null}
         <label htmlFor="article-rape-sort">Ordenar por</label>

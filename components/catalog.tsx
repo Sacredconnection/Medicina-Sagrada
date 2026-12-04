@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CatalogFilters, CatalogLayout, CatalogSort } from "@/components/catalog-filters";
+import { CatalogFilters, CatalogLayout, CatalogSort, type EthnicityLink } from "@/components/catalog-filters";
 import { ProductCard } from "@/components/product-card";
 import { catalogSearch, type CatalogQuery } from "@/lib/catalog-query";
 import { getAllProductCategories, getCatalog } from "@/lib/woocommerce";
-import { canonicalizeEthnicityNames } from "@/lib/ethnicity-colors";
+import { canonicalizeEthnicityNames, getEthnicityTheme } from "@/lib/ethnicity-colors";
 import { getIntention } from "@/lib/intencoes";
 
-export async function Catalog({ query: inputQuery, basePath, categoryId, tagId, page = inputQuery.page }: { query: CatalogQuery; basePath: string; categoryId?: number; tagId?: number; page?: number }) {
+export async function Catalog({ query: inputQuery, basePath, categoryId, tagId, page = inputQuery.page, ethnicityLinks }: { query: CatalogQuery; basePath: string; categoryId?: number; tagId?: number; page?: number; ethnicityLinks?: EthnicityLink[] }) {
   const categories = await getAllProductCategories();
   const allowed = categoryId ? categories.filter(category => {
     const visited = new Set<number>();
@@ -32,7 +32,7 @@ export async function Catalog({ query: inputQuery, basePath, categoryId, tagId, 
     return `${path}${next.size ? `?${next}` : ""}`;
   };
   return <CatalogLayout>
-    <CatalogFilters key={basePath} query={query} basePath={basePath} categories={allowed} categoryId={categoryId} />
+    <CatalogFilters key={basePath} query={query} basePath={basePath} categories={allowed} categoryId={categoryId} ethnicityLinks={ethnicityLinks} />
     <div className="catalog-results">
       {query.intention ? <div className="catalog-active-filters" aria-label="Filtros de intenção aplicados" role="group">
         <Link scroll={false} href={`${basePath}?${catalogSearch({ ...query, intention: "" })}`}>Intenção: {getIntention(query.intention)?.name} ×</Link>
@@ -42,8 +42,10 @@ export async function Catalog({ query: inputQuery, basePath, categoryId, tagId, 
       {hasActiveFilters ? <div className="catalog-active-filters" aria-label="Filtros aplicados" role="group">
       {query.categories.map(id => {
         const next = catalogSearch({ ...query, categories: query.categories.filter(value => value !== id) });
-        const name = canonicalizeEthnicityNames(categories.find(category => category.id === id)?.name ?? "Categoria");
-        return <Link key={id} scroll={false} href={`${basePath}?${next}`} aria-label={`Remover categoria ${name}`}>{name} ×</Link>;
+        const category = categories.find(item => item.id === id);
+        if (!category) return null;
+        const name = canonicalizeEthnicityNames(category.name);
+        return <Link key={id} scroll={false} href={`${basePath}?${next}`} aria-label={`Remover categoria ${name}`}><span style={{ color: getEthnicityTheme([category])?.accent }}>{name}</span> ×</Link>;
       })}
       {[["estoque", query.stock ? "Em estoque" : ""], ["oferta", query.sale ? "Em oferta" : ""], ["min", query.min !== undefined ? `A partir de R$ ${query.min / 100}` : ""], ["max", query.max !== undefined ? `Até R$ ${query.max / 100}` : ""]].map(([key, label]) => { const next = new URLSearchParams(params); next.delete(key); return label ? <Link key={key} href={`${basePath}?${next}`} aria-label={`Remover filtro ${label}`}>{label} ×</Link> : null; })}
       </div> : null}

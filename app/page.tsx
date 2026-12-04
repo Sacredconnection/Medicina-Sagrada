@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ProductImage } from "@/components/product-image";
 import { ResponsiveSurfaceImage } from "@/components/responsive-surface-image";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -84,7 +85,7 @@ export default function Home() {
               {homeCategories.map((category) => (
                 <Link className="category-tile" href={category.href} key={category.href}>
                   <span className="category-tile-image">
-                    <Image
+                    <ProductImage
                       src={category.image}
                       alt=""
                       width={1200}

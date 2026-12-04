@@ -44,7 +44,9 @@ export async function getCatalog(query: CatalogQuery, categoryId?: number, page 
 export async function getProductBySlug(slug: string) {
   const products = await wooFetch<WooProduct[]>(
     "products",
-    { slug, per_page: 1 },
+    // A variation can share its parent's slug. Filter before pagination so
+    // the product page starts with the catalog photo and all its options.
+    { slug, parent: 0, per_page: 1 },
     ["woocommerce", "products", `product:${slug}`],
   );
   return products[0] ? withPurchasePrice(products[0]) : null;
@@ -53,9 +55,19 @@ export async function getProductBySlug(slug: string) {
 export async function getProductsBySlugs(slugs: string[]) {
   const unique = [...new Set(slugs)].filter(Boolean).slice(0, 100);
   if (!unique.length) return [];
-  const products = await wooFetch<WooProduct[]>("products", { slug: unique.join(","), per_page: 100 }, ["woocommerce", "products"]);
+  const products = await wooFetch<WooProduct[]>("products", { slug: unique.join(","), parent: 0, per_page: 100 }, ["woocommerce", "products"]);
   // Do not accidentally recommend unrelated products if an upstream ignores slug.
   return products.filter(product => unique.includes(product.slug)).map(withPurchasePrice);
+}
+
+export type ProductLink = Pick<WooProduct, "id" | "slug" | "name" | "images">;
+
+export function getCategoryProductLinks(categoryId: number) {
+  return fetchAll(page => wooFetch<ProductLink[]>(
+    "products",
+    { category: categoryId, catalog_visibility: "catalog", _fields: "id,slug,name,images", orderby: "title", order: "asc", per_page: 100, page },
+    ["woocommerce", "products", `product-category:${categoryId}`],
+  ));
 }
 
 export async function getProductVariations(
