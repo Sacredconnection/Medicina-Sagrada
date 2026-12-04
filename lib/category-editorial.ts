@@ -1,6 +1,146 @@
 import { parseDocument } from "htmlparser2";
-import { findAll, getOuterHTML, textContent } from "domutils";
-import { getEthnicityTheme } from "./ethnicity-colors.ts";
+import { appendChild, findAll, findOne, getOuterHTML, nextElementSibling, prepend, prevElementSibling, removeElement, textContent } from "domutils";
+import { getEthnicityTheme, type EthnicityTheme } from "./ethnicity-colors.ts";
+import { editEthnicityParagraphs, ethnicityIntroduction, getEditorialEthnicity, reviewedEthnicityTitle } from "./ethnicity-editorial.ts";
+
+const varietyHeading = /^(?:(?:d[eê] uma olhada em|conheça)\s+)?outras variedades? de rap[eé][.!]?$/i;
+const categoryLink = /^(?:(?:https?:)?\/\/(?:www\.)?medicinasagrada\.com\.br)?(\/product-category\/rape\/([^/?#]+)\/?(?:[?#].*)?)$/i;
+const sentences = new Intl.Segmenter("pt-BR", { granularity: "sentence" });
+
+function elementFromHtml(html: string) {
+  return findOne(() => true, parseDocument(html).children)!;
+}
+
+type EditorialElement = ReturnType<typeof elementFromHtml>;
+
+function appendVarietyCopy(card: EditorialElement, [intro, ...rest]: EditorialElement[], name: string) {
+  if (!intro) return;
+  appendChild(card, intro);
+  // Split at a complete sentence only when the remaining text is a plain text node.
+  // Richer markup stays intact, including source links, emphasis and fragment IDs.
+  const tail = intro.children.at(-1);
+  if (tail?.type === "text") {
+    const text = textContent(intro);
+    const lead = sentences.segment(text)[Symbol.iterator]().next().value?.segment;
+    const offset = (lead?.length ?? 0) - (text.length - tail.data.length);
+    if (offset > 0 && tail.data.slice(offset).trim()) {
+      const continuation = elementFromHtml("<p></p>");
+      const remainingText = tail.cloneNode();
+      remainingText.data = tail.data.slice(offset).trimStart();
+      tail.data = tail.data.slice(0, offset).trimEnd();
+      appendChild(continuation, remainingText);
+      rest.unshift(continuation);
+    }
+  }
+  if (!rest.length) return;
+  const details = elementFromHtml(`<details class="category-variety-details"><summary>Texto completo<span class="sr-only"> sobre ${name}</span></summary></details>`);
+  appendChild(card, details);
+  for (const paragraph of rest) appendChild(details, paragraph);
+}
+
+type Variety = { theme: EthnicityTheme; href: string };
+
+function drawVarieties(paths: readonly string[], current?: EthnicityTheme) {
+  const candidates = new Map<string, Variety>();
+  for (const href of paths) {
+    const theme = getEditorialEthnicity(href);
+    if (theme && theme !== current) candidates.set(theme.name, { theme, href });
+  }
+  const pool = [...candidates.values()];
+  const selected: Variety[] = [];
+  while (pool.length && selected.length < 3) {
+    selected.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  }
+  return selected;
+}
+
+function varietyCard({ theme, href }: Variety, heading: EditorialElement, paragraphs: EditorialElement[]) {
+  const card = elementFromHtml('<article class="category-variety-card"></article>');
+  const photo = elementFromHtml(`<img src="/assets/aprenda/povos/${theme.aliases[0]}.webp" width="960" height="600" loading="lazy" decoding="async" alt="">`);
+  const existingLink = findOne(el => el.name === "a", heading.children);
+  const titleLink = existingLink ?? elementFromHtml("<a></a>");
+  const title = elementFromHtml('<span class="category-variety-name"></span>');
+  for (const child of [...(existingLink ?? heading).children]) appendChild(title, child);
+  titleLink.attribs.href = href;
+  appendChild(titleLink, photo);
+  appendChild(titleLink, title);
+  if (!existingLink) appendChild(heading, titleLink);
+  appendChild(card, heading);
+  appendVarietyCopy(card, paragraphs, theme.name);
+  return card;
+}
+
+function formatVarietyCards(html: string, choices?: Variety[]) {
+  const fragment = parseDocument(html);
+  const sourceCards = new Map<string, EditorialElement>();
+  let rotatingGrid: EditorialElement | undefined;
+  for (const heading of findAll(el => el.name === "h3" && el.parent === fragment, fragment.children)) {
+    const name = textContent(heading).trim();
+    const theme = getEthnicityTheme([{ name, slug: name }]);
+    if (!theme) continue;
+
+    const paragraphs = [];
+    for (let node = nextElementSibling(heading); node?.name === "p"; node = nextElementSibling(node)) {
+      paragraphs.push(node);
+    }
+    const links = findAll(el => el.name === "a", [heading, ...paragraphs]);
+    let href: string | undefined;
+    for (const link of links) {
+      const match = link.attribs.href?.match(categoryLink);
+      if (match && theme.aliases.includes(match[2])) {
+        link.attribs.href = match[1];
+        delete link.attribs.target;
+        href ??= match[1];
+      }
+    }
+    const existingTitleLink = findOne(el => el.name === "a", heading.children);
+    if (!href || !paragraphs.length || (existingTitleLink && existingTitleLink.attribs.href !== href)) continue;
+
+    // Builder rows sometimes leave fragment targets immediately before each heading.
+    const anchors = [];
+    let previous = prevElementSibling(heading);
+    while (previous?.attribs.class === "category-editorial-anchor") {
+      anchors.unshift(previous);
+      previous = prevElementSibling(previous);
+    }
+    const grid = rotatingGrid ?? (previous?.attribs.class === "category-variety-grid"
+      ? previous : elementFromHtml('<div class="category-variety-grid"></div>'));
+    if (grid.parent !== fragment) prepend(anchors[0] ?? heading, grid);
+    if (choices) rotatingGrid = grid;
+    const choice = choices?.find(item => item.theme === theme);
+    if (choices && !choice) {
+      // Keep incoming fragment links valid even when their card rotates out.
+      for (const anchor of anchors) prepend(grid, anchor);
+      for (const block of [heading, ...paragraphs]) removeElement(block);
+      continue;
+    }
+    if (choice && choice.href !== href) {
+      for (const link of links) {
+        if (link.attribs.href === href) link.attribs.href = choice.href;
+      }
+    }
+    const card = varietyCard(choice ?? { theme, href }, heading, paragraphs);
+    for (const anchor of anchors) prepend(heading, anchor);
+    if (choice) sourceCards.set(theme.name, card);
+    else appendChild(grid, card);
+  }
+  if (choices?.length) {
+    const grid = rotatingGrid ?? elementFromHtml('<div class="category-variety-grid"></div>');
+    if (!rotatingGrid) appendChild(fragment, grid);
+    for (const choice of choices) {
+      const original = sourceCards.get(choice.theme.name);
+      if (original) {
+        appendChild(grid, original);
+        continue;
+      }
+      const heading = elementFromHtml(`<h3 class="editorial-ethnicity-${choice.theme.aliases[0]}">${choice.theme.name}</h3>`);
+      const description = parseDocument(ethnicityIntroduction(choice.href) ?? "");
+      const paragraphs = findAll(el => el.name === "p", description.children);
+      appendChild(grid, varietyCard(choice, heading, paragraphs));
+    }
+  }
+  return getOuterHTML(fragment, { encodeEntities: "utf8" });
+}
 
 const partnerProducts: Record<string, string> = {
   "/product-category/medicinais/sananga-medicinais/": "nossas medicinas",
@@ -21,12 +161,14 @@ export function internationalPartnerCards(pathname?: string) {
       </div>`;
 }
 
-/** Adapt already sanitized legacy HTML without rewriting its content. */
-export function buildCategoryEditorial(html: string, pathname?: string) {
+/** Prepare the sanitized archive text, its index and the local editorial revisions. */
+export function buildCategoryEditorial(html: string, pathname?: string, varietyPaths?: readonly string[]) {
   const document = parseDocument(html);
+  const ethnicity = getEditorialEthnicity(pathname);
+  if (ethnicity) editEthnicityParagraphs(document);
   for (const element of findAll(el => /^h[1-6]$/.test(el.name) || el.name === "a", document.children)) {
     const category = element.name === "a"
-      ? element.attribs.href?.match(/^(?:(?:https?:)?\/\/(?:www\.)?medicinasagrada\.com\.br)?\/product-category\/rape\/([^/?#]+)\/?(?:[?#].*)?$/i)?.[1]
+      ? element.attribs.href?.match(categoryLink)?.[2]
       : textContent(element);
     if (!category) continue;
     const theme = getEthnicityTheme([{ name: category, slug: category }]);
@@ -53,6 +195,7 @@ export function buildCategoryEditorial(html: string, pathname?: string) {
   flatten(document.children);
 
   const sections: string[][] = [[]];
+  const varietySections = new Map<string[], Variety[] | undefined>();
   let firstHeading = true;
   let inlineContent = "";
   const flushInline = () => {
@@ -76,7 +219,7 @@ export function buildCategoryEditorial(html: string, pathname?: string) {
 
     if (node.name === "h1") node.name = "h2";
     if (node.name === "h2") {
-      const label = textContent(node).replace(/\s+/g, " ").trim();
+      let label = textContent(node).replace(/\s+/g, " ").trim();
       if (!node.attribs.id) {
         const slug = label.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
           .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "assunto";
@@ -86,14 +229,25 @@ export function buildCategoryEditorial(html: string, pathname?: string) {
         usedIds.add(id);
         node.attribs.id = id;
       }
-      items.push({ id: node.attribs.id, label });
       const current = sections.at(-1)!;
       // The new section rule replaces the legacy divider immediately before a heading.
       while (current.at(-1) === "<hr>") current.pop();
       if (current.some(block => !block.includes('class="category-editorial-anchor"'))) sections.push([]);
-      if (firstHeading) {
-        node.attribs.class = `${node.attribs.class ?? ""} category-editorial-title`.trim();
-        firstHeading = false;
+      const isVarieties = varietyHeading.test(label);
+      const revisedTitle = isVarieties ? "Outras variedades de rapé" : ethnicity && reviewedEthnicityTitle(label);
+      if (revisedTitle) {
+        // The original title already supplied the fragment ID for existing links.
+        label = revisedTitle;
+        node.children = parseDocument(revisedTitle).children;
+      }
+      const choices = isVarieties && varietyPaths ? drawVarieties(varietyPaths, ethnicity) : undefined;
+      if (isVarieties) varietySections.set(sections.at(-1)!, choices);
+      if (choices?.length !== 0) {
+        items.push({ id: node.attribs.id, label });
+        if (firstHeading) {
+          node.attribs.class = `${node.attribs.class ?? ""} category-editorial-title`.trim();
+          firstHeading = false;
+        }
       }
     }
     const imageOnly = node.name === "p" && !textContent(node).trim() &&
@@ -111,9 +265,10 @@ export function buildCategoryEditorial(html: string, pathname?: string) {
     sections.at(-1)!.push(block);
   }
   flushInline();
-  const content = sections.filter(section => section.length).map(section =>
-    `<section class="category-editorial-section">${section.join("\n")}</section>`,
-  ).join("\n");
+  const content = sections.filter(section => section.length && varietySections.get(section)?.length !== 0).map(section => {
+    const html = section.join("\n");
+    return `<section class="category-editorial-section">${varietySections.has(section) ? formatVarietyCards(html, varietySections.get(section)) : html}</section>`;
+  }).join("\n");
   return { html: content, items };
 }
 

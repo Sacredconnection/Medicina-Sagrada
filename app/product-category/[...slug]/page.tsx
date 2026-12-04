@@ -90,16 +90,17 @@ export async function generateMetadata({
   };
 }
 
-async function AdditionalCategoryContent({ pathname, categoryId, categoryName }: {
+async function AdditionalCategoryContent({ pathname, categoryId, categoryName, varietyPaths }: {
   pathname: string;
   categoryId: number;
   categoryName: string;
+  varietyPaths: string[];
 }) {
   const html = await getCategoryContent(pathname, categoryId).catch((error) => {
     console.warn("Não foi possível carregar o conteúdo complementar da categoria.", error);
     return "";
   });
-  return html ? <CategoryEditorial pathname={pathname} html={html} categoryName={categoryName} /> : null;
+  return html ? <CategoryEditorial pathname={pathname} html={html} categoryName={categoryName} varietyPaths={varietyPaths} /> : null;
 }
 
 export default async function ProductCategoryPage({
@@ -133,6 +134,8 @@ export default async function ProductCategoryPage({
     : undefined;
 
   const categories = await getAllProductCategories();
+  const varietyPaths = categories.filter(item => item.count > 0 && getEthnicityTheme([item]))
+    .map(item => pathnameFromUrl(item.permalink));
   const ethnicityLinks = ethnicityTheme ? categories.flatMap((sibling) => {
     if (sibling.parent !== category.parent || (sibling.count === 0 && sibling.id !== category.id)) return [];
     const theme = getEthnicityTheme([sibling]);
@@ -163,6 +166,7 @@ export default async function ProductCategoryPage({
   const circleImage = inRapeCategory && parsed.basePath !== rapePath
     ? undefined
     : homeCategories.find(item => parsed.basePath.startsWith(item.href))?.image ?? rootCategory.image?.src;
+  const description = parsed.page === 1 ? getCategoryDescription(parsed.basePath, category.description) : "";
   const pageHeader = (
     <>
       <Breadcrumbs
@@ -179,23 +183,16 @@ export default async function ProductCategoryPage({
         <h1 className={ethnicityTheme ? "ethnicity-title" : undefined}>
           {categoryName}
         </h1>
-        {parsed.page === 1 && ethnicityTheme ? (
-          <ExpandableDescription key={parsed.basePath}>
+        {description && (
+          <ExpandableDescription key={parsed.basePath} mobileOnly={!ethnicityTheme}>
             <RichText
-              html={getCategoryDescription(parsed.basePath, category.description)}
+              html={description}
               className="category-description"
               textFilter={canonicalizeEthnicityNames}
               removeHeadings
             />
           </ExpandableDescription>
-        ) : parsed.page === 1 ? (
-          <RichText
-            html={getCategoryDescription(parsed.basePath, category.description)}
-            className="category-description"
-            textFilter={canonicalizeEthnicityNames}
-            removeHeadings
-          />
-        ) : null}
+        )}
       </header>
     </>
   );
@@ -212,7 +209,7 @@ export default async function ProductCategoryPage({
       </Suspense>
       {parsed.page === 1 ? (
         <Suspense fallback={null}>
-          <AdditionalCategoryContent pathname={parsed.basePath} categoryId={category.id} categoryName={categoryName} />
+          <AdditionalCategoryContent pathname={parsed.basePath} categoryId={category.id} categoryName={categoryName} varietyPaths={varietyPaths} />
         </Suspense>
       ) : null}
     </>
@@ -227,7 +224,7 @@ export default async function ProductCategoryPage({
   if (!ethnicityTheme && !bannerAsset) {
     return (
       <>
-        <div className="container content-page">
+        <div className="container content-page product-category-page">
           {pageHeader}
           {catalogContent}
           {recommendations}

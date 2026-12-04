@@ -1,3 +1,5 @@
+import { ethnicityIntroduction } from "./ethnicity-editorial.ts";
+
 const categoryDescriptionOverrides: Readonly<Record<string, string>> = {
   "/product-category/rape/": [
     "<p>Reunimos aqui uma diversidade de rapés indígenas e caboclos, preparados a partir de saberes ancestrais que atravessam gerações. Cada receita honra as tradições de seu povo de origem, respeitando seus modos de preparo, suas matérias-primas e sua relação com a floresta.</p>",
@@ -6,5 +8,5 @@ const categoryDescriptionOverrides: Readonly<Record<string, string>> = {
 };
 
 export function getCategoryDescription(pathname: string, fallback: string) {
-  return categoryDescriptionOverrides[pathname] ?? fallback;
+  return ethnicityIntroduction(pathname) ?? categoryDescriptionOverrides[pathname] ?? fallback;
 }

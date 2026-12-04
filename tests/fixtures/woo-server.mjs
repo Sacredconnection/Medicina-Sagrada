@@ -57,6 +57,14 @@ const promotionProducts = [
   product(9031, "Pulseira colorida", "pulseira-acai", "", { type: "variation", price_html: "", is_purchasable: false }),
   product(9032, "Pulseira colorida", "pulseira-verde", 2500, { type: "variation" }),
 ];
+// Serve the carousel collection only on direct product and category requests.
+const carouselCategory = { id: 8100, slug: "huni-kuin", name: "Huni Kuin" };
+const carouselProducts = Array.from({ length: 8 }, (_, i) => product(
+  8101 + i, `Huni Kuin ${i + 1}`, `carrossel-huni-kuin-${i + 1}`, 3000, {
+    categories: [carouselCategory],
+    images: [{ id: 1, src: "/assets/home/matcher/products/rape-huni-kuin-tradicao.jpg", alt: "" }],
+  },
+));
 const findProduct = id => products.find(p => p.id === id) ?? promotionProducts.find(p => p.id === id);
 // Alternate primary and secondary matches; one product has both (no duplicates).
 products.filter(p => p.type !== "variation").forEach((p, index) => {
@@ -152,7 +160,8 @@ createServer(async (req, res) => {
   }
   if (url.pathname === "/wp-json/wc/store/v1/products") {
     const params = url.searchParams;
-    let result = (params.has("slug") ? [...products, ...promotionProducts] : products).filter(p => p.type !== "variation" && (!params.has("slug") || params.get("slug").split(",").includes(p.slug)));
+    let result = (params.has("slug") ? [...products, ...promotionProducts, ...carouselProducts] : products).filter(p => p.type !== "variation" && (!params.has("slug") || params.get("slug").split(",").includes(p.slug)));
+    if (!params.has("slug") && params.get("category") === String(carouselCategory.id)) result = carouselProducts;
     if (params.get("tag") === "701") result = [promotionProducts[0]];
     else if (params.has("tag") && params.get("tag") !== "700") result = [];
     if (params.get("search")) result = result.filter(p => p.name.toLowerCase().includes(params.get("search").toLowerCase()));

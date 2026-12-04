@@ -145,7 +145,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </nav>
       {hasDescription && <ProductEditorial blocks={description} product={product} />}
       <ProductReviews reviewUrl={`${new URL(pathname, config.wordpressSiteUrl).toString()}#reviews`} productId={product.id} count={product.review_count} average={product.average_rating} initial={reviews ?? { data: [], totalPages: 0 }} initialError={!reviews} />
-      {ethnicityTheme && <SameEthnicityProducts key={product.id} theme={ethnicityTheme} products={sameEthnicityProducts} />}
+        {ethnicityTheme && <SameEthnicityProducts key={`mesma-etnia-${product.id}`} theme={ethnicityTheme} products={sameEthnicityProducts} />}
       {relatedProducts.length > 0 && <section id="relacionados" className="related-products" aria-labelledby="related-title" tabIndex={-1}><h2 id="related-title">Produtos relacionados</h2><div className="product-grid">{relatedProducts.map(item => <ProductCard key={item.id} product={item} headingLevel={3} />)}</div></section>}
       <JsonLd data={[productSchema(product), breadcrumbSchema(breadcrumbs)]} />
     </article>

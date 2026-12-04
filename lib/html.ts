@@ -6,7 +6,7 @@ import type { WordPressMedia } from "@/lib/types";
 export const cleanHtml = (
   html: string,
   textFilter?: (text: string, tagName: string) => string,
-  { removeHeadings = false }: { removeHeadings?: boolean } = {},
+  { removeHeadings = false, allowDetails = false }: { removeHeadings?: boolean; allowDetails?: boolean } = {},
 ) =>
   sanitizeHtml(html, {
     allowedTags: sanitizeHtml.defaults.allowedTags.concat([
@@ -16,6 +16,7 @@ export const cleanHtml = (
       "iframe",
       "picture",
       "source",
+      ...(allowDetails ? ["details", "summary"] : []),
     ]),
     allowedAttributes: {
       ...sanitizeHtml.defaults.allowedAttributes,

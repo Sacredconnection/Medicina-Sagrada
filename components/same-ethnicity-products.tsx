@@ -13,8 +13,8 @@ export function SameEthnicityProducts({ theme, products }: { theme: EthnicityThe
         const image = product.images[0];
         return (
           <li key={product.id}>
-            <Link className="ethnicity-product-card" href={`/product/${product.slug}/`} prefetch={false}>
-              {image && <ProductImage src={image} alt="" width={240} height={240} sizes="auto, (max-width: 933px) 140px, (max-width: 1200px) 15vw, 180px" />}
+            <Link className="ethnicity-product-card" href={`/product/${product.slug}/`} prefetch={false} draggable={false}>
+              {image && <ProductImage src={image} alt="" width={240} height={240} draggable={false} sizes="auto, (max-width: 933px) 140px, (max-width: 1344px) 15vw, 202px" />}
               <span>{canonicalizeEthnicityNames(plainText(product.name))}</span>
             </Link>
           </li>

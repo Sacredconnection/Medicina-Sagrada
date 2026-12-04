@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
-export function ExpandableDescription({ children }: { children: ReactNode }) {
+export function ExpandableDescription({ children, mobileOnly = false }: { children: ReactNode; mobileOnly?: boolean }) {
   const [expanded, setExpanded] = useState(false);
   const [canExpand, setCanExpand] = useState(false);
   const content = useRef<HTMLDivElement>(null);
@@ -12,7 +12,8 @@ export function ExpandableDescription({ children }: { children: ReactNode }) {
     const text = content.current?.firstElementChild;
     if (!(text instanceof HTMLElement)) return;
     const measure = () => {
-      const previewHeight = parseFloat(getComputedStyle(text).lineHeight) * 4;
+      const style = getComputedStyle(text);
+      const previewHeight = parseFloat(style.lineHeight) * Number(style.getPropertyValue("--preview-lines"));
       setCanExpand(text.scrollHeight > previewHeight + 1);
     };
     const observer = new ResizeObserver(measure);
@@ -22,7 +23,8 @@ export function ExpandableDescription({ children }: { children: ReactNode }) {
   }, [children]);
 
   return (
-    <div className="expandable-description" data-expanded={expanded}>
+    <div className="expandable-description" data-expanded={expanded} data-mobile-only={mobileOnly}>
+      <noscript><style>{".expandable-description[data-expanded=false] .rich-text{display:block;overflow:visible}"}</style></noscript>
       <div id={id} ref={content} className="expandable-description-content">{children}</div>
       {canExpand && (
         <button
