@@ -199,6 +199,9 @@ function ProductGalleryImages({ images, name, initialIndex }: { images: WooImage
                     aria-label={`Ver imagem ${imageIndex + 1} de ${name}`}
                     aria-pressed={imageIndex === index}
                     key={`${item.id}-${imageIndex}`}
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === "mouse") setIndex(imageIndex);
+                    }}
                     onClick={() => setIndex(imageIndex)}
                     onKeyDown={(event) => handleThumbnailKeys(event, imageIndex)}
                     ref={(element) => { thumbnailButtonRefs.current[imageIndex] = element; }}

@@ -85,13 +85,15 @@ export default function Home() {
               {homeCategories.map((category) => (
                 <Link className="category-tile" href={category.href} key={category.href}>
                   <span className="category-tile-image">
-                    <ProductImage
-                      src={category.image}
-                      alt=""
-                      width={1200}
-                      height={1200}
-                      sizes="(max-width: 900px) 9.25rem, 11.5rem"
-                    />
+                    <span className="category-tile-photo">
+                      <ProductImage
+                        src={category.image}
+                        alt=""
+                        width={1200}
+                        height={1200}
+                        sizes="(max-width: 900px) 9.25rem, 11.5rem"
+                      />
+                    </span>
                   </span>
                   <span className="category-tile-name">{category.name}</span>
                   <span className="category-tile-detail">{category.detail}</span>
