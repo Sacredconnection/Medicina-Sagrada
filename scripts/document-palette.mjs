@@ -120,7 +120,7 @@ Os valores em rem acompanham a configuração do navegador. Como referência, 1r
 
 ${table(['Token de peso','Peso'],weights.map(t=>[code(t.name),t.value]))}
 
-Corpo global: peso 400 e entrelinha 1,55. h1 global: peso 800 e entrelinha 0,94. Títulos globais usam tracking -0,035em. Labels de seção: 700, caixa alta e tracking 0,1em. Aprenda usa labels locais de 0,6875rem, peso 700 e tracking 0,12em. Índice e páginas individuais de intenção usam Proxima Nova, peso 800 e tracking -0,035em; seus cards usam peso 700. Preços e quantidades usam números tabulares onde implementado.
+O corpo usa peso 400 e entrelinha 1,6. Artigos, políticas e descrições editoriais usam entrelinha 1,7 e medida de leitura de até 68ch. O tamanho editorial passa de 1,0625rem nas telas pequenas a 1,125rem nas maiores. Títulos de página usam peso 800. Títulos de seção usam 700. Subtítulos e nomes dos produtos nos cards usam 600, com ênfase local em 700. Rótulos de seção usam 0,75rem e peso 700. Preços e quantidades usam números tabulares onde implementado.
 
 ## 8. Escalas de títulos por superfície
 

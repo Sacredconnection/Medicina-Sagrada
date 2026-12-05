@@ -9,6 +9,7 @@
     "app/account/api.ts",
     "app/account/customer-area.tsx",
     "app/account/page.tsx",
+    "app/account/session/route.ts",
     "app/api/cart/route.ts",
     "app/api/checkout/route.ts",
     "app/api/commerce-status/route.ts",
@@ -16,6 +17,7 @@
     "app/api/dev/asset-version/route.ts",
     "app/api/diagnostico/route.ts",
     "app/api/health/route.ts",
+    "app/api/instagram/route.ts",
     "app/api/newsletter/route.ts",
     "app/api/revalidate/route.ts",
     "app/api/reviews/route.ts",
@@ -55,6 +57,7 @@
     "components/about-contact-section.tsx",
     "components/about-video.tsx",
     "components/adobe-fonts-stylesheet.tsx",
+    "components/amazon-curiosity.tsx",
     "components/article-content.tsx",
     "components/article-sidebar.tsx",
     "components/benefits-strip.tsx",
@@ -68,14 +71,16 @@
     "components/cart-undo.tsx",
     "components/catalog-filters.tsx",
     "components/catalog.tsx",
-    "components/category-editorial-index.tsx",
     "components/category-editorial.tsx",
+    "components/category-recommendations.tsx",
     "components/contact-page.tsx",
+    "components/ethnicity-product-carousel.tsx",
     "components/expandable-description.tsx",
     "components/footer.tsx",
     "components/header-navigation.tsx",
     "components/header-search.tsx",
     "components/header.tsx",
+    "components/home-and-about-sections.tsx",
     "components/home-applicators-section.tsx",
     "components/home-conexao-ancestral-section.tsx",
     "components/home-crafts-section.tsx",
@@ -84,9 +89,12 @@
     "components/home-newsletter-section.tsx",
     "components/home-product-grid.tsx",
     "components/home-youtube-section.tsx",
+    "components/instagram-section.tsx",
     "components/intention-card-media.tsx",
     "components/intention-sidebar.tsx",
     "components/json-ld.tsx",
+    "components/kit-purchase.module.css",
+    "components/kit-purchase.tsx",
     "components/learn-header-background.tsx",
     "components/learn-image-slot.tsx",
     "components/learn-people-grid.tsx",
@@ -97,7 +105,9 @@
     "components/policy-layout.tsx",
     "components/privacy-page.tsx",
     "components/product-card.tsx",
+    "components/product-editorial.tsx",
     "components/product-gallery.tsx",
+    "components/product-image.tsx",
     "components/product-intro.tsx",
     "components/product-matcher.tsx",
     "components/product-purchase-controls.tsx",
@@ -109,14 +119,19 @@
     "components/responsive-surface-image.tsx",
     "components/returns-page.tsx",
     "components/rich-text.tsx",
+    "components/rotating-rape-cards.tsx",
     "components/route-scroll-reset.tsx",
+    "components/same-ethnicity-products.tsx",
     "components/scroll-to-top-link.tsx",
+    "components/section-index.tsx",
     "components/shipping-calculator.tsx",
+    "components/storefront-analytics.tsx",
     "components/use-active-heading.ts",
     "components/wholesale-page.tsx",
     "lib/api.ts",
     "lib/archive-path.ts",
     "lib/article-cta.ts",
+    "lib/cart-measurement.ts",
     "lib/cart-types.ts",
     "lib/cart-validation.ts",
     "lib/catalog-query.ts",
@@ -133,14 +148,19 @@
     "lib/diagnostics.ts",
     "lib/ethnicity-banner-assets.ts",
     "lib/ethnicity-colors.ts",
+    "lib/ethnicity-editorial.ts",
     "lib/home-content.ts",
     "lib/html.ts",
     "lib/intencoes.ts",
+    "lib/kit-form.ts",
+    "lib/kit-options.ts",
+    "lib/kit-source.ts",
     "lib/learn-content.ts",
     "lib/monthly-product.ts",
     "lib/newsletter.ts",
     "lib/other-ethnicity-products.ts",
     "lib/plain-text.ts",
+    "lib/product-editorial.ts",
     "lib/product-intentions.ts",
     "lib/purchase-price.ts",
     "lib/rate-limit.ts",
@@ -154,6 +174,8 @@
     "lib/shipping-validation.ts",
     "lib/shipping.ts",
     "lib/sitemap-policy.ts",
+    "lib/storefront-analytics.ts",
+    "lib/text-entrance.ts",
     "lib/types.ts",
     "lib/url.ts",
     "lib/woocommerce.ts",
@@ -173,6 +195,10 @@
         {
           "file": "app/globals.css",
           "count": 60
+        },
+        {
+          "file": "components/kit-purchase.module.css",
+          "count": 1
         }
       ]
     },
@@ -202,7 +228,7 @@
         },
         {
           "file": "app/globals.css",
-          "count": 151
+          "count": 153
         }
       ]
     },
@@ -217,7 +243,7 @@
         },
         {
           "file": "app/globals.css",
-          "count": 52
+          "count": 56
         }
       ]
     },
@@ -250,7 +276,7 @@
       "references": [
         {
           "file": "app/globals.css",
-          "count": 1
+          "count": 2
         }
       ]
     },
@@ -284,7 +310,7 @@
         },
         {
           "file": "app/globals.css",
-          "count": 98
+          "count": 101
         }
       ]
     },
@@ -299,7 +325,7 @@
         },
         {
           "file": "app/globals.css",
-          "count": 28
+          "count": 26
         }
       ]
     },
@@ -318,7 +344,7 @@
         },
         {
           "file": "app/globals.css",
-          "count": 94
+          "count": 95
         }
       ]
     },
@@ -348,7 +374,7 @@
         },
         {
           "file": "app/globals.css",
-          "count": 115
+          "count": 118
         }
       ]
     },
@@ -430,7 +456,7 @@
         },
         {
           "file": "app/globals.css",
-          "count": 12
+          "count": 11
         }
       ]
     },
@@ -440,8 +466,12 @@
       "referenced": true,
       "references": [
         {
+          "file": "app/aprenda/aprenda.css",
+          "count": 1
+        },
+        {
           "file": "app/globals.css",
-          "count": 12
+          "count": 15
         }
       ]
     },
@@ -462,8 +492,16 @@
       "referenced": true,
       "references": [
         {
+          "file": "app/account/account.module.css",
+          "count": 2
+        },
+        {
+          "file": "app/aprenda/aprenda.css",
+          "count": 1
+        },
+        {
           "file": "app/globals.css",
-          "count": 52
+          "count": 64
         }
       ]
     },
@@ -473,8 +511,20 @@
       "referenced": true,
       "references": [
         {
+          "file": "app/account/account.module.css",
+          "count": 2
+        },
+        {
+          "file": "app/aprenda/aprenda.css",
+          "count": 5
+        },
+        {
           "file": "app/globals.css",
-          "count": 84
+          "count": 88
+        },
+        {
+          "file": "components/kit-purchase.module.css",
+          "count": 1
         }
       ]
     },
@@ -484,19 +534,12 @@
       "referenced": true,
       "references": [
         {
-          "file": "app/globals.css",
-          "count": 9
-        }
-      ]
-    },
-    {
-      "name": "--weight-black",
-      "value": "900",
-      "referenced": true,
-      "references": [
+          "file": "app/aprenda/aprenda.css",
+          "count": 2
+        },
         {
           "file": "app/globals.css",
-          "count": 7
+          "count": 15
         }
       ]
     },
@@ -506,8 +549,12 @@
       "referenced": true,
       "references": [
         {
+          "file": "app/aprenda/aprenda.css",
+          "count": 9
+        },
+        {
           "file": "app/globals.css",
-          "count": 31
+          "count": 33
         }
       ]
     },
@@ -528,8 +575,16 @@
       "referenced": true,
       "references": [
         {
+          "file": "app/account/account.module.css",
+          "count": 2
+        },
+        {
+          "file": "app/aprenda/aprenda.css",
+          "count": 1
+        },
+        {
           "file": "app/globals.css",
-          "count": 38
+          "count": 41
         }
       ]
     },
@@ -540,7 +595,7 @@
       "references": [
         {
           "file": "app/globals.css",
-          "count": 38
+          "count": 36
         }
       ]
     },
@@ -550,41 +605,184 @@
       "referenced": true,
       "references": [
         {
+          "file": "app/aprenda/aprenda.css",
+          "count": 2
+        },
+        {
           "file": "app/globals.css",
-          "count": 46
+          "count": 47
         }
       ]
     },
     {
       "name": "--type-card-title",
-      "value": "1.05rem",
+      "value": "1.0625rem",
       "referenced": true,
       "references": [
         {
           "file": "app/globals.css",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "name": "--type-page-title",
+      "value": "clamp(2.5rem, 1.625rem + 3.5vw, 4.75rem)",
+      "referenced": true,
+      "references": [
+        {
+          "file": "app/aprenda/aprenda.css",
+          "count": 1
+        },
+        {
+          "file": "app/globals.css",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "name": "--type-detail-title",
+      "value": "clamp(2rem, 1.6rem + 1.8vw, 3rem)",
+      "referenced": true,
+      "references": [
+        {
+          "file": "app/account/account.module.css",
+          "count": 1
+        },
+        {
+          "file": "app/aprenda/aprenda.css",
+          "count": 1
+        },
+        {
+          "file": "app/globals.css",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "name": "--type-small-heading",
+      "value": "1.25rem",
+      "referenced": true,
+      "references": [
+        {
+          "file": "app/account/account.module.css",
+          "count": 1
+        },
+        {
+          "file": "app/aprenda/aprenda.css",
           "count": 2
+        },
+        {
+          "file": "app/globals.css",
+          "count": 13
+        }
+      ]
+    },
+    {
+      "name": "--type-panel-title",
+      "value": "1.5rem",
+      "referenced": true,
+      "references": [
+        {
+          "file": "app/account/account.module.css",
+          "count": 2
+        },
+        {
+          "file": "app/aprenda/aprenda.css",
+          "count": 4
+        },
+        {
+          "file": "app/globals.css",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "name": "--type-feature-title",
+      "value": "clamp(1.25rem, 1.1rem + .65vw, 1.625rem)",
+      "referenced": true,
+      "references": [
+        {
+          "file": "app/globals.css",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "name": "--type-lead",
+      "value": "clamp(1.125rem, 1rem + .5vw, 1.375rem)",
+      "referenced": true,
+      "references": [
+        {
+          "file": "app/globals.css",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "name": "--type-intro",
+      "value": "clamp(1rem, .95rem + .25vw, 1.125rem)",
+      "referenced": true,
+      "references": [
+        {
+          "file": "app/globals.css",
+          "count": 22
+        }
+      ]
+    },
+    {
+      "name": "--leading-body",
+      "value": "1.6",
+      "referenced": true,
+      "references": [
+        {
+          "file": "app/aprenda/aprenda.css",
+          "count": 4
+        },
+        {
+          "file": "app/globals.css",
+          "count": 22
+        }
+      ]
+    },
+    {
+      "name": "--leading-prose",
+      "value": "1.7",
+      "referenced": true,
+      "references": [
+        {
+          "file": "app/aprenda/aprenda.css",
+          "count": 10
+        },
+        {
+          "file": "app/globals.css",
+          "count": 8
         }
       ]
     },
     {
       "name": "--type-section-title",
-      "value": "clamp(2.35rem, 3.3vw, 3.25rem)",
+      "value": "clamp(2.125rem, 1.7rem + 1.8vw, 3.25rem)",
       "referenced": true,
       "references": [
         {
+          "file": "app/aprenda/aprenda.css",
+          "count": 2
+        },
+        {
           "file": "app/globals.css",
-          "count": 14
+          "count": 24
         }
       ]
     },
     {
       "name": "--type-subsection-title",
-      "value": "clamp(1.45rem, 2.3vw, 2.2rem)",
+      "value": "clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem)",
       "referenced": true,
       "references": [
         {
           "file": "app/globals.css",
-          "count": 3
+          "count": 17
         }
       ]
     },
@@ -595,7 +793,7 @@
       "references": [
         {
           "file": "app/globals.css",
-          "count": 3
+          "count": 8
         }
       ]
     },
@@ -604,6 +802,10 @@
       "value": "var(--type-label)",
       "referenced": true,
       "references": [
+        {
+          "file": "app/aprenda/aprenda.css",
+          "count": 2
+        },
         {
           "file": "app/globals.css",
           "count": 7
@@ -647,7 +849,7 @@
       "references": [
         {
           "file": "app/globals.css",
-          "count": 5
+          "count": 13
         }
       ]
     },
@@ -662,7 +864,7 @@
         },
         {
           "file": "app/globals.css",
-          "count": 18
+          "count": 19
         }
       ]
     },
@@ -695,7 +897,7 @@
       "references": [
         {
           "file": "app/globals.css",
-          "count": 15
+          "count": 14
         }
       ]
     },
@@ -706,7 +908,7 @@
       "references": [
         {
           "file": "app/globals.css",
-          "count": 2
+          "count": 3
         }
       ]
     },
@@ -728,7 +930,7 @@
       "references": [
         {
           "file": "app/globals.css",
-          "count": 9
+          "count": 16
         }
       ]
     },
@@ -739,7 +941,7 @@
       "references": [
         {
           "file": "app/globals.css",
-          "count": 19
+          "count": 29
         }
       ]
     },
@@ -750,7 +952,18 @@
       "references": [
         {
           "file": "app/globals.css",
-          "count": 15
+          "count": 19
+        }
+      ]
+    },
+    {
+      "name": "--recommendation-rail-bottom",
+      "value": "1rem",
+      "referenced": true,
+      "references": [
+        {
+          "file": "app/globals.css",
+          "count": 1
         }
       ]
     },
@@ -761,7 +974,7 @@
       "references": [
         {
           "file": "app/globals.css",
-          "count": 34
+          "count": 48
         }
       ]
     },
@@ -851,6 +1064,8 @@
     {
       "file": "app/globals.css",
       "queries": [
+        "(min-width: 701px)",
+        "(min-width: 901px)",
         "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
         "(prefers-reduced-motion: reduce)",
         "(max-width: 600px)",
@@ -860,15 +1075,22 @@
         "(max-width: 1000px)",
         "(max-width: 950px)",
         "(max-width: 550px)",
+        "(width > 800px)",
+        "(prefers-reduced-motion: no-preference)",
+        "(width > 800px) and (prefers-reduced-motion: no-preference)",
         "(any-pointer: fine)",
+        "(width > 600px)",
         "(min-width: 761px)",
-        "(min-width: 901px)",
         "(min-width: 1001px)",
+        "(hover: hover) and (prefers-reduced-motion: no-preference)",
+        "(max-width: 880px)",
+        "(max-width: 1100px)",
         "(hover: hover)",
         "(min-width: 1101px)",
-        "(max-width: 1100px)",
         "(max-width: 767px)",
+        "(min-width: 48rem)",
         "(pointer: coarse)",
+        "(any-hover: hover) and (any-pointer: fine)",
         "(max-width: 800px)",
         "(max-width: 520px)",
         "(min-width: 801px)",
@@ -879,8 +1101,13 @@
         "(min-width: 1001px) and (max-width: 1100px)",
         "(max-width: 350px)",
         "(min-width: 960px)",
-        "(max-width: 42rem)"
+        "(max-width: 42rem)",
+        "(hover: hover) and (pointer: fine)"
       ]
+    },
+    {
+      "file": "components/kit-purchase.module.css",
+      "queries": []
     }
   ],
   "cssDeclarations": [
@@ -888,7 +1115,7 @@
       "file": "app/account/account.module.css",
       "selector": ".header h1",
       "property": "font-size",
-      "value": "clamp(2rem, 4vw, 3rem)"
+      "value": "var(--type-detail-title)"
     },
     {
       "file": "app/account/account.module.css",
@@ -900,7 +1127,7 @@
       "file": "app/account/account.module.css",
       "selector": ".exit, .login button",
       "property": "font-weight",
-      "value": "600"
+      "value": "var(--weight-semibold)"
     },
     {
       "file": "app/account/account.module.css",
@@ -918,13 +1145,13 @@
       "file": "app/account/account.module.css",
       "selector": ".panel h2",
       "property": "font-size",
-      "value": "1.45rem"
+      "value": "var(--type-panel-title)"
     },
     {
       "file": "app/account/account.module.css",
       "selector": ".panel thead",
       "property": "font-size",
-      "value": ".85rem"
+      "value": "var(--type-ui)"
     },
     {
       "file": "app/account/account.module.css",
@@ -942,13 +1169,13 @@
       "file": "app/account/account.module.css",
       "selector": ".status",
       "property": "font-size",
-      "value": ".85rem"
+      "value": "var(--type-ui)"
     },
     {
       "file": "app/account/account.module.css",
       "selector": ".login label",
       "property": "font-weight",
-      "value": "600"
+      "value": "var(--weight-semibold)"
     },
     {
       "file": "app/account/account.module.css",
@@ -966,13 +1193,13 @@
       "file": "app/account/account.module.css",
       "selector": ".tabs a[aria-current]",
       "property": "font-weight",
-      "value": "700"
+      "value": "var(--weight-bold)"
     },
     {
       "file": "app/account/account.module.css",
       "selector": ".login h2",
       "property": "font-size",
-      "value": "1.4rem"
+      "value": "var(--type-panel-title)"
     },
     {
       "file": "app/account/account.module.css",
@@ -984,13 +1211,13 @@
       "file": "app/account/account.module.css",
       "selector": ".accountNav a[aria-current]",
       "property": "font-weight",
-      "value": "700"
+      "value": "var(--weight-bold)"
     },
     {
       "file": "app/account/account.module.css",
       "selector": ".sectionBody h3",
       "property": "font-size",
-      "value": "1.25rem"
+      "value": "var(--type-small-heading)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1006,27 +1233,27 @@
     },
     {
       "file": "app/aprenda/aprenda.css",
-      "selector": ".learn-page :is(h1,h2,h3)",
+      "selector": ".learn-page :where(h1,h2,h3)",
       "property": "font-family",
       "value": "inherit"
     },
     {
       "file": "app/aprenda/aprenda.css",
-      "selector": ".learn-page :is(h1,h2,h3)",
+      "selector": ".learn-page :where(h1,h2,h3)",
       "property": "font-weight",
-      "value": "700"
+      "value": "var(--weight-bold)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-page p",
       "property": "font-size",
-      "value": "1rem"
+      "value": "var(--type-body)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-page p",
       "property": "line-height",
-      "value": "1.75"
+      "value": "var(--leading-prose)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1038,7 +1265,7 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-page .learn-label",
       "property": "font-size",
-      "value": ".6875rem"
+      "value": "var(--type-caption)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1050,19 +1277,25 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-page .learn-label",
       "property": "font-weight",
-      "value": "700"
+      "value": "var(--weight-bold)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-page .learn-label",
       "property": "letter-spacing",
-      "value": ".12em"
+      "value": ".08em"
+    },
+    {
+      "file": "app/aprenda/aprenda.css",
+      "selector": ".learn-intro h1",
+      "property": "font-weight",
+      "value": "var(--weight-extrabold)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-intro h1",
       "property": "font-size",
-      "value": "clamp(2.5rem, 4.5vw, 4.5rem)"
+      "value": "var(--type-page-title)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1080,19 +1313,19 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-intro-copy > p",
       "property": "line-height",
-      "value": "1.75"
+      "value": "var(--leading-prose)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-intro-copy > p + p",
       "property": "font-size",
-      "value": ".875rem"
+      "value": "var(--type-body)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-intro-copy > p + p",
       "property": "line-height",
-      "value": "1.5rem"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1116,7 +1349,7 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-page h2",
       "property": "font-size",
-      "value": "clamp(2rem, 3.5vw, 3.5rem)"
+      "value": "var(--type-section-title)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1134,7 +1367,7 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-page h2 em",
       "property": "font-weight",
-      "value": "400"
+      "value": "var(--weight-regular)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1158,7 +1391,7 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-guide-card h3",
       "property": "font-size",
-      "value": "1.875rem"
+      "value": "var(--type-panel-title)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1176,7 +1409,7 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-guide-card > p:not(.learn-label)",
       "property": "line-height",
-      "value": "1.75"
+      "value": "var(--leading-prose)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1188,13 +1421,13 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-card-action",
       "property": "font-size",
-      "value": ".6875rem"
+      "value": "var(--type-action)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-card-action",
       "property": "font-weight",
-      "value": "700"
+      "value": "var(--weight-bold)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1206,25 +1439,25 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-card-action",
       "property": "letter-spacing",
-      "value": ".12em"
+      "value": ".08em"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-people-heading > div > p:not(.learn-label)",
       "property": "line-height",
-      "value": "1.75"
+      "value": "var(--leading-prose)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-people-heading > div > p + p",
       "property": "font-size",
-      "value": ".875rem"
+      "value": "var(--type-body)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-people-heading > div > p + p",
       "property": "line-height",
-      "value": "1.5rem"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1236,13 +1469,13 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-person-name",
       "property": "font-size",
-      "value": "1.25rem"
+      "value": "var(--type-small-heading)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-person-name",
       "property": "font-weight",
-      "value": "800"
+      "value": "var(--weight-extrabold)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1272,7 +1505,7 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-page .learn-person-teaser",
       "property": "font-size",
-      "value": "1rem"
+      "value": "var(--type-body)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1284,25 +1517,25 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-page .learn-person-teaser",
       "property": "font-weight",
-      "value": "700"
+      "value": "var(--weight-semibold)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-page .learn-person-body",
       "property": "font-size",
-      "value": ".9375rem"
+      "value": "var(--type-body)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-page .learn-person-body",
       "property": "line-height",
-      "value": "1.75"
+      "value": "var(--leading-prose)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-person-choosing p + p",
       "property": "font-size",
-      "value": ".875rem"
+      "value": "var(--type-body)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1314,13 +1547,13 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-person-link",
       "property": "font-size",
-      "value": ".75rem"
+      "value": "var(--type-action)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-person-link",
       "property": "font-weight",
-      "value": "700"
+      "value": "var(--weight-bold)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1344,13 +1577,13 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-context-note p",
       "property": "font-size",
-      "value": ".875rem"
+      "value": "var(--type-ui)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-context-note p",
       "property": "line-height",
-      "value": "1.5rem"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1362,7 +1595,7 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-continue-text > p:not(.learn-label)",
       "property": "line-height",
-      "value": "1.75"
+      "value": "var(--leading-prose)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1374,25 +1607,25 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-article-intro > .breadcrumbs",
       "property": "font-size",
-      "value": ".6875rem"
+      "value": "var(--type-caption)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-article-intro > .breadcrumbs",
       "property": "font-weight",
-      "value": "700"
+      "value": "var(--weight-bold)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-article-intro > .breadcrumbs",
       "property": "letter-spacing",
-      "value": ".12em"
+      "value": ".08em"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-article-introduction",
       "property": "line-height",
-      "value": "2rem !important"
+      "value": "var(--leading-prose)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1404,7 +1637,7 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-checklist h2",
       "property": "font-size",
-      "value": "1.875rem"
+      "value": "var(--type-panel-title)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1422,19 +1655,19 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-checklist li",
       "property": "font-size",
-      "value": ".875rem"
+      "value": "var(--type-body)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-checklist li",
       "property": "line-height",
-      "value": "1.5rem"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-article-copy h2",
       "property": "font-size",
-      "value": "1.875rem"
+      "value": "var(--type-panel-title)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1452,7 +1685,7 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-article-copy > p:not(.learn-label)",
       "property": "line-height",
-      "value": "2rem"
+      "value": "var(--leading-prose)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1464,7 +1697,7 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-recommendation-heading > p",
       "property": "line-height",
-      "value": "1.75"
+      "value": "var(--leading-prose)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1480,45 +1713,15 @@
     },
     {
       "file": "app/aprenda/aprenda.css",
-      "selector": ".learn-recommendations .product-card h3",
-      "property": "font-family",
-      "value": "inherit"
-    },
-    {
-      "file": "app/aprenda/aprenda.css",
-      "selector": ".learn-recommendations .product-card h3",
-      "property": "font-size",
-      "value": "1.125rem"
-    },
-    {
-      "file": "app/aprenda/aprenda.css",
-      "selector": ".learn-recommendations .product-card h3",
-      "property": "line-height",
-      "value": "1.4"
-    },
-    {
-      "file": "app/aprenda/aprenda.css",
-      "selector": ".learn-recommendations .product-card h3",
-      "property": "letter-spacing",
-      "value": "-.02em"
-    },
-    {
-      "file": "app/aprenda/aprenda.css",
       "selector": ".learn-guide-article .learn-intro h1",
       "property": "font-size",
-      "value": "clamp(2.25rem, 4vw, 3.5rem)"
-    },
-    {
-      "file": "app/aprenda/aprenda.css",
-      "selector": ".learn-guide-article .learn-article-introduction",
-      "property": "line-height",
-      "value": "1.75 !important"
+      "value": "var(--type-detail-title)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-guide-article .learn-checklist h2",
       "property": "font-size",
-      "value": "1.25rem"
+      "value": "var(--type-small-heading)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1566,7 +1769,7 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-guide-article .learn-questionnaire-cta p",
       "property": "font-size",
-      "value": ".9375rem"
+      "value": "var(--type-body)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1596,7 +1799,7 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-guide-article .learn-article-copy h2",
       "property": "font-size",
-      "value": "1.5rem"
+      "value": "var(--type-panel-title)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1614,19 +1817,19 @@
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-guide-article .learn-article-copy > p:not(.learn-label)",
       "property": "font-size",
-      "value": ".9375rem"
+      "value": "var(--type-body)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-guide-article .learn-article-copy > p:not(.learn-label)",
       "property": "line-height",
-      "value": "1.7"
+      "value": "var(--leading-prose)"
     },
     {
       "file": "app/aprenda/aprenda.css",
       "selector": ".learn-guide-article .learn-recommendation-heading h2",
       "property": "font-size",
-      "value": "clamp(2rem, 3vw, 2.75rem)"
+      "value": "var(--type-section-title)"
     },
     {
       "file": "app/aprenda/aprenda.css",
@@ -1756,15 +1959,15 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".catalog-filter-fields h2",
+      "selector": ".catalog-filter-heading h2",
       "property": "font-size",
-      "value": "1.25rem"
+      "value": "1.15rem"
     },
     {
       "file": "app/globals.css",
       "selector": ".catalog-filter-fields legend",
       "property": "font-weight",
-      "value": "600"
+      "value": "var(--weight-semibold)"
     },
     {
       "file": "app/globals.css",
@@ -1774,15 +1977,33 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".catalog-categories",
+      "selector": ".catalog-ethnicity-nav h2",
+      "property": "font-size",
+      "value": "var(--type-small-heading)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".catalog-ethnicity-links li > *",
       "property": "font-size",
       "value": "var(--type-body-small)"
     },
     {
       "file": "app/globals.css",
-      "selector": ".catalog-categories h3",
-      "property": "font-size",
-      "value": "var(--type-body)"
+      "selector": ".catalog-ethnicity-links li > *",
+      "property": "line-height",
+      "value": "1.2"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".catalog-ethnicity-links [aria-current=\"page\"]",
+      "property": "font-weight",
+      "value": "var(--weight-bold)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".catalog-layout-compact .catalog-filter-fields .commerce-field",
+      "property": "line-height",
+      "value": "1.35"
     },
     {
       "file": "app/globals.css",
@@ -1812,7 +2033,7 @@
       "file": "app/globals.css",
       "selector": ".catalog-empty h2",
       "property": "font-size",
-      "value": "1.5rem"
+      "value": "var(--type-panel-title)"
     },
     {
       "file": "app/globals.css",
@@ -1890,7 +2111,7 @@
       "file": "app/globals.css",
       "selector": ".product-reviews h2, .related-products > h2",
       "property": "font-size",
-      "value": "clamp(1.7rem, 3vw, 2.4rem)"
+      "value": "var(--type-subsection-title)"
     },
     {
       "file": "app/globals.css",
@@ -1914,7 +2135,7 @@
       "file": "app/globals.css",
       "selector": ".review-form h3",
       "property": "font-size",
-      "value": "clamp(1.4rem, 2vw, 1.7rem)"
+      "value": "var(--type-panel-title)"
     },
     {
       "file": "app/globals.css",
@@ -1968,7 +2189,7 @@
       "file": "app/globals.css",
       "selector": ".review-invitation p",
       "property": "font-size",
-      "value": "var(--type-label)"
+      "value": "var(--type-body-small)"
     },
     {
       "file": "app/globals.css",
@@ -2014,6 +2235,12 @@
     },
     {
       "file": "app/globals.css",
+      "selector": ".catalog-toolbar > .catalog-filter-toggle",
+      "property": "font-size",
+      "value": "var(--type-body-small)"
+    },
+    {
+      "file": "app/globals.css",
       "selector": ".cart-drawer",
       "property": "background",
       "value": "var(--white)"
@@ -2028,7 +2255,7 @@
       "file": "app/globals.css",
       "selector": ".cart-drawer-heading h2",
       "property": "font-size",
-      "value": "1.8rem"
+      "value": "var(--type-panel-title)"
     },
     {
       "file": "app/globals.css",
@@ -2070,13 +2297,13 @@
       "file": "app/globals.css",
       "selector": ".cart-drawer-cart-link",
       "property": "font-weight",
-      "value": "600"
+      "value": "var(--weight-semibold)"
     },
     {
       "file": "app/globals.css",
       "selector": ".cart-drawer-heading h2",
       "property": "font-size",
-      "value": "1.5rem"
+      "value": "var(--type-panel-title)"
     },
     {
       "file": "app/globals.css",
@@ -2124,7 +2351,7 @@
       "file": "app/globals.css",
       "selector": ".intentions-intro h1, .intention-detail h1",
       "property": "font-size",
-      "value": "clamp(2.5rem, 5.5vw, 5.5rem)"
+      "value": "var(--type-page-title)"
     },
     {
       "file": "app/globals.css",
@@ -2148,7 +2375,7 @@
       "file": "app/globals.css",
       "selector": ".intentions-lede",
       "property": "font-size",
-      "value": "clamp(1.1rem, 2.2vw, 1.4rem)"
+      "value": "var(--type-lead)"
     },
     {
       "file": "app/globals.css",
@@ -2166,7 +2393,7 @@
       "file": "app/globals.css",
       "selector": ".intention-card-title",
       "property": "font-size",
-      "value": "clamp(1.25rem, 1.6vw, 1.5rem)"
+      "value": "var(--type-feature-title)"
     },
     {
       "file": "app/globals.css",
@@ -2184,7 +2411,7 @@
       "file": "app/globals.css",
       "selector": ".intention-card-meaning",
       "property": "font-size",
-      "value": "0.9375rem"
+      "value": "var(--type-body-small)"
     },
     {
       "file": "app/globals.css",
@@ -2196,13 +2423,13 @@
       "file": "app/globals.css",
       "selector": ".intention-card-link",
       "property": "font-size",
-      "value": "0.8125rem"
+      "value": "var(--type-label)"
     },
     {
       "file": "app/globals.css",
       "selector": ".intention-card-link",
       "property": "font-weight",
-      "value": "600"
+      "value": "var(--weight-semibold)"
     },
     {
       "file": "app/globals.css",
@@ -2214,7 +2441,7 @@
       "file": "app/globals.css",
       "selector": ".intentions-index .intentions-intro h1",
       "property": "font-size",
-      "value": "clamp(3rem, 5.5vw, 5.5rem)"
+      "value": "var(--type-page-title)"
     },
     {
       "file": "app/globals.css",
@@ -2226,19 +2453,19 @@
       "file": "app/globals.css",
       "selector": ".intentions-index .intentions-intro h1",
       "property": "letter-spacing",
-      "value": "-0.035em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".intentions-index .intentions-intro h1",
       "property": "line-height",
-      "value": "1"
+      "value": "1.04"
     },
     {
       "file": "app/globals.css",
       "selector": ".intentions-index .intentions-lede",
       "property": "font-size",
-      "value": "clamp(1.125rem, 1.6vw, 1.4rem)"
+      "value": "var(--type-lead)"
     },
     {
       "file": "app/globals.css",
@@ -2256,7 +2483,7 @@
       "file": "app/globals.css",
       "selector": ".intentions-journey h2",
       "property": "font-size",
-      "value": "clamp(1.35rem, 2vw, 1.625rem)"
+      "value": "var(--type-feature-title)"
     },
     {
       "file": "app/globals.css",
@@ -2286,7 +2513,7 @@
       "file": "app/globals.css",
       "selector": ".intentions-journey-prompt",
       "property": "font-size",
-      "value": "var(--type-body-small)"
+      "value": "var(--type-body)"
     },
     {
       "file": "app/globals.css",
@@ -2316,7 +2543,7 @@
       "file": "app/globals.css",
       "selector": ".intentions-index .intention-card-title",
       "property": "font-size",
-      "value": "clamp(1.25rem, 1.6vw, 1.5rem)"
+      "value": "var(--type-feature-title)"
     },
     {
       "file": "app/globals.css",
@@ -2382,13 +2609,13 @@
       "file": "app/globals.css",
       "selector": ".matcher-all-intentions",
       "property": "font-size",
-      "value": "0.875rem"
+      "value": "var(--type-ui)"
     },
     {
       "file": "app/globals.css",
       "selector": ".intentions-index .intention-card-title",
       "property": "font-size",
-      "value": "1rem"
+      "value": "var(--type-body)"
     },
     {
       "file": "app/globals.css",
@@ -2458,75 +2685,9 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".intention-sidebar h2",
-      "property": "font-size",
-      "value": "1.125rem"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".intention-sidebar-links a",
-      "property": "border-left",
-      "value": "3px solid transparent"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".intention-sidebar-links a",
-      "property": "font-size",
-      "value": "var(--type-ui)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".intention-sidebar-links a",
-      "property": "line-height",
-      "value": "1.4"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".intention-sidebar-links a:hover",
-      "property": "background",
-      "value": "#f6f8f6"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".intention-sidebar-links a[aria-current=\"page\"]",
-      "property": "background",
-      "value": "#edf3ef"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".intention-sidebar-links a[aria-current=\"page\"]",
-      "property": "font-weight",
-      "value": "var(--weight-bold)"
-    },
-    {
-      "file": "app/globals.css",
       "selector": ".intention-sidebar-all",
       "property": "font-size",
       "value": "var(--type-ui)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".intention-sidebar-mobile summary",
-      "property": "font-size",
-      "value": "var(--type-ui)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".intention-sidebar-mobile summary",
-      "property": "font-weight",
-      "value": "var(--weight-semibold)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".intention-sidebar-mobile summary span",
-      "property": "font-size",
-      "value": "1.25rem"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".intention-sidebar-mobile summary span",
-      "property": "line-height",
-      "value": "1"
     },
     {
       "file": "app/globals.css",
@@ -2598,7 +2759,7 @@
       "file": "app/globals.css",
       "selector": ".cart-count",
       "property": "font-size",
-      "value": "0.65rem"
+      "value": "var(--type-caption)"
     },
     {
       "file": "app/globals.css",
@@ -2616,7 +2777,7 @@
       "file": "app/globals.css",
       "selector": ".commerce-button",
       "property": "font-weight",
-      "value": "600"
+      "value": "var(--weight-semibold)"
     },
     {
       "file": "app/globals.css",
@@ -2646,7 +2807,7 @@
       "file": "app/globals.css",
       "selector": ".commerce-field",
       "property": "font-weight",
-      "value": "600"
+      "value": "var(--weight-semibold)"
     },
     {
       "file": "app/globals.css",
@@ -2658,13 +2819,13 @@
       "file": "app/globals.css",
       "selector": ".commerce-field select, .commerce-field input, .bag-coupon input",
       "property": "font-weight",
-      "value": "400"
+      "value": "var(--weight-regular)"
     },
     {
       "file": "app/globals.css",
       "selector": ".shipping-calculator h2",
       "property": "font-size",
-      "value": "1.2rem"
+      "value": "var(--type-small-heading)"
     },
     {
       "file": "app/globals.css",
@@ -2682,7 +2843,7 @@
       "file": "app/globals.css",
       "selector": ".shipping-calculator label",
       "property": "font-weight",
-      "value": "600"
+      "value": "var(--weight-semibold)"
     },
     {
       "file": "app/globals.css",
@@ -2712,7 +2873,7 @@
       "file": "app/globals.css",
       "selector": ".shipping-destination",
       "property": "font-weight",
-      "value": "600"
+      "value": "var(--weight-semibold)"
     },
     {
       "file": "app/globals.css",
@@ -2760,13 +2921,13 @@
       "file": "app/globals.css",
       "selector": ".commerce-success a",
       "property": "font-weight",
-      "value": "600"
+      "value": "var(--weight-semibold)"
     },
     {
       "file": "app/globals.css",
       "selector": ".bag-heading h1",
       "property": "font-size",
-      "value": "clamp(2.8rem, 5vw, 4.7rem)"
+      "value": "var(--type-page-title)"
     },
     {
       "file": "app/globals.css",
@@ -2790,7 +2951,7 @@
       "file": "app/globals.css",
       "selector": ".bag-item-info h2",
       "property": "font-size",
-      "value": "1.2rem"
+      "value": "var(--type-small-heading)"
     },
     {
       "file": "app/globals.css",
@@ -2832,7 +2993,7 @@
       "file": "app/globals.css",
       "selector": ".bag-summary h2",
       "property": "font-size",
-      "value": "1.55rem"
+      "value": "var(--type-panel-title)"
     },
     {
       "file": "app/globals.css",
@@ -2850,7 +3011,7 @@
       "file": "app/globals.css",
       "selector": ".bag-subtotal",
       "property": "font-weight",
-      "value": "600"
+      "value": "var(--weight-semibold)"
     },
     {
       "file": "app/globals.css",
@@ -2874,7 +3035,7 @@
       "file": "app/globals.css",
       "selector": ".bag-payment-methods",
       "property": "font-weight",
-      "value": "600"
+      "value": "var(--weight-semibold)"
     },
     {
       "file": "app/globals.css",
@@ -2892,7 +3053,7 @@
       "file": "app/globals.css",
       "selector": ".bag-empty h2",
       "property": "font-size",
-      "value": "clamp(1.8rem, 3vw, 2.5rem)"
+      "value": "var(--type-subsection-title)"
     },
     {
       "file": "app/globals.css",
@@ -2916,7 +3077,7 @@
       "file": "app/globals.css",
       "selector": "body",
       "property": "line-height",
-      "value": "1.55"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
@@ -2940,7 +3101,7 @@
       "file": "app/globals.css",
       "selector": "h1, h2, h3",
       "property": "line-height",
-      "value": "1"
+      "value": "1.1"
     },
     {
       "file": "app/globals.css",
@@ -2952,7 +3113,7 @@
       "file": "app/globals.css",
       "selector": "h1",
       "property": "font-size",
-      "value": "clamp(2.75rem, 5.5vw, 5.5rem)"
+      "value": "var(--type-page-title)"
     },
     {
       "file": "app/globals.css",
@@ -2964,13 +3125,13 @@
       "file": "app/globals.css",
       "selector": "h1",
       "property": "line-height",
-      "value": "0.94"
+      "value": "1.04"
     },
     {
       "file": "app/globals.css",
       "selector": "h2",
       "property": "font-size",
-      "value": "clamp(2.15rem, 4vw, 4rem)"
+      "value": "var(--type-section-title)"
     },
     {
       "file": "app/globals.css",
@@ -2988,7 +3149,7 @@
       "file": "app/globals.css",
       "selector": "h3",
       "property": "line-height",
-      "value": "1.08"
+      "value": "1.2"
     },
     {
       "file": "app/globals.css",
@@ -3252,7 +3413,7 @@
       "file": "app/globals.css",
       "selector": ".hero-title-primary",
       "property": "line-height",
-      "value": "0.94"
+      "value": "1.02"
     },
     {
       "file": "app/globals.css",
@@ -3306,7 +3467,7 @@
       "file": "app/globals.css",
       "selector": ".home-hero-copy > p:not(.eyebrow)",
       "property": "font-size",
-      "value": "clamp(1rem, 1.35vw, 1.15rem)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
@@ -3318,7 +3479,7 @@
       "file": "app/globals.css",
       "selector": ".home-hero-copy > p:not(.eyebrow)",
       "property": "line-height",
-      "value": "1.5"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
@@ -3402,19 +3563,19 @@
       "file": "app/globals.css",
       "selector": ".category-rail-wrap .section-heading h2",
       "property": "letter-spacing",
-      "value": "-0.035em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".category-rail-wrap .section-heading h2",
       "property": "line-height",
-      "value": "1.02"
+      "value": "1.08"
     },
     {
       "file": "app/globals.css",
       "selector": ".category-rail-subtitle",
       "property": "font-size",
-      "value": "clamp(0.95rem, 1.2vw, 1.075rem)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
@@ -3426,7 +3587,7 @@
       "file": "app/globals.css",
       "selector": ".category-rail-subtitle",
       "property": "line-height",
-      "value": "1.55"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
@@ -3438,7 +3599,7 @@
       "file": "app/globals.css",
       "selector": ".section-heading h2",
       "property": "line-height",
-      "value": "1.02"
+      "value": "1.08"
     },
     {
       "file": "app/globals.css",
@@ -3473,6 +3634,18 @@
     {
       "file": "app/globals.css",
       "selector": ".category-tile-image",
+      "property": "--rim-relief",
+      "value": "inset 1px 2px 1px rgba(255, 255, 255, 0.95), inset -1px -3px 2px rgba(11, 38, 29, 0.2)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".category-tile-image",
+      "property": "--photo-relief",
+      "value": "inset 1px 3px 5px rgba(11, 38, 29, 0.3)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".category-tile-image",
       "property": "border",
       "value": "1px solid rgba(18, 55, 42, 0.2)"
     },
@@ -3486,7 +3659,7 @@
       "file": "app/globals.css",
       "selector": ".category-tile-image",
       "property": "box-shadow",
-      "value": "0 0.25rem 0.65rem rgba(11, 38, 29, 0.08), 0 1.15rem 2.5rem rgba(11, 38, 29, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.95)"
+      "value": "var(--rim-relief), 1px 4px 4px -2px rgba(11, 38, 29, 0.32), 3px 13px 18px -8px rgba(11, 38, 29, 0.26)"
     },
     {
       "file": "app/globals.css",
@@ -3504,13 +3677,13 @@
       "file": "app/globals.css",
       "selector": ".category-tile-image::after",
       "property": "box-shadow",
-      "value": "inset 0 0 0 1px rgba(18, 55, 42, 0.08)"
+      "value": "inset 0 0 0 1px rgba(18, 55, 42, 0.08), var(--photo-relief)"
     },
     {
       "file": "app/globals.css",
       "selector": ".category-tile:is(:hover, :focus-visible) .category-tile-image",
       "property": "box-shadow",
-      "value": "0 0.35rem 0.8rem rgba(11, 38, 29, 0.1), 0 1.35rem 2.8rem rgba(11, 38, 29, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.98)"
+      "value": "var(--rim-relief), 1px 6px 7px -3px rgba(11, 38, 29, 0.28), 4px 18px 22px -9px rgba(11, 38, 29, 0.3)"
     },
     {
       "file": "app/globals.css",
@@ -3528,7 +3701,7 @@
       "file": "app/globals.css",
       "selector": ".category-tile-name",
       "property": "font-size",
-      "value": "clamp(1.125rem, 1.3vw, 1.25rem)"
+      "value": "var(--type-card-title)"
     },
     {
       "file": "app/globals.css",
@@ -3624,13 +3797,13 @@
       "file": "app/globals.css",
       "selector": ".incense-copy h2",
       "property": "letter-spacing",
-      "value": "-0.035em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".incense-copy h2",
       "property": "line-height",
-      "value": "1.02"
+      "value": "1.08"
     },
     {
       "file": "app/globals.css",
@@ -3642,7 +3815,7 @@
       "file": "app/globals.css",
       "selector": ".incense-copy p",
       "property": "font-size",
-      "value": "clamp(1rem, 1.2vw, 1.075rem)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
@@ -3654,7 +3827,7 @@
       "file": "app/globals.css",
       "selector": ".incense-copy p",
       "property": "line-height",
-      "value": "1.55"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
@@ -3708,25 +3881,25 @@
       "file": "app/globals.css",
       "selector": ".applicators-copy h2",
       "property": "letter-spacing",
-      "value": "-0.035em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".applicators-copy h2",
       "property": "line-height",
-      "value": "1.02"
+      "value": "1.08"
     },
     {
       "file": "app/globals.css",
       "selector": ".applicators-copy p",
       "property": "font-size",
-      "value": "clamp(1rem, 1.2vw, 1.075rem)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
       "selector": ".applicators-copy p",
       "property": "line-height",
-      "value": "1.6"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
@@ -3750,7 +3923,7 @@
       "file": "app/globals.css",
       "selector": ".applicator-card h3",
       "property": "font-size",
-      "value": "clamp(1.1rem, 1.45vw, 1.35rem)"
+      "value": "var(--type-card-title)"
     },
     {
       "file": "app/globals.css",
@@ -3780,7 +3953,7 @@
       "file": "app/globals.css",
       "selector": ".applicator-card-featured h3",
       "property": "font-size",
-      "value": "clamp(1.45rem, 2.1vw, 1.9rem)"
+      "value": "var(--type-feature-title)"
     },
     {
       "file": "app/globals.css",
@@ -3792,7 +3965,7 @@
       "file": "app/globals.css",
       "selector": ".applicator-card p",
       "property": "font-size",
-      "value": "clamp(0.75rem, 0.9vw, 0.875rem)"
+      "value": "var(--type-ui)"
     },
     {
       "file": "app/globals.css",
@@ -3882,13 +4055,13 @@
       "file": "app/globals.css",
       "selector": ".kits-section-heading h2",
       "property": "letter-spacing",
-      "value": "-0.035em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".kits-section-heading h2",
       "property": "line-height",
-      "value": "1.02"
+      "value": "1.08"
     },
     {
       "file": "app/globals.css",
@@ -3900,13 +4073,13 @@
       "file": "app/globals.css",
       "selector": ".kits-section-heading p",
       "property": "font-size",
-      "value": "clamp(1rem, 1.15vw, 1.125rem)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
       "selector": ".kits-section-heading p",
       "property": "line-height",
-      "value": "1.6"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
@@ -3936,7 +4109,7 @@
       "file": "app/globals.css",
       "selector": ".kit-card-title",
       "property": "font-size",
-      "value": "clamp(1.3rem, 1.8vw, 1.65rem)"
+      "value": "var(--type-feature-title)"
     },
     {
       "file": "app/globals.css",
@@ -3990,25 +4163,25 @@
       "file": "app/globals.css",
       "selector": ".crafts-copy h2",
       "property": "letter-spacing",
-      "value": "-0.035em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".crafts-copy h2",
       "property": "line-height",
-      "value": "1.02"
+      "value": "1.08"
     },
     {
       "file": "app/globals.css",
       "selector": ".crafts-copy p",
       "property": "font-size",
-      "value": "clamp(1rem, 1.2vw, 1.075rem)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
       "selector": ".crafts-copy p",
       "property": "line-height",
-      "value": "1.6"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
@@ -4092,7 +4265,7 @@
       "file": "app/globals.css",
       "selector": ".matcher-intro h2",
       "property": "font-size",
-      "value": "clamp(3.5rem, 5vw, 5rem)"
+      "value": "var(--type-page-title)"
     },
     {
       "file": "app/globals.css",
@@ -4110,7 +4283,7 @@
       "file": "app/globals.css",
       "selector": ".matcher-intro h2",
       "property": "line-height",
-      "value": "0.94"
+      "value": "1.02"
     },
     {
       "file": "app/globals.css",
@@ -4152,13 +4325,13 @@
       "file": "app/globals.css",
       "selector": ".matcher-intro p",
       "property": "font-size",
-      "value": "clamp(1.02rem, 1.2vw, 1.14rem)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
       "selector": ".matcher-intro p",
       "property": "line-height",
-      "value": "1.65"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
@@ -4230,19 +4403,19 @@
       "file": "app/globals.css",
       "selector": ".matcher-heading :is(h1, h2)",
       "property": "font-size",
-      "value": "clamp(2.75rem, 5.2vw, 4.6rem)"
+      "value": "var(--type-page-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".matcher-heading :is(h1, h2)",
       "property": "line-height",
-      "value": "0.96"
+      "value": "1.02"
     },
     {
       "file": "app/globals.css",
       "selector": ".matcher-heading p",
       "property": "font-size",
-      "value": "var(--type-card-title)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
@@ -4404,13 +4577,13 @@
       "file": "app/globals.css",
       "selector": ".matcher-experience-card strong",
       "property": "font-size",
-      "value": "clamp(1.4rem, 2vw, 1.8rem)"
+      "value": "var(--type-feature-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".matcher-experience-card strong",
       "property": "line-height",
-      "value": "1"
+      "value": "1.15"
     },
     {
       "file": "app/globals.css",
@@ -4452,13 +4625,13 @@
       "file": "app/globals.css",
       "selector": ".matcher-result-heading :is(h1, h2)",
       "property": "font-size",
-      "value": "clamp(2.65rem, 5vw, 4.4rem)"
+      "value": "var(--type-page-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".matcher-result-status strong",
       "property": "font-size",
-      "value": "1.25rem"
+      "value": "var(--type-small-heading)"
     },
     {
       "file": "app/globals.css",
@@ -4494,7 +4667,7 @@
       "file": "app/globals.css",
       "selector": ".ritual-product h3",
       "property": "font-size",
-      "value": "clamp(1.05rem, 1.5vw, 1.3rem)"
+      "value": "var(--type-card-title)"
     },
     {
       "file": "app/globals.css",
@@ -4716,7 +4889,7 @@
       "file": "app/globals.css",
       "selector": ".matcher-selection-note",
       "property": "font-size",
-      "value": "1rem"
+      "value": "var(--type-body)"
     },
     {
       "file": "app/globals.css",
@@ -4776,13 +4949,13 @@
       "file": "app/globals.css",
       "selector": ".story-heading h2",
       "property": "letter-spacing",
-      "value": "-0.035em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".story-heading h2",
       "property": "line-height",
-      "value": "1.02"
+      "value": "1.08"
     },
     {
       "file": "app/globals.css",
@@ -4794,13 +4967,13 @@
       "file": "app/globals.css",
       "selector": ".story-heading > p",
       "property": "font-size",
-      "value": "clamp(1rem, 1.25vw, 1.125rem)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
       "selector": ".story-heading > p",
       "property": "line-height",
-      "value": "1.55"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
@@ -4812,7 +4985,7 @@
       "file": "app/globals.css",
       "selector": ".story-pillar-copy h3",
       "property": "font-size",
-      "value": "clamp(1.3rem, 1.7vw, 1.65rem)"
+      "value": "var(--type-feature-title)"
     },
     {
       "file": "app/globals.css",
@@ -4830,13 +5003,13 @@
       "file": "app/globals.css",
       "selector": ".story-pillar-copy p",
       "property": "font-size",
-      "value": "var(--type-body-small)"
+      "value": "var(--type-body)"
     },
     {
       "file": "app/globals.css",
       "selector": ".story-pillar-copy p",
       "property": "line-height",
-      "value": "1.5"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
@@ -4848,25 +5021,25 @@
       "file": "app/globals.css",
       "selector": ".youtube-heading h2",
       "property": "font-size",
-      "value": "clamp(2rem, 3vw, 2.75rem)"
+      "value": "var(--type-section-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".youtube-heading h2",
       "property": "line-height",
-      "value": "1.02"
+      "value": "1.08"
     },
     {
       "file": "app/globals.css",
       "selector": ".youtube-heading p",
       "property": "font-size",
-      "value": "var(--type-body)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
       "selector": ".youtube-heading p",
       "property": "line-height",
-      "value": "1.55"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
@@ -4938,7 +5111,7 @@
       "file": "app/globals.css",
       "selector": ".youtube-card-copy strong",
       "property": "font-size",
-      "value": "clamp(1.15rem, 1.55vw, 1.35rem)"
+      "value": "var(--type-small-heading)"
     },
     {
       "file": "app/globals.css",
@@ -5022,7 +5195,7 @@
       "file": "app/globals.css",
       "selector": ".youtube-player-copy h3",
       "property": "font-size",
-      "value": "clamp(1.3rem, 2vw, 1.75rem)"
+      "value": "var(--type-feature-title)"
     },
     {
       "file": "app/globals.css",
@@ -5094,25 +5267,25 @@
       "file": "app/globals.css",
       "selector": ".ancestral-introduction h2",
       "property": "font-size",
-      "value": "clamp(2.35rem, 4.35vw, 3.8rem)"
+      "value": "var(--type-section-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".ancestral-introduction h2",
       "property": "font-weight",
-      "value": "var(--weight-black)"
+      "value": "var(--weight-bold)"
     },
     {
       "file": "app/globals.css",
       "selector": ".ancestral-introduction h2",
       "property": "letter-spacing",
-      "value": "-0.04em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".ancestral-introduction h2",
       "property": "line-height",
-      "value": "1.02"
+      "value": "1.08"
     },
     {
       "file": "app/globals.css",
@@ -5124,13 +5297,13 @@
       "file": "app/globals.css",
       "selector": ".ancestral-introduction > p",
       "property": "font-size",
-      "value": "clamp(1rem, 1.35vw, 1.125rem)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
       "selector": ".ancestral-introduction > p",
       "property": "line-height",
-      "value": "1.6"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
@@ -5196,7 +5369,7 @@
       "file": "app/globals.css",
       "selector": ".ancestral-pillar p",
       "property": "font-size",
-      "value": "var(--type-label)"
+      "value": "var(--type-body-small)"
     },
     {
       "file": "app/globals.css",
@@ -5272,15 +5445,141 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".ancestral-introduction h2",
-      "property": "font-size",
-      "value": "clamp(2.15rem, 10.5vw, 3rem)"
-    },
-    {
-      "file": "app/globals.css",
       "selector": ".newsletter-section",
       "property": "background-color",
       "value": "var(--white)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".amazon-curiosity",
+      "property": "background-color",
+      "value": "var(--white)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".amazon-curiosity",
+      "property": "line-height",
+      "value": "1.35"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".amazon-curiosity-link",
+      "property": "font-size",
+      "value": "var(--type-body-small)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".amazon-curiosity-link",
+      "property": "font-weight",
+      "value": "var(--weight-semibold)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".amazon-curiosity h2",
+      "property": "font-size",
+      "value": "clamp(1.375rem, 7.8cqi, 2.5rem)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".amazon-curiosity h2",
+      "property": "font-weight",
+      "value": "var(--weight-bold)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".amazon-curiosity h2",
+      "property": "line-height",
+      "value": "1.12"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".amazon-curiosity h2",
+      "property": "letter-spacing",
+      "value": "-.025em"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".amazon-curiosity p",
+      "property": "font-size",
+      "value": "var(--type-intro)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".amazon-curiosity p",
+      "property": "font-weight",
+      "value": "var(--weight-regular)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".amazon-curiosity p",
+      "property": "line-height",
+      "value": "var(--leading-body)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".amazon-curiosity h2",
+      "property": "font-size",
+      "value": "clamp(1.5rem, 8.5cqi, 2.125rem)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".instagram-heading h2",
+      "property": "font-size",
+      "value": "var(--type-section-title)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".instagram-heading h2",
+      "property": "letter-spacing",
+      "value": "-.035em"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".instagram-heading h2",
+      "property": "line-height",
+      "value": "1.08"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".instagram-heading p",
+      "property": "font-size",
+      "value": "var(--type-intro)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".instagram-heading p",
+      "property": "line-height",
+      "value": "var(--leading-body)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".instagram-profile span",
+      "property": "line-height",
+      "value": "1.25"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".instagram-profile strong",
+      "property": "font-size",
+      "value": "var(--type-body-small)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".instagram-profile small",
+      "property": "font-size",
+      "value": "var(--type-label)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".instagram-reel",
+      "property": "background",
+      "value": "rgb(11 38 29 / 85%)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".instagram-reel",
+      "property": "color",
+      "value": "white"
     },
     {
       "file": "app/globals.css",
@@ -5298,25 +5597,25 @@
       "file": "app/globals.css",
       "selector": ".newsletter-copy h2",
       "property": "letter-spacing",
-      "value": "-0.03em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".newsletter-copy h2",
       "property": "line-height",
-      "value": "1.04"
+      "value": "1.08"
     },
     {
       "file": "app/globals.css",
       "selector": ".newsletter-copy > p",
       "property": "font-size",
-      "value": "var(--type-body)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
       "selector": ".newsletter-copy > p",
       "property": "line-height",
-      "value": "1.6"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
@@ -5598,7 +5897,7 @@
       "file": "app/globals.css",
       "selector": ".search-feedback h2",
       "property": "font-size",
-      "value": "clamp(1.7rem, 3vw, 2.4rem)"
+      "value": "var(--type-subsection-title)"
     },
     {
       "file": "app/globals.css",
@@ -5634,13 +5933,13 @@
       "file": "app/globals.css",
       "selector": ".archive-header h1, .article-header h1",
       "property": "font-size",
-      "value": "clamp(2.5rem, 6vw, 4.8rem)"
+      "value": "var(--type-page-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".product-summary h1",
       "property": "font-size",
-      "value": "clamp(2.25rem, 4vw, 4.25rem)"
+      "value": "var(--type-detail-title)"
     },
     {
       "file": "app/globals.css",
@@ -5674,45 +5973,21 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".category-editorial-index > p",
+      "selector": ".category-recommendations h2",
       "property": "font-size",
-      "value": "var(--type-body)"
+      "value": "var(--type-section-title)"
     },
     {
       "file": "app/globals.css",
-      "selector": ".category-editorial-index > p",
-      "property": "font-weight",
-      "value": "var(--weight-bold)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".category-editorial-index a",
-      "property": "font-size",
-      "value": "var(--type-body-small)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".category-editorial-index a",
-      "property": "font-weight",
-      "value": "var(--weight-medium)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".category-editorial-index a",
+      "selector": ".category-recommendations h2",
       "property": "line-height",
-      "value": "1.35"
+      "value": "1.1"
     },
     {
       "file": "app/globals.css",
-      "selector": ".category-editorial-index a[aria-current=\"location\"]",
-      "property": "background",
-      "value": "color-mix(in srgb, var(--category-editorial-accent) 12%, transparent)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".category-editorial-index a[aria-current=\"location\"]",
-      "property": "font-weight",
-      "value": "var(--weight-bold)"
+      "selector": ".category-recommendations-list",
+      "property": "scrollbar-color",
+      "value": "var(--forest-650) transparent"
     },
     {
       "file": "app/globals.css",
@@ -5772,7 +6047,7 @@
       "file": "app/globals.css",
       "selector": ".category-editorial .rich-text",
       "property": "line-height",
-      "value": "1.65"
+      "value": "var(--leading-prose)"
     },
     {
       "file": "app/globals.css",
@@ -5854,6 +6129,18 @@
     },
     {
       "file": "app/globals.css",
+      "selector": ".category-editorial .rich-text :is(h4, h5, h6)",
+      "property": "font-size",
+      "value": "var(--type-small-heading)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".category-editorial .rich-text :is(h4, h5, h6)",
+      "property": "line-height",
+      "value": "1.3"
+    },
+    {
+      "file": "app/globals.css",
       "selector": ".category-editorial .rich-text :is(h2, h3, h4, h5, h6) :is(strong, b)",
       "property": "font-weight",
       "value": "inherit"
@@ -5898,13 +6185,103 @@
       "file": "app/globals.css",
       "selector": ".category-editorial .rich-text a",
       "property": "text-decoration-color",
-      "value": "color-mix(in srgb, var(--category-editorial-accent) 68%, transparent)"
+      "value": "var(--editorial-ethnicity-color, color-mix(in srgb, var(--category-editorial-accent) 68%, transparent))"
     },
     {
       "file": "app/globals.css",
-      "selector": ".category-editorial .rich-text",
+      "selector": ".category-editorial .category-variety-card h3",
+      "property": "font-size",
+      "value": "var(--type-feature-title)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".category-editorial .category-variety-card p",
+      "property": "font-size",
+      "value": "var(--type-body)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".category-editorial .category-variety-card p",
       "property": "line-height",
-      "value": "1.65"
+      "value": "1.55"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".category-variety-details summary",
+      "property": "font-weight",
+      "value": "var(--weight-semibold)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".category-variety-details summary",
+      "property": "font-size",
+      "value": "var(--type-body-small)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".ethnicity-editorial .rich-text :is(h2, .category-editorial-title)",
+      "property": "font-size",
+      "value": "var(--type-subsection-title)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".ethnicity-editorial .rich-text :is(h2, .category-editorial-title)",
+      "property": "font-weight",
+      "value": "var(--weight-bold)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".ethnicity-editorial .rich-text :is(h2, .category-editorial-title)",
+      "property": "letter-spacing",
+      "value": "-.025em"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".ethnicity-editorial .rich-text :is(h2, .category-editorial-title)",
+      "property": "line-height",
+      "value": "1.15"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".ethnicity-editorial .rich-text h3",
+      "property": "font-size",
+      "value": "var(--type-feature-title)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".ethnicity-editorial .rich-text h3",
+      "property": "font-weight",
+      "value": "var(--weight-semibold)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".ethnicity-editorial .rich-text h3",
+      "property": "line-height",
+      "value": "1.2"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".ethnicity-editorial .rich-text :is(h4, h5, h6)",
+      "property": "font-size",
+      "value": "var(--type-small-heading)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".ethnicity-editorial .rich-text :is(h4, h5, h6)",
+      "property": "line-height",
+      "value": "1.3"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".ethnicity-editorial .section-index-desktop h2",
+      "property": "font-size",
+      "value": "var(--type-small-heading)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".ethnicity-editorial .section-index-links a",
+      "property": "font-size",
+      "value": "var(--type-ui)"
     },
     {
       "file": "app/globals.css",
@@ -5964,7 +6341,19 @@
       "file": "app/globals.css",
       "selector": ".product-summary > .product-intro",
       "property": "line-height",
-      "value": "1.5"
+      "value": "var(--leading-body)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".product-intro-link",
+      "property": "font-size",
+      "value": "var(--type-body-small)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".product-intro-link",
+      "property": "font-weight",
+      "value": "var(--weight-semibold)"
     },
     {
       "file": "app/globals.css",
@@ -6006,7 +6395,7 @@
       "file": "app/globals.css",
       "selector": ".product-price del",
       "property": "font-size",
-      "value": "0.875rem"
+      "value": "var(--type-ui)"
     },
     {
       "file": "app/globals.css",
@@ -6052,69 +6441,75 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".product-description > h2",
+      "selector": ".product-description",
+      "property": "font-size",
+      "value": "var(--type-editorial-body)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".product-description",
+      "property": "line-height",
+      "value": "var(--leading-prose)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".product-editorial-lead > h2, .product-editorial-lead .rich-text h2",
       "property": "font-size",
       "value": "var(--type-section-title)"
     },
     {
       "file": "app/globals.css",
-      "selector": ".product-description > h2",
+      "selector": ".product-editorial-lead > h2, .product-editorial-lead .rich-text h2",
       "property": "line-height",
-      "value": "1.02"
+      "value": "1.04"
     },
     {
       "file": "app/globals.css",
-      "selector": ".product-description > .rich-text",
+      "selector": ".product-editorial-lead > h2, .product-editorial-lead .rich-text h2",
+      "property": "letter-spacing",
+      "value": "-0.035em"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".product-editorial-lead .rich-text > p",
       "property": "font-size",
-      "value": "1.0625rem"
+      "value": "var(--type-lead)"
     },
     {
       "file": "app/globals.css",
-      "selector": ".product-description > .rich-text",
+      "selector": ".product-editorial-lead .rich-text > p",
       "property": "line-height",
-      "value": "1.7"
+      "value": "1.5"
     },
     {
       "file": "app/globals.css",
-      "selector": ".product-description .rich-text h2",
+      "selector": ".product-description .rich-text :is(h3, h4)",
       "property": "font-size",
-      "value": "clamp(1.75rem, 2.4vw, 2.25rem)"
+      "value": "clamp(1.5rem, 2.3vw, 2.125rem)"
     },
     {
       "file": "app/globals.css",
-      "selector": ".product-description .rich-text h2",
+      "selector": ".product-description .rich-text :is(h3, h4)",
+      "property": "line-height",
+      "value": "1.13"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".product-description .rich-text :is(h3, h4)",
       "property": "letter-spacing",
       "value": "-0.025em"
     },
     {
       "file": "app/globals.css",
-      "selector": ".product-description .rich-text h2",
-      "property": "line-height",
-      "value": "1.12"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".product-description .rich-text h3",
+      "selector": ".product-description .rich-text h4",
       "property": "font-size",
-      "value": "clamp(1.35rem, 1.8vw, 1.625rem)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".product-description .rich-text h3",
-      "property": "letter-spacing",
-      "value": "-0.02em"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".product-description .rich-text h3",
-      "property": "line-height",
-      "value": "1.2"
+      "value": "var(--type-small-heading)"
     },
     {
       "file": "app/globals.css",
       "selector": ".product-page .product-summary h1",
       "property": "font-size",
-      "value": "clamp(2rem, 3.2vw, 3rem)"
+      "value": "var(--type-detail-title)"
     },
     {
       "file": "app/globals.css",
@@ -6312,7 +6707,7 @@
       "file": "app/globals.css",
       "selector": ".product-page .shipping-calculator h2",
       "property": "font-size",
-      "value": "1.125rem"
+      "value": "var(--type-small-heading)"
     },
     {
       "file": "app/globals.css",
@@ -6346,21 +6741,33 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".product-page .product-description > h2",
+      "selector": ".ethnicity-carousel-controls button",
+      "property": "background",
+      "value": "var(--white)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".ethnicity-product-card",
+      "property": "background",
+      "value": "var(--white)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".ethnicity-product-card span",
       "property": "font-size",
-      "value": "clamp(1.875rem, 2.6vw, 2.5rem)"
+      "value": "var(--type-body-small)"
     },
     {
       "file": "app/globals.css",
-      "selector": ".product-page .product-description > h2",
-      "property": "line-height",
-      "value": "1.12"
+      "selector": ".ethnicity-product-card span",
+      "property": "font-weight",
+      "value": "var(--weight-semibold)"
     },
     {
       "file": "app/globals.css",
-      "selector": ".product-page .product-description > .rich-text",
+      "selector": ".ethnicity-product-card span",
       "property": "line-height",
-      "value": "1.65"
+      "value": "1.3"
     },
     {
       "file": "app/globals.css",
@@ -6461,8 +6868,14 @@
     {
       "file": "app/globals.css",
       "selector": ".product-page .product-main-image > .product-image-expand-hint",
-      "property": "color",
+      "property": "background",
       "value": "var(--white)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".product-page .product-main-image > .product-image-expand-hint",
+      "property": "color",
+      "value": "#929292"
     },
     {
       "file": "app/globals.css",
@@ -6484,45 +6897,63 @@
     },
     {
       "file": "app/globals.css",
+      "selector": ".archive-header .rich-text",
+      "property": "line-height",
+      "value": "var(--leading-prose)"
+    },
+    {
+      "file": "app/globals.css",
       "selector": ".rich-text h2",
       "property": "font-size",
-      "value": "clamp(1.8rem, 3vw, 2.5rem)"
+      "value": "var(--type-subsection-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".rich-text h3",
       "property": "font-size",
-      "value": "1.5rem"
+      "value": "var(--type-panel-title)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".editorial-page > .rich-text:not(.about-content)",
+      "property": "font-size",
+      "value": "var(--type-editorial-body)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".editorial-page > .rich-text:not(.about-content)",
+      "property": "line-height",
+      "value": "var(--leading-prose)"
     },
     {
       "file": "app/globals.css",
       "selector": ".contact-hero h1",
       "property": "font-size",
-      "value": "clamp(3.75rem, 7.5vw, 6rem)"
+      "value": "var(--type-page-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".contact-hero h1",
       "property": "font-weight",
-      "value": "var(--weight-black)"
+      "value": "var(--weight-extrabold)"
     },
     {
       "file": "app/globals.css",
       "selector": ".contact-hero h1",
       "property": "letter-spacing",
-      "value": "-0.04em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".contact-hero h1",
       "property": "line-height",
-      "value": "0.92"
+      "value": "1.04"
     },
     {
       "file": "app/globals.css",
       "selector": ".contact-hero-copy > p",
       "property": "font-size",
-      "value": "clamp(1.0625rem, 1.35vw, 1.2rem)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
@@ -6558,19 +6989,19 @@
       "file": "app/globals.css",
       "selector": ".contact-section-heading h2",
       "property": "font-size",
-      "value": "clamp(2rem, 3.5vw, 3.2rem)"
+      "value": "var(--type-section-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".contact-section-heading h2",
       "property": "letter-spacing",
-      "value": "-0.035em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".contact-section-heading h2",
       "property": "line-height",
-      "value": "0.98"
+      "value": "1.08"
     },
     {
       "file": "app/globals.css",
@@ -6636,7 +7067,7 @@
       "file": "app/globals.css",
       "selector": ".contact-channel-copy strong",
       "property": "font-size",
-      "value": "clamp(1rem, 1.4vw, 1.2rem)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
@@ -6696,7 +7127,7 @@
       "file": "app/globals.css",
       "selector": ".contact-hours h2",
       "property": "font-size",
-      "value": "clamp(1.8rem, 2.6vw, 2.45rem)"
+      "value": "var(--type-subsection-title)"
     },
     {
       "file": "app/globals.css",
@@ -6762,7 +7193,7 @@
       "file": "app/globals.css",
       "selector": ".contact-self-service h2",
       "property": "font-size",
-      "value": "clamp(1.9rem, 3vw, 2.75rem)"
+      "value": "var(--type-subsection-title)"
     },
     {
       "file": "app/globals.css",
@@ -6820,51 +7251,33 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".contact-hero h1",
-      "property": "font-size",
-      "value": "clamp(3.35rem, 15vw, 4.75rem)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".contact-hero-copy > p",
-      "property": "font-size",
-      "value": "var(--type-body)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".contact-section-heading h2",
-      "property": "font-size",
-      "value": "2rem"
-    },
-    {
-      "file": "app/globals.css",
       "selector": ".wholesale-hero h1",
       "property": "font-size",
-      "value": "clamp(4rem, 8vw, 6rem)"
+      "value": "var(--type-page-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".wholesale-hero h1",
       "property": "font-weight",
-      "value": "var(--weight-black)"
+      "value": "var(--weight-extrabold)"
     },
     {
       "file": "app/globals.css",
       "selector": ".wholesale-hero h1",
       "property": "letter-spacing",
-      "value": "-0.04em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".wholesale-hero h1",
       "property": "line-height",
-      "value": "0.92"
+      "value": "1.04"
     },
     {
       "file": "app/globals.css",
       "selector": ".wholesale-hero-copy > p:first-child",
       "property": "font-size",
-      "value": "clamp(1.0625rem, 1.35vw, 1.2rem)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
@@ -6900,19 +7313,19 @@
       "file": "app/globals.css",
       "selector": ".wholesale-contact-heading h2",
       "property": "font-size",
-      "value": "clamp(2rem, 3.4vw, 3.15rem)"
+      "value": "var(--type-section-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".wholesale-contact-heading h2",
       "property": "letter-spacing",
-      "value": "-0.035em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".wholesale-contact-heading h2",
       "property": "line-height",
-      "value": "0.98"
+      "value": "1.08"
     },
     {
       "file": "app/globals.css",
@@ -6972,7 +7385,7 @@
       "file": "app/globals.css",
       "selector": ".wholesale-contact-copy strong",
       "property": "font-size",
-      "value": "clamp(1rem, 1.4vw, 1.2rem)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
@@ -7026,19 +7439,19 @@
       "file": "app/globals.css",
       "selector": ".wholesale-international-heading h2",
       "property": "font-size",
-      "value": "clamp(2.35rem, 4vw, 3.75rem)"
+      "value": "var(--type-section-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".wholesale-international-heading h2",
       "property": "letter-spacing",
-      "value": "-0.035em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".wholesale-international-heading h2",
       "property": "line-height",
-      "value": "0.95"
+      "value": "1.08"
     },
     {
       "file": "app/globals.css",
@@ -7050,7 +7463,7 @@
       "file": "app/globals.css",
       "selector": ".wholesale-international-content h3",
       "property": "font-size",
-      "value": "clamp(1.35rem, 2vw, 1.75rem)"
+      "value": "var(--type-feature-title)"
     },
     {
       "file": "app/globals.css",
@@ -7120,39 +7533,33 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".wholesale-hero h1",
-      "property": "font-size",
-      "value": "clamp(3.5rem, 16vw, 4.75rem)"
-    },
-    {
-      "file": "app/globals.css",
       "selector": ".policy-hero h1",
       "property": "font-size",
-      "value": "clamp(3.75rem, 7.5vw, 6rem)"
+      "value": "var(--type-page-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".policy-hero h1",
       "property": "font-weight",
-      "value": "var(--weight-black)"
+      "value": "var(--weight-extrabold)"
     },
     {
       "file": "app/globals.css",
       "selector": ".policy-hero h1",
       "property": "letter-spacing",
-      "value": "-0.04em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".policy-hero h1",
       "property": "line-height",
-      "value": "0.92"
+      "value": "1.04"
     },
     {
       "file": "app/globals.css",
       "selector": ".policy-hero-copy > p:first-child",
       "property": "font-size",
-      "value": "clamp(1.0625rem, 1.35vw, 1.2rem)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
@@ -7180,43 +7587,55 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".policy-index h2",
+      "selector": ".section-index-desktop h2, .intention-sidebar h2",
       "property": "font-size",
-      "value": "clamp(1.35rem, 2vw, 1.75rem)"
+      "value": "var(--type-feature-title)"
     },
     {
       "file": "app/globals.css",
-      "selector": ".policy-index h2",
+      "selector": ".section-index-desktop h2, .intention-sidebar h2",
       "property": "letter-spacing",
       "value": "-0.025em"
     },
     {
       "file": "app/globals.css",
-      "selector": ".policy-index h2",
+      "selector": ".section-index-desktop h2, .intention-sidebar h2",
       "property": "line-height",
       "value": "1.1"
     },
     {
       "file": "app/globals.css",
-      "selector": ".policy-index a",
+      "selector": ".section-index-links a",
       "property": "font-size",
       "value": "var(--type-label)"
     },
     {
       "file": "app/globals.css",
-      "selector": ".policy-index a",
+      "selector": ".section-index-links a",
       "property": "font-weight",
       "value": "var(--weight-semibold)"
     },
     {
       "file": "app/globals.css",
-      "selector": ".policy-index a",
+      "selector": ".section-index-links a",
       "property": "line-height",
       "value": "1.35"
     },
     {
       "file": "app/globals.css",
-      "selector": ":is(.policy-index, .policy-index-mobile) a[aria-current=\"location\"]",
+      "selector": ".section-index-links a[aria-current]",
+      "property": "font-weight",
+      "value": "var(--weight-bold)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".section-index-mobile summary",
+      "property": "font-size",
+      "value": "var(--type-body)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".section-index-mobile summary",
       "property": "font-weight",
       "value": "var(--weight-bold)"
     },
@@ -7224,7 +7643,7 @@
       "file": "app/globals.css",
       "selector": ".policy-content h2",
       "property": "font-size",
-      "value": "clamp(1.75rem, 3vw, 2.4rem)"
+      "value": "var(--type-subsection-title)"
     },
     {
       "file": "app/globals.css",
@@ -7242,25 +7661,25 @@
       "file": "app/globals.css",
       "selector": ".policy-content p",
       "property": "font-size",
-      "value": "clamp(1rem, 1.1vw, 1.075rem)"
+      "value": "var(--type-editorial-body)"
     },
     {
       "file": "app/globals.css",
       "selector": ".policy-content p",
       "property": "line-height",
-      "value": "1.78"
+      "value": "var(--leading-prose)"
     },
     {
       "file": "app/globals.css",
       "selector": ".policy-content ol, .policy-content ul",
       "property": "font-size",
-      "value": "clamp(1rem, 1.1vw, 1.075rem)"
+      "value": "var(--type-editorial-body)"
     },
     {
       "file": "app/globals.css",
       "selector": ".policy-content ol, .policy-content ul",
       "property": "line-height",
-      "value": "1.7"
+      "value": "var(--leading-prose)"
     },
     {
       "file": "app/globals.css",
@@ -7276,51 +7695,15 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".policy-index-mobile summary",
-      "property": "font-size",
-      "value": "var(--type-body)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".policy-index-mobile summary",
-      "property": "font-weight",
-      "value": "var(--weight-bold)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".policy-index-mobile a",
-      "property": "font-size",
-      "value": "var(--type-label)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".policy-index-mobile a",
-      "property": "font-weight",
-      "value": "var(--weight-semibold)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".policy-index-mobile a",
-      "property": "line-height",
-      "value": "1.35"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".policy-hero h1",
-      "property": "font-size",
-      "value": "clamp(3.15rem, 15vw, 4.25rem)"
-    },
-    {
-      "file": "app/globals.css",
       "selector": ".blog-article-header h1",
       "property": "font-size",
-      "value": "clamp(2.1rem, 3.1vw, 3rem)"
+      "value": "var(--type-detail-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".blog-article-header h1",
       "property": "font-weight",
-      "value": "var(--weight-black)"
+      "value": "var(--weight-extrabold)"
     },
     {
       "file": "app/globals.css",
@@ -7362,7 +7745,7 @@
       "file": "app/globals.css",
       "selector": ".article-sidebar-section h2",
       "property": "font-size",
-      "value": "1.125rem"
+      "value": "var(--type-card-title)"
     },
     {
       "file": "app/globals.css",
@@ -7482,13 +7865,13 @@
       "file": "app/globals.css",
       "selector": ".article-content",
       "property": "line-height",
-      "value": "1.7"
+      "value": "var(--leading-prose)"
     },
     {
       "file": "app/globals.css",
       "selector": ".article-content > p:first-of-type",
       "property": "font-size",
-      "value": "1.1875rem"
+      "value": "var(--type-lead)"
     },
     {
       "file": "app/globals.css",
@@ -7500,7 +7883,7 @@
       "file": "app/globals.css",
       "selector": ".article-content h2",
       "property": "font-size",
-      "value": "clamp(1.65rem, 2.3vw, 2rem)"
+      "value": "var(--type-subsection-title)"
     },
     {
       "file": "app/globals.css",
@@ -7524,7 +7907,7 @@
       "file": "app/globals.css",
       "selector": ".article-content h3",
       "property": "font-size",
-      "value": "clamp(1.375rem, 2vw, 1.625rem)"
+      "value": "var(--type-feature-title)"
     },
     {
       "file": "app/globals.css",
@@ -7548,7 +7931,7 @@
       "file": "app/globals.css",
       "selector": ".article-content h4",
       "property": "font-size",
-      "value": "1.1875rem"
+      "value": "var(--type-small-heading)"
     },
     {
       "file": "app/globals.css",
@@ -7602,7 +7985,7 @@
       "file": "app/globals.css",
       "selector": ".article-content blockquote",
       "property": "font-size",
-      "value": "1.1875rem"
+      "value": "var(--type-lead)"
     },
     {
       "file": "app/globals.css",
@@ -7666,15 +8049,27 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".article-content .article-shop-cta h2",
+      "selector": ".article-content .article-shop-cta",
       "property": "color",
-      "value": "var(--white)"
+      "value": "var(--article-cta-ink, var(--white))"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".article-shop-cta::before",
+      "property": "--article-cta-icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 28V16M16 21C8 22 4 16 4 10c7 0 12 4 12 11Zm0-5C15 8 21 4 28 3c0 7-4 14-12 13Z'/%3E%3C/svg%3E\")"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".article-shop-cta:has(a[href*=\"/artesanato/\"])::before",
+      "property": "--article-cta-icon",
+      "value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 14 7-11 7 11M3 14h26l-4 13H7Zm2 5h22M12 14l1 13m7-13-1 13'/%3E%3C/svg%3E\")"
     },
     {
       "file": "app/globals.css",
       "selector": ".article-content .article-shop-cta h2",
       "property": "font-size",
-      "value": "clamp(1.75rem, 3vw, 2.3rem)"
+      "value": "var(--type-subsection-title)"
     },
     {
       "file": "app/globals.css",
@@ -7686,19 +8081,25 @@
       "file": "app/globals.css",
       "selector": ".article-content .article-shop-cta p",
       "property": "color",
-      "value": "color-mix(in srgb, var(--white) 90%, transparent)"
+      "value": "var(--article-cta-ink, color-mix(in srgb, var(--white) 90%, transparent))"
     },
     {
       "file": "app/globals.css",
       "selector": ".article-content .article-shop-cta p",
       "property": "font-size",
-      "value": "var(--type-body-small)"
+      "value": "var(--type-body)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".article-content .article-shop-cta p",
+      "property": "font-weight",
+      "value": "var(--weight-regular)"
     },
     {
       "file": "app/globals.css",
       "selector": ".article-content .article-shop-cta p",
       "property": "line-height",
-      "value": "1.65"
+      "value": "1.6"
     },
     {
       "file": "app/globals.css",
@@ -7708,21 +8109,15 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".article-content .article-shop-cta .button",
-      "property": "box-shadow",
-      "value": "0 0.75rem 1.6rem rgba(0, 0, 0, 0.14)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".article-content .article-shop-cta .button",
-      "property": "color",
-      "value": "var(--white)"
+      "selector": ".article-shop-cta .button::after",
+      "property": "mask",
+      "value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-6-6 6 6-6 6'/%3E%3C/svg%3E\") center / contain no-repeat"
     },
     {
       "file": "app/globals.css",
       "selector": ".article-content .article-sources",
       "property": "font-size",
-      "value": "1rem"
+      "value": "var(--type-body)"
     },
     {
       "file": "app/globals.css",
@@ -7734,7 +8129,7 @@
       "file": "app/globals.css",
       "selector": ".article-content .article-sources > :is(h2, h3, h4)",
       "property": "font-size",
-      "value": "1.2rem"
+      "value": "var(--type-small-heading)"
     },
     {
       "file": "app/globals.css",
@@ -7788,7 +8183,7 @@
       "file": "app/globals.css",
       "selector": ".blog-article-header h1",
       "property": "font-size",
-      "value": "clamp(1.9rem, 6vw, 2.75rem)"
+      "value": "var(--type-detail-title)"
     },
     {
       "file": "app/globals.css",
@@ -7798,33 +8193,15 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".article-content",
-      "property": "line-height",
-      "value": "1.7"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".article-content > p:first-of-type",
-      "property": "font-size",
-      "value": "1.125rem"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".article-content > p:first-of-type",
-      "property": "line-height",
-      "value": "1.7"
-    },
-    {
-      "file": "app/globals.css",
       "selector": ".article-content h2",
       "property": "font-size",
-      "value": "1.75rem"
+      "value": "var(--type-subsection-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".article-content h3",
       "property": "font-size",
-      "value": "1.375rem"
+      "value": "var(--type-feature-title)"
     },
     {
       "file": "app/globals.css",
@@ -7842,25 +8219,25 @@
       "file": "app/globals.css",
       "selector": ".about-page .article-header h1",
       "property": "font-size",
-      "value": "clamp(3.75rem, 7.5vw, 6rem)"
+      "value": "var(--type-page-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".about-page .article-header h1",
       "property": "font-weight",
-      "value": "var(--weight-black)"
+      "value": "var(--weight-extrabold)"
     },
     {
       "file": "app/globals.css",
       "selector": ".about-page .article-header h1",
       "property": "letter-spacing",
-      "value": "-0.04em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".about-page .article-header h1",
       "property": "line-height",
-      "value": "0.88"
+      "value": "1.04"
     },
     {
       "file": "app/globals.css",
@@ -7872,19 +8249,19 @@
       "file": "app/globals.css",
       "selector": ".about-content > p",
       "property": "font-size",
-      "value": "clamp(1.0625rem, 1.35vw, 1.2rem)"
+      "value": "var(--type-editorial-body)"
     },
     {
       "file": "app/globals.css",
       "selector": ".about-content > p",
       "property": "line-height",
-      "value": "1.68"
+      "value": "var(--leading-prose)"
     },
     {
       "file": "app/globals.css",
       "selector": ".about-content > p:first-child",
       "property": "font-size",
-      "value": "clamp(1.2rem, 1.65vw, 1.45rem)"
+      "value": "var(--type-lead)"
     },
     {
       "file": "app/globals.css",
@@ -7926,19 +8303,19 @@
       "file": "app/globals.css",
       "selector": ".about-connect h2",
       "property": "font-size",
-      "value": "clamp(2.15rem, 3.5vw, 3.4rem)"
+      "value": "var(--type-section-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".about-connect h2",
       "property": "letter-spacing",
-      "value": "-0.035em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".about-connect h2",
       "property": "line-height",
-      "value": "0.98"
+      "value": "1.08"
     },
     {
       "file": "app/globals.css",
@@ -8040,7 +8417,7 @@
       "file": "app/globals.css",
       "selector": ".about-page .article-header h1",
       "property": "font-size",
-      "value": "clamp(3.4rem, 16vw, 5rem)"
+      "value": "var(--type-page-title)"
     },
     {
       "file": "app/globals.css",
@@ -8052,7 +8429,7 @@
       "file": "app/globals.css",
       "selector": ".post-list h2",
       "property": "font-size",
-      "value": "clamp(1.6rem, 3vw, 2.3rem)"
+      "value": "var(--type-subsection-title)"
     },
     {
       "file": "app/globals.css",
@@ -8064,25 +8441,25 @@
       "file": "app/globals.css",
       "selector": ".blog-header h1",
       "property": "font-size",
-      "value": "clamp(3rem, 5vw, 4.5rem)"
+      "value": "var(--type-page-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".blog-header h1",
       "property": "font-weight",
-      "value": "var(--weight-black)"
+      "value": "var(--weight-extrabold)"
     },
     {
       "file": "app/globals.css",
       "selector": ".blog-header h1",
       "property": "letter-spacing",
-      "value": "-.04em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".blog-header h1",
       "property": "line-height",
-      "value": "1"
+      "value": "1.04"
     },
     {
       "file": "app/globals.css",
@@ -8124,7 +8501,7 @@
       "file": "app/globals.css",
       "selector": ".blog-featured h2",
       "property": "font-size",
-      "value": "clamp(1.9rem, 2.6vw, 2.8rem)"
+      "value": "var(--type-subsection-title)"
     },
     {
       "file": "app/globals.css",
@@ -8142,13 +8519,13 @@
       "file": "app/globals.css",
       "selector": ".blog-featured-copy > p",
       "property": "font-size",
-      "value": "var(--type-body-small)"
+      "value": "var(--type-body)"
     },
     {
       "file": "app/globals.css",
       "selector": ".blog-featured-copy > p",
       "property": "line-height",
-      "value": "1.55"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
@@ -8178,25 +8555,25 @@
       "file": "app/globals.css",
       "selector": ".blog-archive-heading h2",
       "property": "font-size",
-      "value": "clamp(2.1rem, 3.5vw, 3.25rem)"
+      "value": "var(--type-section-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".blog-archive-heading h2",
       "property": "letter-spacing",
-      "value": "-0.03em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".blog-archive-heading h2",
       "property": "line-height",
-      "value": "1"
+      "value": "1.08"
     },
     {
       "file": "app/globals.css",
       "selector": ".blog-archive-heading p",
       "property": "font-size",
-      "value": "var(--type-body-small)"
+      "value": "var(--type-body)"
     },
     {
       "file": "app/globals.css",
@@ -8232,7 +8609,7 @@
       "file": "app/globals.css",
       "selector": ".blog-card h3",
       "property": "font-size",
-      "value": "clamp(1.3rem, 1.7vw, 1.65rem)"
+      "value": "var(--type-feature-title)"
     },
     {
       "file": "app/globals.css",
@@ -8250,13 +8627,13 @@
       "file": "app/globals.css",
       "selector": ".blog-card-excerpt",
       "property": "font-size",
-      "value": "var(--type-body-small)"
+      "value": "var(--type-body)"
     },
     {
       "file": "app/globals.css",
       "selector": ".blog-card-excerpt",
       "property": "line-height",
-      "value": "1.55"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
@@ -8284,21 +8661,9 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".blog-header h1",
-      "property": "font-size",
-      "value": "clamp(3.5rem, 19vw, 4.75rem)"
-    },
-    {
-      "file": "app/globals.css",
       "selector": ".blog-featured h2",
       "property": "font-size",
-      "value": "clamp(1.75rem, 7.5vw, 2.25rem)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".blog-card h3",
-      "property": "font-size",
-      "value": "clamp(1.4rem, 6vw, 1.75rem)"
+      "value": "var(--type-subsection-title)"
     },
     {
       "file": "app/globals.css",
@@ -8347,30 +8712,6 @@
       "selector": ".footer-brand-block > p",
       "property": "line-height",
       "value": "1.65"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".footer-note",
-      "property": "font-family",
-      "value": "var(--font-primary)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".footer-note",
-      "property": "font-size",
-      "value": "var(--type-body-small)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".footer-note",
-      "property": "font-weight",
-      "value": "var(--weight-semibold)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".footer-note",
-      "property": "line-height",
-      "value": "1.5"
     },
     {
       "file": "app/globals.css",
@@ -8424,7 +8765,7 @@
       "file": "app/globals.css",
       "selector": ".diagnostic-page > h1",
       "property": "font-size",
-      "value": "clamp(2.5rem, 6vw, 4.8rem)"
+      "value": "var(--type-page-title)"
     },
     {
       "file": "app/globals.css",
@@ -8494,12 +8835,6 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".matcher-intro h2",
-      "property": "font-size",
-      "value": "clamp(2.75rem, 5.5vw, 4rem)"
-    },
-    {
-      "file": "app/globals.css",
       "selector": ".matcher-intro-action",
       "property": "border-top",
       "value": "1px solid rgba(255, 255, 255, 0.22)"
@@ -8560,27 +8895,21 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".category-rail-wrap .section-heading h2",
-      "property": "font-size",
-      "value": "var(--type-section-title)"
-    },
-    {
-      "file": "app/globals.css",
       "selector": ".category-rail-subtitle",
       "property": "font-size",
-      "value": "var(--type-body-small)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
       "selector": ".category-rail-subtitle",
       "property": "line-height",
-      "value": "1.5"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
       "selector": ".category-tile-name",
       "property": "font-size",
-      "value": "1.125rem"
+      "value": "var(--type-card-title)"
     },
     {
       "file": "app/globals.css",
@@ -8596,18 +8925,6 @@
     },
     {
       "file": "app/globals.css",
-      "selector": "h1",
-      "property": "font-size",
-      "value": "clamp(2.5rem, 13vw, 4.2rem)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": "h2",
-      "property": "font-size",
-      "value": "clamp(2rem, 11vw, 3rem)"
-    },
-    {
-      "file": "app/globals.css",
       "selector": ".hero-title-primary",
       "property": "font-size",
       "value": "clamp(2.15rem, 9.5vw, 2.75rem)"
@@ -8616,7 +8933,7 @@
       "file": "app/globals.css",
       "selector": ".hero-title-primary",
       "property": "line-height",
-      "value": "0.98"
+      "value": "1.02"
     },
     {
       "file": "app/globals.css",
@@ -8638,33 +8955,21 @@
     },
     {
       "file": "app/globals.css",
-      "selector": ".home-hero-copy > p:not(.eyebrow)",
-      "property": "font-size",
-      "value": "var(--type-body)"
-    },
-    {
-      "file": "app/globals.css",
       "selector": ".kit-card-item",
       "property": "box-shadow",
       "value": "0 0.7rem 1.5rem rgba(11, 38, 29, 0.11)"
     },
     {
       "file": "app/globals.css",
-      "selector": ".story-heading h2",
-      "property": "font-size",
-      "value": "var(--type-section-title)"
-    },
-    {
-      "file": "app/globals.css",
       "selector": ".story-heading > p",
       "property": "font-size",
-      "value": "var(--type-body)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
       "selector": ".story-pillar-copy h3",
       "property": "font-size",
-      "value": "1.25rem"
+      "value": "var(--type-feature-title)"
     },
     {
       "file": "app/globals.css",
@@ -8766,37 +9071,31 @@
       "file": "app/globals.css",
       "selector": ".matcher-intro h2",
       "property": "font-size",
-      "value": "clamp(2.65rem, 12vw, 3.35rem)"
+      "value": "var(--type-page-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".matcher-intro h2",
       "property": "line-height",
-      "value": "0.92"
+      "value": "1.02"
     },
     {
       "file": "app/globals.css",
       "selector": ".matcher-intro p",
       "property": "font-size",
-      "value": "var(--type-body)"
+      "value": "var(--type-intro)"
     },
     {
       "file": "app/globals.css",
       "selector": ".matcher-intro p",
       "property": "line-height",
-      "value": "1.55"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
       "selector": ".matcher-progress li",
       "property": "font-size",
       "value": "var(--type-caption)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".matcher-heading :is(h1, h2)",
-      "property": "font-size",
-      "value": "clamp(2.55rem, 12vw, 3.5rem)"
     },
     {
       "file": "app/globals.css",
@@ -8832,19 +9131,7 @@
       "file": "app/globals.css",
       "selector": ".matcher-card-title",
       "property": "font-size",
-      "value": "1.25rem"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".matcher-card-description",
-      "property": "font-size",
-      "value": "var(--type-label)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".matcher-result-heading :is(h1, h2)",
-      "property": "font-size",
-      "value": "clamp(2.55rem, 12vw, 3.5rem)"
+      "value": "var(--type-small-heading)"
     },
     {
       "file": "app/globals.css",
@@ -8856,7 +9143,7 @@
       "file": "app/globals.css",
       "selector": ".incense-copy h2",
       "property": "font-size",
-      "value": "clamp(2.1rem, 8.75vw, 2.45rem)"
+      "value": "var(--type-section-title)"
     },
     {
       "file": "app/globals.css",
@@ -8868,13 +9155,13 @@
       "file": "app/globals.css",
       "selector": ".incense-copy h2",
       "property": "letter-spacing",
-      "value": "-0.03em"
+      "value": "-.035em"
     },
     {
       "file": "app/globals.css",
       "selector": ".incense-copy h2",
       "property": "line-height",
-      "value": "1.04"
+      "value": "1.08"
     },
     {
       "file": "app/globals.css",
@@ -8886,7 +9173,7 @@
       "file": "app/globals.css",
       "selector": ".incense-copy p",
       "property": "line-height",
-      "value": "1.6"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
@@ -8898,31 +9185,19 @@
       "file": "app/globals.css",
       "selector": ".applicators-copy h2",
       "property": "font-size",
-      "value": "clamp(2.35rem, 10vw, 3rem)"
+      "value": "var(--type-section-title)"
     },
     {
       "file": "app/globals.css",
       "selector": ".applicators-copy h2",
       "property": "line-height",
-      "value": "1.02"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".applicator-card h3",
-      "property": "font-size",
-      "value": "clamp(1rem, 4.5vw, 1.2rem)"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".applicator-card-featured h3",
-      "property": "font-size",
-      "value": "clamp(1.35rem, 6vw, 1.65rem)"
+      "value": "1.08"
     },
     {
       "file": "app/globals.css",
       "selector": ".applicator-card p",
       "property": "font-size",
-      "value": "clamp(0.8125rem, 3.1vw, 0.9rem)"
+      "value": "var(--type-ui)"
     },
     {
       "file": "app/globals.css",
@@ -8940,13 +9215,7 @@
       "file": "app/globals.css",
       "selector": ".kits-section-heading p",
       "property": "line-height",
-      "value": "1.6"
-    },
-    {
-      "file": "app/globals.css",
-      "selector": ".kit-card-title",
-      "property": "font-size",
-      "value": "clamp(1.35rem, 6vw, 1.65rem)"
+      "value": "var(--leading-body)"
     },
     {
       "file": "app/globals.css",
@@ -9234,7 +9503,7 @@
       "file": "app/globals.css",
       "selector": ".mega-caption",
       "property": "font-weight",
-      "value": "700"
+      "value": "var(--weight-bold)"
     },
     {
       "file": "app/globals.css",
@@ -9360,7 +9629,7 @@
       "file": "app/globals.css",
       "selector": ".nav-list .mega-all",
       "property": "font-weight",
-      "value": "700"
+      "value": "var(--weight-bold)"
     },
     {
       "file": "app/globals.css",
@@ -9384,7 +9653,7 @@
       "file": "app/globals.css",
       "selector": ".nav-list .mega-category-list a",
       "property": "font-weight",
-      "value": "500"
+      "value": "var(--weight-medium)"
     },
     {
       "file": "app/globals.css",
@@ -9528,7 +9797,7 @@
       "file": "app/globals.css",
       "selector": ".blog-products h2",
       "property": "font-size",
-      "value": "1.125rem"
+      "value": "var(--type-card-title)"
     },
     {
       "file": "app/globals.css",
@@ -9553,6 +9822,60 @@
       "selector": ".blog-products li span, .blog-products small",
       "property": "font-size",
       "value": ".85rem"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".purchase-inline .commerce-button",
+      "property": "font-size",
+      "value": "1.25rem"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".purchase-inline .commerce-button",
+      "property": "font-weight",
+      "value": "var(--weight-bold)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".purchase-bar",
+      "property": "background",
+      "value": "var(--white)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".purchase-bar",
+      "property": "box-shadow",
+      "value": "0 -4px 16px rgb(11 38 29 / 8%)"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".measurement-consent",
+      "property": "background",
+      "value": "#f4f6f1"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".measurement-consent",
+      "property": "color",
+      "value": "#1a4020"
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".measurement-consent button",
+      "property": "background",
+      "value": "white"
+    },
+    {
+      "file": "components/kit-purchase.module.css",
+      "selector": ".options legend",
+      "property": "font-weight",
+      "value": "var(--weight-bold)"
+    },
+    {
+      "file": "components/kit-purchase.module.css",
+      "selector": ".row",
+      "property": "border-bottom",
+      "value": "1px solid var(--forest-200, #c6d2c8)"
     }
   ]
 }

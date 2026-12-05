@@ -11,15 +11,15 @@ colors:
 typography:
   display:
     fontFamily: '"proxima-nova", "Segoe UI", "Avenir Next", Arial, sans-serif'
-    fontSize: "clamp(2.5rem, 4.5vw, 4.5rem)"
-    fontWeight: 700
+    fontSize: "clamp(2.5rem, 1.625rem + 3.5vw, 4.75rem)"
+    fontWeight: 800
     lineHeight: 1.06
     letterSpacing: "-.04em"
   guide-display:
-    fontSize: "clamp(2.25rem, 4vw, 3.5rem)"
-    fontWeight: 700
+    fontSize: "clamp(2rem, 1.6rem + 1.8vw, 3rem)"
+    fontWeight: 800
   headline:
-    fontSize: "clamp(2rem, 3.5vw, 3.5rem)"
+    fontSize: "clamp(2.125rem, 1.7rem + 1.8vw, 3.25rem)"
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "-.04em"
@@ -34,12 +34,12 @@ typography:
     letterSpacing: "-.025em"
   body:
     fontSize: "1rem"
-    lineHeight: 1.75
+    lineHeight: 1.7
   label:
-    fontSize: ".6875rem"
+    fontSize: ".75rem"
     fontWeight: 700
     lineHeight: 1.3
-    letterSpacing: ".12em"
+    letterSpacing: ".08em"
 rounded:
   action: ".5rem"
   surface: ".75rem"
@@ -84,15 +84,9 @@ preto. Paleta completa no [guia geral](../../docs/GUIA-GERAL.md).
 
 ## Typography
 
-Proxima Nova em toda esta superfície. Corpo: 1rem/1,75. O h1 do índice usa
-o papel display; nos guias compactos, guide-display prevalece. Etiquetas de
-povos têm 1,25rem e peso 800, sem escala fluida. Cards de guia usam título
-de 1,875rem/1,15; passos compactos usam 1,5rem/1,2; checklist compacto usa
-1,25rem. Corpo de passo compacto: 0,9375rem/1,7.
+Os títulos de página e de guia usam Proxima Nova em peso 800, com a escala de detalhe nos guias. Títulos de seção usam peso 700. Cards de guia e passos usam títulos de 1,5rem. O checklist e os nomes de povos usam 1,25rem.
 
-Labels e ações dos guias usam 0,6875rem, peso 700, caixa alta e tracking
-0,12em. Ação dos povos usa 0,75rem e tracking 0,06em. Títulos h2 com `em`
-usam peso 400 e verde; o itálico depende da marcação e da cascata.
+O corpo dos passos e dos cards usa 1rem com entrelinha 1,7. A abertura dos cards de povos recebe peso 600. Os rótulos de seção usam 0,75rem, as ações dos cards usam 0,8125rem e ambos usam peso 700.
 
 ## Layout
 

@@ -88,9 +88,16 @@ Somente SVGs com caminho referenciado no código entram nesta tabela; arquivos a
 | `--type-ui` | `0.875rem` |
 | `--type-label` | `0.8125rem` |
 | `--type-caption` | `0.75rem` |
-| `--type-card-title` | `1.05rem` |
-| `--type-section-title` | `clamp(2.35rem, 3.3vw, 3.25rem)` |
-| `--type-subsection-title` | `clamp(1.45rem, 2.3vw, 2.2rem)` |
+| `--type-card-title` | `1.0625rem` |
+| `--type-page-title` | `clamp(2.5rem, 1.625rem + 3.5vw, 4.75rem)` |
+| `--type-detail-title` | `clamp(2rem, 1.6rem + 1.8vw, 3rem)` |
+| `--type-small-heading` | `1.25rem` |
+| `--type-panel-title` | `1.5rem` |
+| `--type-feature-title` | `clamp(1.25rem, 1.1rem + .65vw, 1.625rem)` |
+| `--type-lead` | `clamp(1.125rem, 1rem + .5vw, 1.375rem)` |
+| `--type-intro` | `clamp(1rem, .95rem + .25vw, 1.125rem)` |
+| `--type-section-title` | `clamp(2.125rem, 1.7rem + 1.8vw, 3.25rem)` |
+| `--type-subsection-title` | `clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem)` |
 | `--type-editorial-body` | `1.125rem` |
 | `--type-action` | `var(--type-label)` |
 | `--type-action-compact` | `var(--type-caption)` |
@@ -104,22 +111,21 @@ Os valores em rem acompanham a configuração do navegador. Como referência, 1r
 | `--weight-semibold` | 600 |
 | `--weight-bold` | 700 |
 | `--weight-extrabold` | 800 |
-| `--weight-black` | 900 |
 
-Corpo global: peso 400 e entrelinha 1,55. h1 global: peso 800 e entrelinha 0,94. Títulos globais usam tracking -0,035em. Labels de seção: 700, caixa alta e tracking 0,1em. Aprenda usa labels locais de 0,6875rem, peso 700 e tracking 0,12em. Índice e páginas individuais de intenção usam Proxima Nova, peso 800 e tracking -0,035em; seus cards usam peso 700. Preços e quantidades usam números tabulares onde implementado.
+O corpo usa peso 400 e entrelinha 1,6. Artigos, políticas e descrições editoriais usam entrelinha 1,7 e medida de leitura de até 68ch. O tamanho editorial passa de 1,0625rem nas telas pequenas a 1,125rem nas maiores. Títulos de página usam peso 800. Títulos de seção usam 700. Subtítulos e nomes dos produtos nos cards usam 600, com ênfase local em 700. Rótulos de seção usam 0,75rem e peso 700. Preços e quantidades usam números tabulares onde implementado.
 
 ## 8. Escalas de títulos por superfície
 
 | Contexto | Tamanho | Entrelinha local | Seletor |
 | --- | --- | --- | --- |
-| h1 global | `clamp(2.75rem, 5.5vw, 5.5rem)` | `0.94` | `h1` |
-| Hero principal | `herdado` | `0.94` | `.hero-title-primary` |
+| h1 global | `var(--type-page-title)` | `1.04` | `h1` |
+| Hero principal | `herdado` | `1.02` | `.hero-title-primary` |
 | Hero secundário | `clamp(1.8rem, 2.45vw, 2.65rem)` | `1.06` | `.hero-title-secondary` |
-| Título de produto vigente | `clamp(2rem, 3.2vw, 3rem)` | `1.08` | `.product-page .product-summary h1` |
-| Intenções: índice | `clamp(3rem, 5.5vw, 5.5rem)` | `1` | `.intentions-index .intentions-intro h1` |
+| Título de produto vigente | `var(--type-detail-title)` | `1.08` | `.product-page .product-summary h1` |
+| Intenções: índice | `var(--type-page-title)` | `1.04` | `.intentions-index .intentions-intro h1` |
 | Intenção: página individual | `clamp(2.25rem, 4vw, 3.5rem)` | `1.05` | `.intention-detail h1` |
-| Intenções: cards | `clamp(1.25rem, 1.6vw, 1.5rem)` | `1.15` | `.intentions-index .intention-card-title` |
-| Aprenda: índice | `herdado` | `1.06` | `.learn-intro h1` |
+| Intenções: cards | `var(--type-feature-title)` | `1.15` | `.intentions-index .intention-card-title` |
+| Aprenda: índice | `var(--type-page-title)` | `1.06` | `.learn-intro h1` |
 | Aprenda: guia | `herdado` | `herdado` | `.learn-guide-article .learn-intro h1` |
 | Aprenda: h2 | `herdado` | `1.1` | `.learn-page h2` |
 

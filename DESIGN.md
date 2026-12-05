@@ -32,9 +32,9 @@ colors:
 typography:
   display:
     fontFamily: '"proxima-nova", "Segoe UI", "Avenir Next", Arial, sans-serif'
-    fontSize: "clamp(2.75rem, 5.5vw, 5.5rem)"
+    fontSize: "clamp(2.5rem, 1.625rem + 3.5vw, 4.75rem)"
     fontWeight: 800
-    lineHeight: 0.94
+    lineHeight: 1.04
     letterSpacing: "-0.035em"
   intention-display:
     fontFamily: '"proxima-nova", "Segoe UI", "Avenir Next", Arial, sans-serif'
@@ -43,22 +43,35 @@ typography:
     lineHeight: 1.05
     letterSpacing: "-0.035em"
   section-title:
-    fontSize: "clamp(2.35rem, 3.3vw, 3.25rem)"
+    fontSize: "clamp(2.125rem, 1.7rem + 1.8vw, 3.25rem)"
     fontWeight: 700
-    lineHeight: 1.02
-  subsection-title:
-    fontSize: "clamp(1.45rem, 2.3vw, 2.2rem)"
-    fontWeight: 600
     lineHeight: 1.08
+  subsection-title:
+    fontSize: "clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem)"
+    fontWeight: 600
+    lineHeight: 1.2
+  detail-title:
+    fontSize: "clamp(2rem, 1.6rem + 1.8vw, 3rem)"
+    fontWeight: 800
+  feature-title:
+    fontSize: "clamp(1.25rem, 1.1rem + .65vw, 1.625rem)"
+  panel-title:
+    fontSize: "1.5rem"
+  small-heading:
+    fontSize: "1.25rem"
+  lead:
+    fontSize: "clamp(1.125rem, 1rem + .5vw, 1.375rem)"
+  intro:
+    fontSize: "clamp(1rem, .95rem + .25vw, 1.125rem)"
   card-title:
-    fontSize: "1.05rem"
+    fontSize: "1.0625rem"
     fontWeight: 600
     lineHeight: 1.28
     letterSpacing: "-0.015em"
   body:
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.6
   body-small:
     fontSize: "0.9375rem"
   editorial-body:
@@ -193,11 +206,10 @@ individuais e navegação anterior/próximo usam a mesma família, alinhados à 
 As subpáginas usam títulos com peso 800 e navegação com peso 600. Nos cards do
 índice no celular, títulos usam 16px e descrições 14px com raiz de 16px.
 
-Corpo global: 1rem, peso 400, entrelinha 1,55. Pesos em uso: 400, 500, 600,
-700, 800 e 900. Os tamanhos fluidos e overrides de cada superfície estão no
+O corpo usa 1rem, peso 400 e entrelinha 1,6. Artigos e políticas usam 1,0625–1,125rem, entrelinha 1,7 e medida máxima de 68ch. Os tamanhos fluidos e overrides de cada superfície estão no
 [guia de paleta e tipografia](docs/PALETA-E-TIPOGRAFIA.md), extraídos do CSS.
 O título da página individual de intenção usa sua escala local, diferente do índice.
-Aprenda mantém Proxima Nova e seus labels locais de 0,6875rem.
+Aprenda usa 1rem nos passos, 0,75rem nos rótulos e 0,8125rem nas ações dos cards.
 
 **The Shared Voice Rule.** Reutilizar as famílias e os papéis existentes.
 Fallback técnico não é família adicional de marca. Não criar escala ou fonte
