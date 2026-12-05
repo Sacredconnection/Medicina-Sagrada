@@ -1229,6 +1229,12 @@ strong, b { font-weight: var(--weight-bold); }
 .instagram-reel { position: absolute; bottom: .625rem; left: .625rem; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: rgb(11 38 29 / 85%); color: white; }
 .instagram-reel svg { width: 1rem; height: 1rem; }
 .instagram-section a:focus-visible { outline: 3px solid var(--forest-800); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .instagram-posts a { transition: transform 220ms ease-out; }
+  .instagram-cover { transition: transform 280ms ease-out; }
+  .instagram-posts a:is(:hover, :focus-visible) { transform: translateY(-.25rem); }
+  .instagram-posts a:is(:hover, :focus-visible) .instagram-cover { transform: scale(1.035); }
+}
 @media (max-width: 1100px) {
   .instagram-posts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
