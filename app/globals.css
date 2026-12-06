@@ -114,15 +114,6 @@
   .catalog-layout-compact .catalog-filter-fields .commerce-button { margin-top: .5rem; }
   .catalog-layout-compact .catalog-availability label { gap: .375rem; min-height: 2.25rem; }
   .catalog-layout-compact + .category-editorial { margin-top: var(--group-space-large); }
-  .catalog-layout-compact .product-grid:has(> :last-child:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 901px) {
-  .catalog-layout-compact:has(.catalog-ethnicity-nav) .catalog-results:has(> .product-grid) {
-    display: flex;
-    flex-direction: column;
-    align-self: stretch;
-  }
-  .catalog-layout-compact .catalog-results > .product-grid:has(> :nth-child(2)) { flex-grow: 1; }
 }
 .catalog-toolbar { grid-area: toolbar; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); margin-bottom: 1.5rem; }
 .catalog-toolbar p { font-size: var(--type-ui); color: var(--muted); margin: 0; }
