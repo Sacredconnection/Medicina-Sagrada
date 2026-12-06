@@ -215,7 +215,7 @@ export function LiveHero({ slides }: LiveHeroProps) {
               }
             }}
           >
-            <ResponsiveSurfaceImage key={`${images.desktop}:${images.mobile}`} src={images.desktop} mobileSrc={images.mobile} fallbackSrc={slide.fallbackDesktopImage} fallbackMobileSrc={slide.fallbackMobileImage} eager={isActive} />
+            <ResponsiveSurfaceImage unoptimized key={`${images.desktop}:${images.mobile}`} src={images.desktop} mobileSrc={images.mobile} fallbackSrc={slide.fallbackDesktopImage} fallbackMobileSrc={slide.fallbackMobileImage} eager={isActive} />
             <div className="container home-hero-inner">
               <div className="home-hero-copy" ref={isActive ? activeCopy : undefined}>
                 <h1 className="hero-title">

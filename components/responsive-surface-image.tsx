@@ -10,13 +10,14 @@ type Props = {
   fallbackMobileSrc?: string;
   sizes?: string;
   quality?: number;
+  unoptimized?: boolean;
   eager?: boolean;
   mobileBreakpoint?: number;
   className?: string;
 };
 
 /** Decorative cover image; only request the fallback after the primary fails. */
-export function ResponsiveSurfaceImage({ src, mobileSrc, fallbackSrc, fallbackMobileSrc, sizes = "100vw", quality, eager = false, mobileBreakpoint = 800, className = "" }: Props) {
+export function ResponsiveSurfaceImage({ src, mobileSrc, fallbackSrc, fallbackMobileSrc, sizes = "100vw", quality, unoptimized = false, eager = false, mobileBreakpoint = 800, className = "" }: Props) {
   const [failed, setFailed] = useState(false);
   const desktop = failed && fallbackSrc ? fallbackSrc : src;
   const mobile = failed ? fallbackMobileSrc ?? fallbackSrc ?? mobileSrc : mobileSrc;
@@ -25,7 +26,7 @@ export function ResponsiveSurfaceImage({ src, mobileSrc, fallbackSrc, fallbackMo
     loading: eager ? "eager" as const : "lazy" as const,
     fetchPriority: eager ? "high" as const : "auto" as const,
     // Keep development's live asset-version query strings out of the optimizer.
-    unoptimized: process.env.NODE_ENV === "development",
+    unoptimized: unoptimized || process.env.NODE_ENV === "development",
     style: { objectFit: "cover" as const },
   };
   const { props } = getImageProps({ ...options, src: desktop });
