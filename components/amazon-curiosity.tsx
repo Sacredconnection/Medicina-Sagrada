@@ -28,7 +28,7 @@ const stories = [
   // Instituto Socioambiental, Povos Indígenas no Brasil, verbete Kuntanawa.
   [
     "A história do povo\ntambém se canta",
-    "No alto rio Tejo, no Acre, os Kuntanawa compõem músicas que contam a história de seu povo. As palavras lembradas por dona Mariana, matriarca Kuntanawa, contribuíram para o trabalho de retomada da língua.",
+    "No alto rio Tejo, no Acre, os Kuntanawa compõem músicas que contam a história de seu povo. As palavras que uma matriarca Kuntanawa guardou na memória ajudaram na retomada da língua.",
   ],
   // Governo do Acre, registro da aldeia Morada Nova; Capes, pesquisas sobre língua e educação Shanenawa.
   [
@@ -123,17 +123,17 @@ const stories = [
   // Governo do Acre, abertura do Festival Atsa, relato do cacique Joel Puyanawa.
   [
     "A roça contada\nem cantos",
-    "Na abertura do Festival Atsa, o cacique Joel Puyanawa explicou o que o público via nas apresentações: as danças e os cantos acompanhavam as fases da mandioca, do plantio à colheita e ao preparo dos alimentos.",
+    "Na abertura do Festival Atsa, os Puyanawa contaram em cantos e danças o caminho da mandioca, do plantio e da colheita até o preparo dos alimentos.",
   ],
   // Governo do Acre, abertura do Festival Atsa, relato do cacique Joel Puyanawa.
   [
     "A farinha que\nchega à cidade",
-    "As casas de farinha da Terra Indígena Puyanawa abastecem também parte de Mâncio Lima, no Acre. Quem contou essa ligação entre as roças da comunidade e a mesa da cidade foi o cacique Joel Puyanawa durante o Festival Atsa.",
+    "A farinha produzida nas casas de farinha da Terra Indígena Puyanawa chega também à mesa de famílias da cidade de Mâncio Lima, no Acre.",
   ],
   // Sepi/AC, Dia dos Povos Originários no Juruá, depoimento de Carol Puyanawa.
   [
     "A mandioca também\nvira bebida",
-    "Nas celebrações dos Puyanawa, a mandioca aparece também na forma de caiçuma, bebida feita pela fermentação da raiz. Ao contar como a comunidade festeja, Carol Puyanawa lembra os cantos, as danças, a pintura e a caiçuma partilhada.",
+    "Nas celebrações dos Puyanawa, a comunidade se reúne para cantar, dançar e partilhar a caiçuma, bebida feita com mandioca fermentada. A pintura também faz parte da festa.",
   ],
   // Plano Estadual de Cultura do Acre, Festival Shanenawa; Secom/AC, junho de 2018.
   [
@@ -163,7 +163,7 @@ const stories = [
   // Lígia Platero, tese de doutorado, UFRJ, 2018; depoimentos de Hushahu e Putani no acervo do ISA.
   [
     "Duas irmãs na\nhistória Yawanawá",
-    "Hushahu e sua irmã Putani abriram caminho para mulheres na liderança espiritual Yawanawá. As duas se tornaram pajés, e suas trajetórias fazem parte da história das comunidades do rio Gregório, no Acre.",
+    "Duas irmãs Yawanawá se tornaram pajés e abriram caminho para outras mulheres na liderança espiritual das comunidades do rio Gregório, no Acre.",
   ],
   // Acre em Números 2017, Festivais Indígenas.
   [
