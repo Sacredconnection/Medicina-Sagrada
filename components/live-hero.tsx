@@ -33,6 +33,8 @@ const SWIPE_DISTANCE = 48;
 
 export function LiveHero({ slides }: LiveHeroProps) {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [requestedSlide, setRequestedSlide] = useState(0);
+  const hero = useRef<HTMLElement>(null);
   const [hasFocusWithin, setHasFocusWithin] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const isPaused = hasFocusWithin || isHovered;
@@ -48,6 +50,16 @@ export function LiveHero({ slides }: LiveHeroProps) {
   const activeCopy = useRef<HTMLDivElement>(null);
   const dragStart = useRef<{ pointerId: number; x: number; y: number } | null>(null);
   const suppressClick = useRef(false);
+
+  useEffect(() => {
+    if (requestedSlide === activeSlide) return;
+    const image = hero.current?.querySelectorAll<HTMLImageElement>(".home-hero-slide picture img")[requestedSlide];
+    if (!image) return;
+    let cancelled = false;
+    const show = () => { if (!cancelled) setActiveSlide(requestedSlide); };
+    image.decode().then(show, show);
+    return () => { cancelled = true; };
+  }, [requestedSlide, activeSlide]);
 
   useLayoutEffect(() => {
     const copy = activeCopy.current;
@@ -84,7 +96,7 @@ export function LiveHero({ slides }: LiveHeroProps) {
     if (Math.abs(dx) < SWIPE_DISTANCE || Math.abs(dx) <= Math.abs(dy)) return;
 
     const direction = dx < 0 ? 1 : -1;
-    setActiveSlide((index) => (index + direction + slides.length) % slides.length);
+    setRequestedSlide((index) => (index + direction + slides.length) % slides.length);
   }
 
   function cancelDrag(event: PointerEvent<HTMLDivElement>) {
@@ -106,7 +118,7 @@ export function LiveHero({ slides }: LiveHeroProps) {
 
     const interval = window.setInterval(() => {
       if (document.hidden || dragStart.current) return;
-      setActiveSlide((index) => (index + 1) % slides.length);
+      setRequestedSlide((index) => (index + 1) % slides.length);
     }, AUTOPLAY_DELAY);
 
     return () => window.clearInterval(interval);
@@ -135,6 +147,12 @@ export function LiveHero({ slides }: LiveHeroProps) {
         const data = (await response.json()) as { version?: string | null };
         const versionKey = `${slideIndex}-${variant}`;
         if (!data.version || data.version === currentVersions.current[versionKey]) {
+          return;
+        }
+
+        if (!active) return;
+        if (!currentVersions.current[versionKey]) {
+          currentVersions.current[versionKey] = data.version;
           return;
         }
 
@@ -178,6 +196,7 @@ export function LiveHero({ slides }: LiveHeroProps) {
 
   return (
     <section
+      ref={hero}
       aria-label="Destaques da Medicina Sagrada"
       aria-roledescription="carrossel"
       className="home-hero"
@@ -215,7 +234,7 @@ export function LiveHero({ slides }: LiveHeroProps) {
               }
             }}
           >
-            <ResponsiveSurfaceImage unoptimized key={`${images.desktop}:${images.mobile}`} src={images.desktop} mobileSrc={images.mobile} fallbackSrc={slide.fallbackDesktopImage} fallbackMobileSrc={slide.fallbackMobileImage} eager={isActive} />
+            <ResponsiveSurfaceImage unoptimized key={`${images.desktop}:${images.mobile}`} src={images.desktop} mobileSrc={images.mobile} fallbackSrc={slide.fallbackDesktopImage} fallbackMobileSrc={slide.fallbackMobileImage} eager />
             <div className="container home-hero-inner">
               <div className="home-hero-copy" ref={isActive ? activeCopy : undefined}>
                 <h1 className="hero-title">
@@ -262,7 +281,7 @@ export function LiveHero({ slides }: LiveHeroProps) {
             aria-pressed={activeSlide === index}
             className="hero-carousel-dot"
             key={slide.id}
-            onClick={() => setActiveSlide(index)}
+            onClick={() => setRequestedSlide(index)}
             type="button"
           />
         ))}
