@@ -7,8 +7,11 @@ import { getAllProductCategories, getCatalog } from "@/lib/woocommerce";
 import { canonicalizeEthnicityNames, getEthnicityTheme } from "@/lib/ethnicity-colors";
 import { getIntention } from "@/lib/intencoes";
 
-export async function Catalog({ query: inputQuery, basePath, categoryId, tagId, page = inputQuery.page, ethnicityLinks }: { query: CatalogQuery; basePath: string; categoryId?: number; tagId?: number; page?: number; ethnicityLinks?: EthnicityLink[] }) {
-  const categories = await getAllProductCategories();
+export async function Catalog({ query: inputQuery, knownCategories, basePath, categoryId, tagId, page = inputQuery.page, ethnicityLinks }: { query: CatalogQuery; knownCategories?: Awaited<ReturnType<typeof getAllProductCategories>>; basePath: string; categoryId?: number; tagId?: number; page?: number; ethnicityLinks?: EthnicityLink[] }) {
+  const [categories, initialResult] = await Promise.all([
+    knownCategories ?? getAllProductCategories(),
+    inputQuery.categories.length ? undefined : getCatalog(inputQuery, categoryId, page, tagId),
+  ]);
   const allowed = categoryId ? categories.filter(category => {
     const visited = new Set<number>();
     let parent = category.parent;
@@ -19,7 +22,7 @@ export async function Catalog({ query: inputQuery, basePath, categoryId, tagId, 
     return false;
   }) : categories;
   const query = { ...inputQuery, categories: inputQuery.categories.filter(id => allowed.some(category => category.id === id)) };
-  const result = await getCatalog(query, categoryId, page, tagId);
+  const result = initialResult ?? await getCatalog(query, categoryId, page, tagId);
   const archive = categoryId !== undefined || tagId !== undefined;
   if (archive && page > 1 && !result.data.length) notFound();
   const params = catalogSearch(query);

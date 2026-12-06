@@ -110,7 +110,8 @@ export default async function ProductCategoryPage({
   const parsed = parseCategoryPath((await params).slug);
   if (!parsed) notFound();
 
-  const category = await getProductCategoryBySlug(parsed.categorySlug);
+  const categories = await getAllProductCategories();
+  const category = categories.find(item => item.slug === parsed.categorySlug);
   if (!category || !pathMatches(category.permalink, parsed.basePath)) {
     notFound();
   }
@@ -133,7 +134,6 @@ export default async function ProductCategoryPage({
     ? getEthnicityBannerAsset(category.slug)
     : undefined;
 
-  const categories = await getAllProductCategories();
   const varietyPaths = categories.filter(item => item.count > 0 && getEthnicityTheme([item]))
     .map(item => pathnameFromUrl(item.permalink));
   const ethnicityLinks = ethnicityTheme ? categories.flatMap((sibling) => {
@@ -205,7 +205,7 @@ export default async function ProductCategoryPage({
           <span>Carregando produtos…</span>
         </div>
       }>
-        <Catalog query={query} categoryId={category.id} page={parsed.page} basePath={parsed.basePath} ethnicityLinks={ethnicityLinks} />
+        <Catalog knownCategories={categories} query={query} categoryId={category.id} page={parsed.page} basePath={parsed.basePath} ethnicityLinks={ethnicityLinks} />
       </Suspense>
       {parsed.page === 1 ? (
         <Suspense fallback={null}>

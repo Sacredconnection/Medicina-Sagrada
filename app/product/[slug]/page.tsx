@@ -1,6 +1,6 @@
 import { productIntentions } from "@/lib/product-intentions";
 import type { Metadata } from "next";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -34,6 +34,10 @@ export const revalidate = 900;
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
 };
+
+async function Resolved<T>({ data, children }: { data: Promise<T>; children: (value: T) => ReactNode }) {
+  return children(await data);
+}
 
 export async function generateMetadata({
   params,
@@ -69,27 +73,30 @@ export default async function ProductPage({ params }: ProductPageProps) {
     : primaryCategory;
   const primaryCategoryName = ethnicityTheme?.name ?? canonicalizeEthnicityNames(primaryCategory?.name ?? "Medicina Sagrada");
   const { primary: [primaryIntention], secondary: secondaryIntentions } = productIntentions(product);
-  const [category, variants, reviews, related, ethnicityLinks] = await Promise.all([
-    primaryCategory ? getProductCategoryBySlug(primaryCategory.slug).catch(() => null) : null,
-    getProductVariations(product),
-    getReviews(product.id).catch(() => null),
+  const categoryUrl = primaryCategory
+    ? getProductCategoryBySlug(primaryCategory.slug).then(category => category ? new URL(category.permalink).pathname : "/busca/").catch(() => "/busca/")
+    : Promise.resolve("/busca/");
+  const variantsData = getProductVariations(product);
+  const reviewsData = getReviews(product.id).catch(() => null);
+  const recommendations = Promise.all([
     relatedCategory ? getProducts({ categoryId: relatedCategory.id, perPage: 5 }).catch(() => []) : [],
-    ethnicityCategory ? getCategoryProductLinks(ethnicityCategory.id).catch(error => {
-      console.warn("Não foi possível carregar os produtos da mesma etnia.", error);
-      return [];
-    }) : [],
-  ]);
-  const sameEthnicityProducts = ethnicityLinks.filter(item => item.id !== product.id);
-  const displayedIds = new Set([product.id, ...sameEthnicityProducts.map(item => item.id)]);
-  const relatedProducts = related.filter(item => !displayedIds.has(item.id)).slice(0, 4);
-  const categoryPath = category ? new URL(category.permalink).pathname : "/busca/";
-  const galleryImages = [...product.images];
-  for (const variant of variants) {
-    for (const image of variant.images ?? []) {
-      if (image.src && !galleryImages.some((existing) => existing.src === image.src)) galleryImages.push(image);
+    ethnicityCategory ? getCategoryProductLinks(ethnicityCategory.id).catch(() => []) : [],
+  ]).then(([related, links]) => {
+    const sameEthnicityProducts = links.filter(item => item.id !== product.id);
+    const displayedIds = new Set([product.id, ...sameEthnicityProducts.map(item => item.id)]);
+    return { sameEthnicityProducts, relatedProducts: related.filter(item => !displayedIds.has(item.id)).slice(0, 4) };
+  });
+  const baseImages = product.images;
+  function renderGallery(variants: Awaited<typeof variantsData>) {
+    const galleryImages = [...baseImages];
+    for (const variant of variants) {
+      for (const image of variant.images ?? []) {
+        if (image.src && !galleryImages.some((existing) => existing.src === image.src)) galleryImages.push(image);
+      }
     }
+    return <ProductGallery images={galleryImages} name={productName} />;
   }
-  const breadcrumbs = [
+  const breadcrumbsData = categoryUrl.then(categoryPath => [
     { name: "Início", pathname: "/" },
     ...(primaryCategory
       ? [
@@ -100,28 +107,28 @@ export default async function ProductPage({ params }: ProductPageProps) {
         ]
       : []),
     { name: productName, pathname },
-  ];
+  ]);
 
   return (
     <>
     <article className="container content-page product-page">
       <CommerceView event="view_item" path={pathname} data={{ currency: product.prices.currency_code, value, items: [{ item_id: String(product.id), item_name: productName, price: value, quantity: 1 }] }} />
-      <Breadcrumbs
+      <Suspense fallback={null}><Resolved data={breadcrumbsData}>{breadcrumbs => <Breadcrumbs
         items={breadcrumbs.map((item, index) => ({
           label: item.name,
           href: index === breadcrumbs.length - 1 ? undefined : item.pathname,
         }))}
-      />
+      />}</Resolved></Suspense>
       <ProductVariationProvider key={product.id}><div className="product-layout">
-        <ProductGallery images={galleryImages} name={productName} />
+        <Suspense fallback={<ProductGallery images={product.images} name={productName} />}><Resolved data={variantsData}>{renderGallery}</Resolved></Suspense>
         <div className="product-summary">
           {primaryCategory ? (
-            <Link
+            <Suspense fallback={<span className="eyebrow">{primaryCategoryName}</span>}><Resolved data={categoryUrl}>{categoryPath => <Link
               className="eyebrow"
               href={categoryPath}
             >
               {primaryCategoryName}
-            </Link>
+            </Link>}</Resolved></Suspense>
           ) : null}
           <h1>{productName}</h1>
           {primaryIntention || secondaryIntentions.length ? <section className="product-intention-panel" aria-label="Intenções do produto">
@@ -133,7 +140,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <p className="availability">
             <a className="product-review-link" href="#avaliacoes">{product.review_count ? `★ ${Number(product.average_rating).toLocaleString("pt-BR")} · ${product.review_count} avaliações` : "Seja o primeiro a avaliar"}</a>
           </p>
-          <ProductPurchase product={{ ...product, name: productName }} variants={variants} originalUrl={new URL(pathname, config.wordpressSiteUrl).toString()} />
+          <Suspense fallback={null}><Resolved data={variantsData}>{variants => <ProductPurchase product={{ ...product, name: productName }} variants={variants} originalUrl={new URL(pathname, config.wordpressSiteUrl).toString()} />}</Resolved></Suspense>
           <p className="purchase-detail">Entrega calculada pelo CEP. <Link href="/refund_returns/">Trocas e devoluções</Link>.</p>
 
         </div>
@@ -141,13 +148,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <nav className="product-section-tabs" aria-label="Informações do produto">
         {hasDescription && <a href="#descricao">Descrição</a>}
         <a href="#avaliacoes">Avaliações</a>
-        {relatedProducts.length > 0 && <a href="#relacionados">Relacionados</a>}
+        <Suspense fallback={null}><Resolved data={recommendations}>{({ relatedProducts }) => relatedProducts.length > 0 && <a href="#relacionados">Relacionados</a>}</Resolved></Suspense>
       </nav>
       {hasDescription && <ProductEditorial blocks={description} product={product} />}
-      <ProductReviews reviewUrl={`${new URL(pathname, config.wordpressSiteUrl).toString()}#reviews`} productId={product.id} count={product.review_count} average={product.average_rating} initial={reviews ?? { data: [], totalPages: 0 }} initialError={!reviews} />
+      <Suspense fallback={null}><Resolved data={reviewsData}>{reviews => <ProductReviews reviewUrl={`${new URL(pathname, config.wordpressSiteUrl).toString()}#reviews`} productId={product.id} count={product.review_count} average={product.average_rating} initial={reviews ?? { data: [], totalPages: 0 }} initialError={!reviews} />}</Resolved></Suspense>
+      <Suspense fallback={null}><Resolved data={recommendations}>{({ sameEthnicityProducts, relatedProducts }) => <>
         {ethnicityTheme && <SameEthnicityProducts key={`mesma-etnia-${product.id}`} theme={ethnicityTheme} products={sameEthnicityProducts} />}
       {relatedProducts.length > 0 && <section id="relacionados" className="related-products" aria-labelledby="related-title" tabIndex={-1}><h2 id="related-title">Produtos relacionados</h2><div className="product-grid">{relatedProducts.map(item => <ProductCard key={item.id} product={item} headingLevel={3} />)}</div></section>}
-      <JsonLd data={[productSchema(product), breadcrumbSchema(breadcrumbs)]} />
+      </>}</Resolved></Suspense>
+      <Suspense fallback={null}><Resolved data={breadcrumbsData}>{breadcrumbs => <JsonLd data={[productSchema(product), breadcrumbSchema(breadcrumbs)]} />}</Resolved></Suspense>
     </article>
     <Suspense fallback={null}><RitualJourney productPage /></Suspense>
     </>
