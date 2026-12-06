@@ -18,6 +18,7 @@ export async function getCatalog(query: CatalogQuery, categoryId?: number, page 
   };
   const loadPage = (pageNumber: number, perPage: number) => wooCollection<WooProduct>("products", {
     ...filters, page: pageNumber, per_page: perPage,
+    _fields: "id,slug,name,type,prices,price_html,on_sale,is_in_stock,average_rating,review_count,categories,attributes,images",
   }, ["woocommerce", "products"]);
 
   if (query.intention) {

@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { config } from "@/lib/config";
 import { mapCmsUrls } from "@/lib/cms-urls";
 
@@ -21,11 +22,6 @@ const buildUrl = (
   Object.entries(query).forEach(([key, value]) => {
     if (value !== undefined) url.searchParams.set(key, String(value));
   });
-  // Refresh the upstream LiteSpeed cache key on the same interval as the storefront.
-  if (origin === config.wooStoreApiUrl && /^products(?:\/\d+)?$/.test(path)) {
-    const windowMs = config.contentRevalidate * 1000;
-    url.searchParams.set("ms_catalog_window", String(Math.floor(Date.now() / windowMs)));
-  }
   return url;
 };
 
@@ -36,20 +32,31 @@ async function apiFetch<T>(
   tags: string[],
   timeoutMs = 15_000,
 ): Promise<{ data: T; total: number; totalPages: number }> {
-  const response = await fetch(buildUrl(origin, path, query), {
-    headers: { Accept: "application/json" },
-    signal: AbortSignal.timeout(timeoutMs),
-    next: { revalidate: config.contentRevalidate, tags },
-  });
+  const url = buildUrl(origin, path, query);
+  const productRequest = origin === config.wooStoreApiUrl && /^products(?:\/\d+)?$/.test(path);
+  const read = async () => {
+    const upstream = new URL(url);
+    if (productRequest) {
+      // Refresh LiteSpeed only when the storefront needs fresh product data.
+      upstream.searchParams.set("ms_catalog_window", String(Math.floor(Date.now() / (config.contentRevalidate * 1000))));
+    }
+    const response = await fetch(upstream, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(timeoutMs),
+      ...(productRequest ? { cache: "no-store" as const } : { next: { revalidate: config.contentRevalidate, tags } }),
+    });
 
-  if (!response.ok) {
-    throw new ApiError(
-      `A API respondeu ${response.status} para ${path}.`,
-      response.status,
-    );
-  }
+    if (!response.ok) {
+      throw new ApiError(
+        `A API respondeu ${response.status} para ${path}.`,
+        response.status,
+      );
+    }
 
-  return { data: mapCmsUrls((await response.json()) as T, config.wordpressSiteUrl), total: Number(response.headers.get("X-WP-Total") ?? 0), totalPages: Number(response.headers.get("X-WP-TotalPages") ?? 0) };
+    return { data: mapCmsUrls((await response.json()) as T, config.wordpressSiteUrl), total: Number(response.headers.get("X-WP-Total") ?? 0), totalPages: Number(response.headers.get("X-WP-TotalPages") ?? 0) };
+  };
+  if (!productRequest) return read();
+  return unstable_cache(read, [url.href, config.wordpressSiteUrl], { revalidate: config.contentRevalidate, tags })();
 }
 
 export const wpFetch = <T>(
