@@ -1,5 +1,5 @@
-import { readFile, readdir } from "node:fs/promises";
-import path from "node:path";
+import { getPhoto } from "@/lib/editorial-photo";
+import { EditorialPhotoPreview } from "@/components/editorial-photo-preview";
 import { ProductImage } from "@/components/product-image";
 import { RichText } from "@/components/rich-text";
 import { canonicalizeEthnicityNames } from "@/lib/ethnicity-colors";
@@ -9,24 +9,6 @@ import { plainText } from "@/lib/html";
 import { mapCmsUrls } from "@/lib/cms-urls";
 import { config } from "@/lib/config";
 import type { WooProduct } from "@/lib/types";
-
-const photoDirectory = "assets/produtos/editorial";
-
-async function getPhoto(slug: string) {
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
-  const directory = path.join(process.cwd(), "public", photoDirectory);
-  const files = await readdir(directory, { withFileTypes: true }).catch((error: NodeJS.ErrnoException) => {
-    if (error.code === "ENOENT") return [];
-    throw error;
-  });
-  const filename = ["webp", "jpg", "jpeg", "png"].map(ext => `${slug}.${ext}`)
-    .find(name => files.some(file => file.isFile() && file.name === name));
-  if (!filename) return null;
-  const altName = `${slug}.txt`;
-  const alt = files.some(file => file.isFile() && file.name === altName)
-    ? await readFile(path.join(directory, altName), "utf8") : "";
-  return { src: `/${photoDirectory}/${filename}`, alt: alt.trim() };
-}
 
 type Blocks = ReturnType<typeof productEditorial>;
 
@@ -41,9 +23,11 @@ export async function ProductEditorial({ blocks, product }: { blocks: Blocks; pr
   const peoples = learnPeople.filter(person => product.categories.some(category =>
     category.slug === person.slug || category.slug === `rape-${person.slug}`));
   const galleryPhoto = product.images[1] ?? product.images[0];
-  const photo = await getPhoto(product.slug) ?? (peoples.length === 1
+  const candidates = peoples.length === 1 ? [`etnia-${peoples[0].slug}`, product.slug] : [product.slug];
+  const fallback = peoples.length === 1
     ? { src: `/assets/aprenda/povos/${peoples[0].slug}.webp`, alt: `Imagem de contexto de ${peoples[0].name}` }
-    : galleryPhoto?.src ? { src: galleryPhoto.src, alt: galleryPhoto.alt || plainText(product.name) } : null);
+    : galleryPhoto?.src ? { src: galleryPhoto.src, alt: galleryPhoto.alt || plainText(product.name) } : null;
+  const photo = await getPhoto(candidates) ?? fallback;
 
   // Title, optional subtitle and opening paragraph stay together. Lists and
   // other substantial blocks belong to the body even when they come first.
@@ -64,7 +48,7 @@ export async function ProductEditorial({ blocks, product }: { blocks: Blocks; pr
           {first.tag !== "h2" && <h2>Sobre este produto</h2>}
           {copy(blocks.slice(0, cut))}
         </div>
-        {photo && <figure className="product-editorial-photo">
+        {process.env.NODE_ENV === "development" ? <EditorialPhotoPreview key={product.slug} candidates={candidates} initial={photo} fallback={fallback} /> : photo && <figure className="product-editorial-photo">
           <ProductImage src={photo.src} alt={photo.alt} width={840} height={840}
             sizes={photo.src.startsWith("/assets/aprenda/povos/")
               ? "(min-width: 72rem) 36rem, (min-width: 48rem) 52vw, (min-width: 30rem) 37rem, 150vw"
