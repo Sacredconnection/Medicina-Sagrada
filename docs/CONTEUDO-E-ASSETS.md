@@ -17,6 +17,12 @@
 
 Parte da apresentação institucional é local, mesmo quando a rota depende de página CMS. Editar WordPress não altera todo texto da interface. O menu não é administrável pelo CMS nesta implementação.
 
+## Atualização das fotos do catálogo em 6 de dezembro de 2026
+
+O WooCommerce passou a usar fotos WebP em 78 produtos fora da linha de rapés. A conferência na loja pública cobriu 78 capas, 42 posições de galeria e 47 associações de variação. Os 148 arquivos do pacote correspondem a 147 mídias na biblioteca, pois dois produtos compartilham uma foto. O conteúdo de cada mídia publicada foi conferido com o arquivo enviado.
+
+Para restaurar um produto, localize seu slug em `outputs/atualizacao-webp-2026-12-06/associacoes-anteriores.json`. O registro contém os IDs das mídias anteriores, a ordem das imagens e a foto de cada variação. Os originais continuam na biblioteca do WordPress e no backup local `outputs/fotos-do-catalogo-sem-rapes-2026-12-05.zip`.
+
 ## Limites editoriais
 
 ### Descrições longas de produtos
