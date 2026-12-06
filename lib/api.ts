@@ -21,8 +21,8 @@ const buildUrl = (
   Object.entries(query).forEach(([key, value]) => {
     if (value !== undefined) url.searchParams.set(key, String(value));
   });
-  // LiteSpeed can serve an older catalog even after the local Next cache expires.
-  if (process.env.NODE_ENV === "development" && origin === config.wooStoreApiUrl && /^products(?:\/\d+)?$/.test(path)) {
+  // Refresh the upstream LiteSpeed cache key on the same interval as the storefront.
+  if (origin === config.wooStoreApiUrl && /^products(?:\/\d+)?$/.test(path)) {
     const windowMs = config.contentRevalidate * 1000;
     url.searchParams.set("ms_catalog_window", String(Math.floor(Date.now() / windowMs)));
   }
