@@ -1,0 +1,3 @@
+# Acrescente esta diretiva aos .htaccess de wp-content/uploads/ e wp-includes/,
+# preservando as demais regras de cada diretório.
+Options -Indexes

@@ -1,0 +1,11 @@
+# BEGIN Medicina Sagrada - HTTPS e endpoints do WordPress
+RewriteEngine On
+RewriteCond %{HTTPS} ^on$ [NC]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?(?:checkout\.)?medicinasagrada\.com\.br(?::[0-9]+)?$ [NC]
+RewriteRule ^ - [E=MS_STORE_HTTPS:1]
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000" env=MS_STORE_HTTPS
+</IfModule>
+RewriteCond %{HTTP_HOST} ^(?:www\.)?(?:checkout\.)?medicinasagrada\.com\.br(?::[0-9]+)?$ [NC]
+RewriteRule ^(?:xmlrpc\.php|readme\.html)(?:/|$) - [F,L,NC]
+# END Medicina Sagrada - HTTPS e endpoints do WordPress
