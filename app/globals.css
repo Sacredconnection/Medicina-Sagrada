@@ -2582,7 +2582,7 @@ strong, b { font-weight: var(--weight-bold); }
 #conteudo:has(.blog-post-page) ~ .amazon-curiosity {
   min-height: auto;
   margin-top: 0;
-  padding-block: clamp(3.5rem, 7vw, 6rem) clamp(4rem, 7vw, 8rem);
+  padding-block: clamp(4.5rem, 9vw, 8rem) clamp(4rem, 7vw, 8rem);
   background-position: center bottom;
 }
 .blog-post-page > .breadcrumbs { margin-bottom: 0; }
