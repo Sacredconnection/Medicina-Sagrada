@@ -13,7 +13,8 @@ for (const width of [390, 768, 1920]) {
     await main.click();
     const expanded = page.locator(".product-expanded-image");
     await expect.poll(() => expanded.evaluate(img => (img as HTMLImageElement).currentSrc)).toBe(firstSource);
-    expect(new URL(firstSource).searchParams.get("q")).toBe("90");
+    expect(new URL(firstSource).pathname).not.toContain("/_next/image");
+    await expect(main).not.toHaveAttribute("srcset", /.+/);
     await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "Ver imagem 2 de Colar de sementes" }).click();
     await expect(page.getByRole("button", { name: "Ver imagem 2 de Colar de sementes" })).toHaveAttribute("aria-pressed", "true");

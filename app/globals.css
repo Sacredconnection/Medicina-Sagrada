@@ -138,7 +138,13 @@
 .product-image-dialog-next { right: 1rem; }
 .product-image-dialog-nav:hover { background: var(--forest-800); color: var(--white); }
 .product-image-dialog-nav:focus-visible { outline: 0.2rem solid var(--forest-650); outline-offset: 0.15rem; }
-.product-image-dialog .product-expanded-image { display: block; width: 100%; height: 100%; object-fit: contain; }
+.product-image-viewport { height: 100%; overflow: auto; overscroll-behavior: contain; }
+.product-image-viewport:focus-visible { outline: 2px solid var(--forest-650); outline-offset: 2px; }
+.product-image-dialog .product-expanded-image { display: block; width: 100%; height: auto; }
+.product-image-zoom-toggle { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-out; }
+.product-image-zoom-toggle[data-fit="true"] { height: 100%; cursor: zoom-in; }
+.product-image-zoom-toggle[data-fit="true"] .product-expanded-image { height: 100%; object-fit: scale-down; }
+.product-image-zoom-toggle:focus-visible { outline: 2px solid var(--forest-650); outline-offset: -2px; }
 .product-main-image > img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: var(--radius); transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1); }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .product-main-image:hover > img { transform: scale(1.035); }
@@ -2747,12 +2753,13 @@ strong, b { font-weight: var(--weight-bold); }
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
-  gap: .75rem var(--group-space-medium);
+  gap: .75rem 1rem;
   margin-block: 2.5rem;
-  padding: clamp(1.5rem, 4vw, 2.5rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--forest-800);
   border-radius: var(--radius);
-  background: var(--article-cta-background, var(--forest-800));
-  color: var(--article-cta-ink, var(--white));
+  background: var(--white);
+  color: var(--forest-800);
 }
 .article-shop-cta::before {
   content: "";
@@ -2766,9 +2773,9 @@ strong, b { font-weight: var(--weight-bold); }
   --article-cta-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 14 7-11 7 11M3 14h26l-4 13H7Zm2 5h22M12 14l1 13m7-13-1 13'/%3E%3C/svg%3E");
 }
 .article-shop-cta > * { grid-column: 2; }
-.article-content .article-shop-cta h2 { max-width: 30ch; margin: 0; color: inherit; font-size: var(--type-subsection-title); line-height: 1.12; text-wrap: balance; }
-.article-content .article-shop-cta p { max-width: 64ch; margin: 0; color: var(--article-cta-ink, color-mix(in srgb, var(--white) 90%, transparent)); font-size: var(--type-body); font-weight: var(--weight-regular); line-height: 1.6; }
-.article-content .article-shop-cta .button { justify-self: start; max-width: 100%; min-height: 3rem; margin-top: .75rem; background: rgba(255, 255, 255, 0.025); color: inherit; white-space: normal; text-align: center; }
+.article-content .article-shop-cta h2 { max-width: 30ch; margin: 0; color: inherit; font-size: var(--type-feature-title); line-height: 1.12; text-wrap: balance; }
+.article-content .article-shop-cta p { max-width: 64ch; margin: 0; color: var(--ink); font-size: var(--type-body); font-weight: var(--weight-regular); line-height: 1.6; }
+.article-content .article-shop-cta .button { justify-self: start; max-width: 100%; min-height: 3rem; margin-top: .75rem; background: transparent; color: inherit; white-space: normal; text-align: center; }
 .article-shop-cta .button::after {
   content: "";
   width: 1rem;
@@ -2778,8 +2785,8 @@ strong, b { font-weight: var(--weight-bold); }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16m-6-6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 @media (max-width: 600px) {
-  .article-content .article-shop-cta { grid-template-columns: minmax(0, 1fr); }
-  .article-shop-cta > * { grid-column: 1; }
+  .article-content .article-shop-cta { column-gap: .75rem; }
+  .article-shop-cta > :is(p, a) { grid-column: 1 / -1; }
   .article-shop-cta::before { width: 2rem; height: 2rem; }
 }
 .article-content .article-shop-cta .button:hover,

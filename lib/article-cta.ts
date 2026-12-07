@@ -1,6 +1,5 @@
 import { parseDocument } from "htmlparser2";
 import { findAll, getOuterHTML, removeElement, textContent } from "domutils";
-import { ethnicityThemes, getEthnicityTheme } from "./ethnicity-colors.ts";
 import type { WordPressContent } from "./types";
 
 type ArticleCta = { title: string; description: string; label: string; href: string };
@@ -63,22 +62,6 @@ export const articleCtas: Record<string, ArticleCta> = {
 };
 
 const normalize = (text: string) => textContent(parseDocument(text)).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-
-export function getArticleCtaTheme(content: Pick<WordPressContent, "slug" | "title" | "content">) {
-  const curated = articleCtas[content.slug];
-  const categorySlug = curated?.href.split("/").filter(Boolean).at(-1);
-  const categoryTheme = categorySlug && getEthnicityTheme([{ slug: categorySlug, name: "" }]);
-  if (categoryTheme) return categoryTheme;
-
-  for (const source of [content.title.rendered, content.content.rendered]) {
-    const text = normalize(source).replace(/-/g, " ");
-    const matches = ethnicityThemes.filter(theme => {
-      const name = theme.name === "Caboclo" ? "cabocl[oa]" : normalize(theme.name);
-      return new RegExp(`\\b${name}s?\\b`).test(text);
-    });
-    if (matches.length) return matches.length === 1 ? matches[0] : undefined;
-  }
-}
 
 export function getArticleCta(content: Pick<WordPressContent, "slug" | "title" | "content">): ArticleCta {
   if (articleCtas[content.slug]) return articleCtas[content.slug];

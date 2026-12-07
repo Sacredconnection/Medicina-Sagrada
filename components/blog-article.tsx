@@ -1,10 +1,8 @@
 import Image from "next/image";
-import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArticleContent } from "@/components/article-content";
 import { ArticleActions } from "@/components/article-actions";
 import { ArticleSidebar } from "@/components/article-sidebar";
-import { getArticleCtaTheme } from "@/lib/article-cta";
 import { articleReadingLayout, plainText } from "@/lib/html";
 import type { WordPressContent } from "@/lib/types";
 import { getNextPost } from "@/lib/wordpress";
@@ -16,7 +14,6 @@ export async function BlogArticle({ content, html }: { content: WordPressContent
   const reading = articleReadingLayout(html, content.excerpt.rendered);
   const category = content._embedded?.["wp:term"]?.flat().find(term => term.taxonomy === "category")?.name;
   const author = content._embedded?.author?.[0]?.name;
-  const theme = getArticleCtaTheme(content);
   const image = content._embedded?.["wp:featuredmedia"]?.[0];
   const caption = plainText(image?.caption?.rendered ?? "");
   const minutes = Math.max(1, Math.ceil(plainText(html).split(/\s+/).filter(Boolean).length / 210));
@@ -41,10 +38,7 @@ export async function BlogArticle({ content, html }: { content: WordPressContent
         {caption && <figcaption>{caption}</figcaption>}
       </figure>}
     </header>
-    <div className="blog-article-main" style={theme ? {
-      "--article-cta-background": theme.accent,
-      "--article-cta-ink": theme.foreground,
-    } as CSSProperties : undefined}>
+    <div className="blog-article-main">
       <div className="blog-article-reading">
         {reading.sections.length > 0 && <nav className="article-index" aria-label="Nesta matéria">
           <strong>Nesta matéria</strong>

@@ -6,9 +6,6 @@ import type { KeyboardEvent } from "react";
 import type { WooImage } from "@/lib/types";
 import { useProductVariation } from "@/components/product-variation-provider";
 
-// Request one detail image for the current photo and reuse it when the viewer opens.
-const detailSizes = "(max-width: 600px) calc(100vw - 2rem), (max-width: 1120px) calc(100vw - 4rem), 1088px";
-
 export function ProductGallery({ images, name }: { images: WooImage[]; name: string }) {
   const { variation } = useProductVariation();
   const initialIndex = Math.max(0, images.findIndex((image) => image.src === variation?.image?.src));
@@ -19,7 +16,9 @@ function ProductGalleryImages({ images, name, initialIndex }: { images: WooImage
   const [index, setIndex] = useState(initialIndex);
   const [hasThumbnailOverflow, setHasThumbnailOverflow] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [fitToWindow, setFitToWindow] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const imageViewportRef = useRef<HTMLDivElement>(null);
   const thumbnailsRef = useRef<HTMLDivElement>(null);
   const thumbnailButtonRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const image = images[index];
@@ -27,6 +26,7 @@ function ProductGalleryImages({ images, name, initialIndex }: { images: WooImage
   const selectImage = (nextIndex: number) => {
     const imageCount = images.length;
     if (imageCount < 1) return;
+    setFitToWindow(false);
     setIndex((nextIndex + imageCount) % imageCount);
   };
 
@@ -69,12 +69,17 @@ function ProductGalleryImages({ images, name, initialIndex }: { images: WooImage
     if (!isExpanded || !dialog) return;
     const previousOverflow = document.body.style.overflow;
     dialog.showModal();
+    imageViewportRef.current?.focus({ preventScroll: true });
     document.body.style.overflow = "hidden";
     return () => {
       dialog.close();
       document.body.style.overflow = previousOverflow;
     };
   }, [isExpanded]);
+
+  useEffect(() => {
+    imageViewportRef.current?.scrollTo(0, 0);
+  }, [index]);
 
   useEffect(() => {
     const thumbnails = thumbnailsRef.current;
@@ -104,7 +109,10 @@ function ProductGalleryImages({ images, name, initialIndex }: { images: WooImage
             aria-label={`Imagem ${index + 1} de ${images.length} de ${name}. Use as setas para trocar ou pressione Enter para ampliar.`}
             aria-haspopup="dialog"
             className="product-main-image"
-            onClick={() => setIsExpanded(true)}
+            onClick={() => {
+              setFitToWindow(false);
+              setIsExpanded(true);
+            }}
             onKeyDown={handleImageKeys}
           >
             <ProductImage
@@ -112,7 +120,7 @@ function ProductGalleryImages({ images, name, initialIndex }: { images: WooImage
               fetchPriority="high"
               alt={image.alt || name}
               height={900}
-              sizes={detailSizes}
+              unoptimized
               src={image}
               width={900}
             />
@@ -175,15 +183,25 @@ function ProductGalleryImages({ images, name, initialIndex }: { images: WooImage
               </>
             ) : null}
             {isExpanded ? (
-              <ProductImage
-                className="product-expanded-image"
-                src={image}
-                alt={image.alt || name}
-                width={1600}
-                height={1600}
-                loading="eager"
-                sizes={detailSizes}
-              />
+              <div ref={imageViewportRef} className="product-image-viewport" tabIndex={0} role="region" aria-label="Imagem ampliada. Use as setas para cima e para baixo para rolar.">
+                <button
+                  type="button"
+                  className="product-image-zoom-toggle"
+                  aria-label={fitToWindow ? "Ampliar foto" : "Ajustar foto à janela"}
+                  onClick={() => setFitToWindow(!fitToWindow)}
+                  data-fit={fitToWindow}
+                >
+                  <ProductImage
+                    className="product-expanded-image"
+                    src={image}
+                    alt={image.alt || name}
+                    width={1600}
+                    height={1600}
+                    loading="eager"
+                    unoptimized
+                  />
+                </button>
+              </div>
             ) : null}
           </dialog>
           {images.length > 1 ? (
