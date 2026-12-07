@@ -3110,6 +3110,11 @@ strong, b { font-weight: var(--weight-bold); }
 }
 
 @media (max-width: 600px) {
+  .category-rail { scroll-snap-type: x mandatory; }
+  .category-tile { width: calc((100% - 1.5rem) / 2); }
+  .category-tile-image { width: min(100%, 9.25rem); flex: none; }
+  .category-tile-photo { position: absolute; inset: var(--category-rim); height: auto; }
+  .category-tile-cta { max-width: 100%; }
   .home-hero { min-height: 39rem; }
   .home-hero-inner { display: block; padding-block: 2.75rem 0; }
   .home-hero-copy { padding-block: 0; }
