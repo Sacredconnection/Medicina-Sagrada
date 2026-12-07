@@ -24,7 +24,9 @@ export function ScrollToTopLink({ children, className }: ScrollToTopLinkProps) {
 
     event.preventDefault();
 
-    window.history.replaceState(window.history.state, "", "/#top");
+    if (window.location.hash || window.location.search) {
+      window.history.replaceState(window.history.state, "", "/");
+    }
 
     window.scrollTo({
       top: 0,
@@ -38,7 +40,7 @@ export function ScrollToTopLink({ children, className }: ScrollToTopLinkProps) {
   return (
     <Link
       className={className}
-      href="/#top"
+      href="/"
       aria-label="Ir para a página inicial"
       onClick={handleClick}
     >
