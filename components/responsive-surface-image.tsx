@@ -27,7 +27,6 @@ export function ResponsiveSurfaceImage({ src, mobileSrc, fallbackSrc, fallbackMo
     fetchPriority: eager ? "high" as const : "auto" as const,
     // Keep development's live asset-version query strings out of the optimizer.
     unoptimized: unoptimized || process.env.NODE_ENV === "development",
-    style: { objectFit: "cover" as const },
   };
   const { props } = getImageProps({ ...options, src: desktop });
   const mobileProps = mobile ? getImageProps({ ...options, src: mobile }).props : null;

@@ -14,8 +14,10 @@ export function animateTextEntrance(
     };
     entrance
       .fromTo(selectors.title, below, { ...revealed, duration: 0.48 })
-      .fromTo(selectors.description, below, { ...revealed, duration: 0.8 }, "<50%")
-      .fromTo(selectors.actions, below, { ...revealed, duration: 0.75 }, "<50%");
+      .fromTo(selectors.description, below, { ...revealed, duration: 0.8 }, "<50%");
+    if (scope.querySelector(selectors.actions)) {
+      entrance.fromTo(selectors.actions, below, { ...revealed, duration: 0.75 }, "<50%");
+    }
   }, scope);
   return () => media.revert();
 }

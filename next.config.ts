@@ -50,7 +50,13 @@ const nextConfig: NextConfig = {
       },
     ],
     remotePatterns: [
-      ...["medicinasagrada.com.br", "www.medicinasagrada.com.br"].filter(hostname => hostname !== wordpressOrigin.hostname).map(hostname => ({ protocol: "https" as const, hostname, pathname: "/wp-content/uploads/**" })),
+      ...[
+        "medicinasagrada.com.br",
+        "www.medicinasagrada.com.br",
+        "checkout.medicinasagrada.com.br",
+      ]
+        .filter(hostname => hostname !== wordpressOrigin.hostname)
+        .map(hostname => ({ protocol: "https" as const, hostname, pathname: "/wp-content/uploads/**" })),
       {
         protocol: wordpressOrigin.protocol.replace(":", "") as "http" | "https",
         hostname: wordpressOrigin.hostname,

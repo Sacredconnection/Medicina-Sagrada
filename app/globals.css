@@ -630,9 +630,9 @@ strong, b { font-weight: var(--weight-bold); }
 
 /* Homepage */
 .home-hero { position: relative; min-height: min(48rem, 78vh); overflow: hidden; background-color: var(--forest-800); color: var(--white); }
-.home-hero-slide { position: absolute; inset: 0; min-height: inherit; opacity: 0; pointer-events: none; background-color: var(--forest-800); isolation: isolate; background-position: center; background-size: cover; transition: opacity 0s 650ms; }
+.home-hero-slide { position: absolute; inset: 0; min-height: inherit; opacity: 0; pointer-events: none; background-color: var(--forest-800); isolation: isolate; background-position: center; background-size: cover; transition: opacity 0s 1s; }
 .home-hero-slide::after { position: absolute; z-index: 0; inset: 0; background: linear-gradient(0deg, rgba(3, 13, 9, 0.18), transparent 32%), linear-gradient(90deg, rgba(3, 13, 9, 0.76) 0%, rgba(3, 13, 9, 0.48) 34%, rgba(3, 13, 9, 0.12) 70%, rgba(3, 13, 9, 0.02) 100%); pointer-events: none; content: ""; }
-.home-hero-slide.is-active { z-index: 1; opacity: 1; pointer-events: auto; transition: opacity 650ms cubic-bezier(0.16, 1, 0.3, 1); }
+.home-hero-slide.is-active { z-index: 1; opacity: 1; pointer-events: auto; transition: opacity 1s ease-in-out; }
 
 @media (width > 800px) {
   .home-hero-slide > .surface-image img { object-position: center 46%; }
@@ -672,7 +672,7 @@ strong, b { font-weight: var(--weight-bold); }
 .hero-title-primary,
 .hero-title-secondary { display: block; }
 
-.home-hero-slide:not(.is-active) .home-hero-copy { visibility: hidden; }
+.home-hero-slide:not(.is-active) .home-hero-copy { opacity: 0; transition: opacity 320ms ease-out; }
 
 .hero-title-primary { font-size: clamp(2.65rem, 4.7vw, 4.85rem); font-weight: var(--weight-extrabold); line-height: 1.02; letter-spacing: -0.035em; text-transform: uppercase; white-space: pre-line; }
 .hero-title-secondary { max-width: 22ch; margin-top: 0.38em; color: rgba(255, 254, 250, 0.94); font-size: clamp(1.8rem, 2.45vw, 2.65rem); font-weight: var(--weight-semibold); line-height: 1.06; letter-spacing: -0.025em; }
@@ -3420,6 +3420,39 @@ strong, b { font-weight: var(--weight-bold); }
 
 /* Responsive decorative images retain the existing cover composition. */
 .surface-image { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.surface-image img { object-fit: cover; }
+.home-hero-slide > .hero-full-image { inset: 0; animation: none; }
+[data-banner="banner-03"] { background: var(--white); }
+[data-banner="banner-03"]::after { content: none; }
+.hero-full-image img { object-fit: contain; }
+@media (min-width: 801px) {
+  .hero-full-image img { object-fit: fill; }
+}
+[data-banner="banner-03"] .home-hero-copy :is(.hero-title-primary, .hero-title-secondary, p) { color: #000; }
+[data-banner="banner-03"] .hero-title::after { background: #000; }
+.home-hero:has([data-banner="banner-03"].is-active) .hero-carousel-pagination {
+  & button { color: #666; }
+  & .hero-carousel-dot::before { border-color: currentColor; }
+  & .hero-carousel-dot[aria-pressed="true"]::before,
+  & .hero-carousel-dot:hover::before { background: currentColor; }
+}
+@media (max-width: 600px) {
+  .hero-full-image img { object-fit: fill; }
+  .home-hero:has([data-banner="banner-03"].is-active) .hero-carousel-pagination { bottom: 0; }
+  [data-banner="banner-03"] .home-hero-inner {
+    height: 100%;
+    padding-top: 0;
+    text-align: center;
+  }
+  [data-banner="banner-03"] .home-hero-copy {
+    position: absolute;
+    top: 15%;
+    width: 100%;
+  }
+  [data-banner="banner-03"] :is(.hero-title-secondary, .home-hero-copy > p) { margin-inline: auto; }
+  [data-banner="banner-03"] .hero-title::after { margin-inline: auto; }
+  [data-banner="banner-03"] .hero-title-primary { font-size: clamp(1.75rem, 8vw, 2.5rem); text-wrap: balance; }
+}
 .matcher-cover { z-index: -2; }
 .matcher-section-intro::before { position: absolute; z-index: -1; inset: 0; content: ""; pointer-events: none; background: color-mix(in srgb, var(--forest-800) 88%, transparent); }
 @media (max-width: 600px) { .matcher-cover img { object-position: 32% center; } }

@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { ProductImage } from "@/components/product-image";
 import { ResponsiveSurfaceImage } from "@/components/responsive-surface-image";
 import Link from "next/link";
@@ -18,6 +20,21 @@ import { config } from "@/lib/config";
 import { createMetadata } from "@/lib/seo";
 
 export const revalidate = 900;
+
+function thirdHeroSlide() {
+  const base = "/assets/home/hero/medicina-sagrada-home-hero-03";
+  const desktopImage = base + "-desktop.webp";
+  const mobileImage = base + "-mobile.webp";
+  return [{
+    id: "banner-03",
+    showFullImage: true,
+    desktopImage,
+    mobileImage: existsSync(path.join(process.cwd(), "public/assets/home/hero/medicina-sagrada-home-hero-03-mobile.webp")) ? mobileImage : desktopImage,
+    titlePrimary: "Recesso de fim de ano",
+    titleSecondary: "Envios a partir de 06/01",
+    description: "Por conta do recesso, os pedidos feitos a partir de 18/12 serão enviados a partir de 06/01.",
+  }];
+}
 
 export const metadata = {
   ...createMetadata({
@@ -68,7 +85,7 @@ export default function Home() {
   return (
     <>
       <div className="home-page-flow">
-      <LiveHero slides={heroSlides} />
+      <LiveHero slides={[...heroSlides, ...thirdHeroSlide()]} />
 
       <BenefitsStrip />
 

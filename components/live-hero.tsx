@@ -8,15 +8,16 @@ import { ResponsiveSurfaceImage } from "@/components/responsive-surface-image";
 
 export type HeroSlide = {
   id: string;
+  showFullImage?: boolean;
   desktopImage: string;
   mobileImage: string;
   fallbackDesktopImage?: string;
   fallbackMobileImage?: string;
-  titlePrimary: string;
-  titleSecondary: string;
-  description: string;
-  ctaLabel: string;
-  ctaHref: string;
+  titlePrimary?: string;
+  titleSecondary?: string;
+  description?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
 };
 
 type LiveHeroProps = {
@@ -221,6 +222,7 @@ export function LiveHero({ slides }: LiveHeroProps) {
             className={`home-hero-slide${isActive ? " is-active" : ""}`}
             inert={isActive ? undefined : true}
             key={slide.id}
+            data-banner={slide.id}
             onPointerDown={startDrag}
             onPointerUp={finishDrag}
             onPointerCancel={cancelDrag}
@@ -234,23 +236,23 @@ export function LiveHero({ slides }: LiveHeroProps) {
               }
             }}
           >
-            <ResponsiveSurfaceImage unoptimized key={`${images.desktop}:${images.mobile}`} src={images.desktop} mobileSrc={images.mobile} fallbackSrc={slide.fallbackDesktopImage} fallbackMobileSrc={slide.fallbackMobileImage} eager />
-            <div className="container home-hero-inner">
+            <ResponsiveSurfaceImage unoptimized key={`${images.desktop}:${images.mobile}`} src={images.desktop} mobileSrc={images.mobile} fallbackSrc={slide.fallbackDesktopImage} fallbackMobileSrc={slide.fallbackMobileImage} className={slide.showFullImage ? "hero-full-image" : undefined} eager />
+            {slide.titlePrimary && <div className="container home-hero-inner">
               <div className="home-hero-copy" ref={isActive ? activeCopy : undefined}>
                 <h1 className="hero-title">
                   <span className="hero-title-primary">{slide.titlePrimary}</span>
                   <span className="hero-title-secondary">{slide.titleSecondary}</span>
                 </h1>
                 <p>{slide.description}</p>
-                <div className="hero-actions">
+                {slide.ctaHref && slide.ctaLabel && <div className="hero-actions">
                   <div className="hero-journey-wrapper">
                     <Link className="hero-journey-cta" href={slide.ctaHref}>
                       <span className="hero-journey-label">{slide.ctaLabel}</span>
                     </Link>
                   </div>
-                </div>
+                </div>}
               </div>
-            </div>
+            </div>}
           </div>
         );
       })}
