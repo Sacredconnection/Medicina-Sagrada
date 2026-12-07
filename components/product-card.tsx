@@ -1,6 +1,6 @@
 import { productIntentions } from "@/lib/product-intentions";
 import { ProductImage } from "@/components/product-image";
-import Link from "next/link";
+import { ProductCardLink } from "@/components/product-card-link";
 import type { CSSProperties } from "react";
 import { plainText } from "@/lib/html";
 import { canonicalizeEthnicityNames, getEthnicityTheme } from "@/lib/ethnicity-colors";
@@ -45,7 +45,7 @@ export function ProductCard({ product, imageLoading = "lazy", prioritizeImage, h
 
   return (
     <article className="product-card">
-      <Link className="product-card-link" href={productHref}>
+      <ProductCardLink href={productHref}>
         <div className="product-image" aria-hidden="true">
           {product.is_in_stock === false || product.on_sale ? <span className="product-badge">{product.is_in_stock === false ? "Esgotado" : "Oferta"}</span> : null}
           {image ? (
@@ -94,7 +94,7 @@ export function ProductCard({ product, imageLoading = "lazy", prioritizeImage, h
             <span>{product.is_in_stock === false ? "Ver detalhes" : product.type === "variable" ? "Escolher opções" : "Ver produto"}</span>
           </span>
         </div>
-      </Link>
+      </ProductCardLink>
     </article>
   );
 }

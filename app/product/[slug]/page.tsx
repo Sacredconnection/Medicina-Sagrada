@@ -31,6 +31,11 @@ import { getCategoryProductLinks, getProductBySlug, getProductVariations, getPro
 
 export const revalidate = 900;
 
+// Cache product pages on first access without querying the whole store at build time.
+export function generateStaticParams() {
+  return [];
+}
+
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
 };
