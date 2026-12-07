@@ -23,12 +23,12 @@ function ProductList({ title, products }: { title: string; products: WooProduct[
         const rating = Number(product.average_rating);
         return <li key={product.id}>
           <Link href={`/product/${product.slug}/`}>
+            {image ? <ProductImage src={image} alt="" width={64} height={64} sizes="40px" /> : null}
             <div>
               <h3>{canonicalizeEthnicityNames(plainText(product.name))}</h3>
               {product.review_count > 0 && rating > 0 ? <span className="article-sidebar-rating" aria-label={`${rating.toLocaleString("pt-BR")} de 5 estrelas`}>{rating.toLocaleString("pt-BR")} / 5</span> : null}
               <PurchasePrice price={getPurchasePrice(product)} currency={product.prices} compact />
             </div>
-            {image ? <ProductImage src={image} alt="" width={64} height={64} sizes="56px" /> : null}
           </Link>
         </li>;
       })}
@@ -47,14 +47,19 @@ export async function ArticleSidebar() {
   const [latest, popular] = await Promise.all([load("date"), load("popularity")]);
 
   return <aside className="article-sidebar" aria-label="Explore os rapés">
-    <section className="article-sidebar-section">
-      <h2>Encontre seu rapé</h2>
+    <section className="article-finder" aria-labelledby="article-finder-title">
+      <header>
+        <h2 id="article-finder-title">Encontre seu rapé</h2>
+        <Link className="article-sidebar-catalog" href="/product-category/rape/">Ver todos os rapés</Link>
+      </header>
+      {ethnicities.length > 0 && <style>{ethnicityFilterColors}</style>}
       <form action="/product-category/rape/" method="get" className="article-sidebar-filters">
-        <label htmlFor="article-rape-search">Buscar rapé</label>
-        <input id="article-rape-search" type="search" name="q" placeholder="Nome ou ingrediente" maxLength={80} />
-        {ethnicities.length ? <>
-          <style>{ethnicityFilterColors}</style>
-          <label htmlFor="article-rape-category">Povo / etnia</label>
+        <label>
+          Buscar rapé
+          <input id="article-rape-search" type="search" name="q" placeholder="Nome ou ingrediente" maxLength={80} />
+        </label>
+        {ethnicities.length ? <label>
+          Povo / etnia
           <select id="article-rape-category" name="categoria" defaultValue="">
             <option value="">Todos os povos</option>
             {ethnicities.map(category => (
@@ -63,19 +68,20 @@ export async function ArticleSidebar() {
               </option>
             ))}
           </select>
-        </> : null}
-        <label htmlFor="article-rape-sort">Ordenar por</label>
-        <select id="article-rape-sort" name="ordem" defaultValue="populares">
-          <option value="populares">Mais vendidos</option>
-          <option value="recentes">Lançamentos</option>
-          <option value="menor_preco">Menor preço</option>
-          <option value="maior_preco">Maior preço</option>
-        </select>
-        <button type="submit">Ver rapés</button>
+        </label> : null}
+        <label>
+          Ordenar por
+          <select id="article-rape-sort" name="ordem" defaultValue="populares">
+            <option value="populares">Mais vendidos</option>
+            <option value="recentes">Lançamentos</option>
+            <option value="menor_preco">Menor preço</option>
+            <option value="maior_preco">Maior preço</option>
+          </select>
+        </label>
+        <button type="submit">Buscar no catálogo</button>
       </form>
     </section>
     <ProductList title="Lançamentos" products={latest} />
     <ProductList title="Mais vendidos" products={popular} />
-    <Link className="article-sidebar-catalog" href="/product-category/rape/">Ver todos os rapés</Link>
   </aside>;
 }

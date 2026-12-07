@@ -2,9 +2,22 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   articleShortcodeMediaIds,
+  articleReadingLayout,
   cleanHtml,
   prepareArticleHtml,
 } from "../lib/html.ts";
+
+test("monta o índice com âncoras únicas e usa a prosa quando o resumo contém shortcodes", () => {
+  const lead = "O relato começa com uma viagem pela floresta.";
+  const layout = articleReadingLayout(
+    `<h2 id="origem">Origem</h2><p>${lead}</p><h2>História</h2><h3>História</h3><section class="article-shop-cta"><h2>Loja</h2></section>`,
+    "[ux_banner] Leia mais […]",
+  );
+  assert.deepEqual(layout.sections.map(section => section.id), ["origem", "materia-historia", "materia-historia-2"]);
+  assert.match(layout.html, /<h3 id="materia-historia-2">/);
+  assert.equal(layout.summary, lead);
+  assert.equal(articleReadingLayout("<p>Texto.</p>", "Resumo editorial.").summary, "Resumo editorial.");
+});
 
 test("removes executable CMS content and protects external new-tab links", () => {
   const html = cleanHtml('<script>alert(1)</script><img src="/photo.jpg" onerror="alert(1)"><a href="javascript:alert(1)">Unsafe</a><a href="//external.example" target="_blank" rel="opener">External</a>');
@@ -86,7 +99,7 @@ test("restaura alinhamento lateral das fotos preservando banners, legendas e lin
 test("separa imagens de títulos e parágrafos preservando o texto e o link da mídia", () => {
   const html = prepareArticleHtml('<h3><span><img src="/cinzas.jpg">Tipos de Cinzas</span></h3><p><a href="/produto/"><img src="/produto.jpg"></a></p><p>Texto.</p>');
   assert.match(html, /<figure class="article-media"><img src="\/cinzas.jpg"/);
-  assert.match(html, /<h3><span>Tipos de Cinzas<\/span><\/h3>/);
+  assert.match(html, /<h3><span>Tipos de Cinzas<\/span><\/h3><figure class="article-media"><img src="\/cinzas.jpg"/);
   assert.match(html, /<figure class="article-media"><a href="\/produto\/">/);
   assert.doesNotMatch(html, /<p><a/);
 });

@@ -96,14 +96,14 @@ export const getAllPosts = () =>
     ),
   );
 
-export async function getNextPostLink(postId: number) {
-  const posts = await fetchAll(page => wpFetch<Pick<WordPressContent, "id" | "link">[]>(
+export async function getNextPost(postId: number) {
+  const posts = await fetchAll(page => wpFetch<Pick<WordPressContent, "id" | "link" | "title">[]>(
     "wp/v2/posts",
-    { status: "publish", exclude: hiddenDemoPostIdsQuery, _fields: "id,link", orderby: "date", order: "desc", per_page: 100, page },
+    { status: "publish", exclude: hiddenDemoPostIdsQuery, _fields: "id,link,title", orderby: "date", order: "desc", per_page: 100, page },
     ["wordpress", "posts"],
   ));
   const index = posts.findIndex(post => post.id === postId);
-  return index >= 0 && posts.length > 1 ? posts[(index + 1) % posts.length].link : null;
+  return index >= 0 && posts.length > 1 ? posts[(index + 1) % posts.length] : null;
 }
 
 export const getAllPostCategories = () =>

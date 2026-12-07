@@ -1,6 +1,6 @@
 import sanitizeHtml from "sanitize-html";
 import { parseDocument } from "htmlparser2";
-import { appendChild, findAll, getOuterHTML, prepend, removeElement, replaceElement, textContent } from "domutils";
+import { append, appendChild, findAll, getOuterHTML, prepend, removeElement, replaceElement, textContent } from "domutils";
 import type { WordPressMedia } from "@/lib/types";
 
 export const cleanHtml = (
@@ -232,6 +232,7 @@ export function prepareArticleHtml(html: string, media: WordPressMedia[] = []) {
     row.children.filter((node) => "name" in node && node.name === "br").forEach(removeElement);
   }
   // Images pasted inside prose or headings are separate editorial media blocks.
+  const illustratedHeadings = new Map<(typeof document.children)[number], (typeof document.children)[number]>();
   for (const image of findAll((element) => element.name === "img", document.children)) {
     let block = image.parent;
     while (block && !("name" in block && /^(p|h[1-6]|figure)$/.test(block.name))) block = block.parent;
@@ -246,6 +247,11 @@ export function prepareArticleHtml(html: string, media: WordPressMedia[] = []) {
     removeElement(mediaNode);
     appendChild(figure, mediaNode);
     prepend(block, figure);
+    if (/^h[1-6]$/.test(block.name) && !illustratedHeadings.has(block)) illustratedHeadings.set(block, figure);
+  }
+  for (const [heading, firstFigure] of illustratedHeadings) {
+    removeElement(heading);
+    prepend(firstFigure, heading);
   }
   // Double editor breaks mark paragraph boundaries, while single breaks may carry data.
   for (const paragraph of findAll((element) => element.name === "p", document.children)) {
@@ -389,6 +395,15 @@ export function prepareArticleHtml(html: string, media: WordPressMedia[] = []) {
     // after it. Stop at another photo or a section heading to keep its context.
     let following = photo.next;
     while (following && "data" in following && !following.data.trim()) following = following.next;
+    if (following && "name" in following && /^h[2-4]$/.test(following.name)) {
+      let body = following.next;
+      while (body && "data" in body && !body.data.trim()) body = body.next;
+      if (body && "name" in body && body.name === "p") {
+        removeElement(photo);
+        append(following, photo);
+        continue;
+      }
+    }
     if (!following || ("attribs" in following && /\barticle-(?:sources|inline-cta|shop-cta)\b/.test(following.attribs.class ?? ""))) {
       let previous = photo.prev;
       let firstParagraph: typeof photo | undefined;
@@ -408,6 +423,44 @@ export function prepareArticleHtml(html: string, media: WordPressMedia[] = []) {
     }
   }
   return getOuterHTML(document, { encodeEntities: false });
+}
+
+export function articleReadingLayout(html: string, cmsExcerpt: string) {
+  const document = parseDocument(cleanHtml(html));
+  const elements = findAll(() => true, document.children);
+  const usedIds = new Set(elements.map(element => element.attribs.id).filter(Boolean));
+  const prose = elements.filter(element => {
+    for (let parent = element.parent; parent; parent = parent.parent) {
+      if ("attribs" in parent && /\barticle-(?:shop-cta|inline-cta|sources)\b/.test(parent.attribs.class ?? "")) return false;
+    }
+    return true;
+  });
+  const sections = [];
+  for (const heading of prose.filter(element => /^h[23]$/.test(element.name))) {
+    const label = textContent(heading).trim();
+    if (!label) continue;
+    let id = heading.attribs.id;
+    if (!id) {
+      const slug = label.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const base = `materia-${slug || "secao"}`;
+      id = base;
+      for (let suffix = 2; usedIds.has(id); suffix++) id = `${base}-${suffix}`;
+      heading.attribs.id = id;
+      usedIds.add(id);
+    }
+    sections.push({ id, label, level: heading.name === "h2" ? 2 : 3 });
+  }
+  const description = plainText(cmsExcerpt);
+  // Older WordPress excerpts often contain builder shortcodes and a cut-off sentence.
+  const firstParagraph = prose.find(element => element.name === "p" && textContent(element).trim().length > 35);
+  const openingSentence = firstParagraph && Array.from(
+    new Intl.Segmenter("pt-BR", { granularity: "sentence" }).segment(textContent(firstParagraph).trim()),
+    part => part.segment.trim(),
+  ).find(sentence => sentence.length >= 35 && sentence.length <= 280);
+  const hasEditorialExcerpt = description.length > 0 && description.length <= 280 &&
+    !/[\[\]…]|&hellip;|\.\.\./i.test(description);
+  const summary = hasEditorialExcerpt ? description : openingSentence ?? "";
+  return { html: getOuterHTML(document), sections, summary };
 }
 
 export const excerpt = (html: string, maximumLength = 160) => {

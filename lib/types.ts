@@ -27,6 +27,8 @@ export type WordPressContent = {
   featured_media?: number;
   _embedded?: {
     "wp:featuredmedia"?: WordPressMedia[];
+    "wp:term"?: { taxonomy?: string; name?: string }[][];
+    author?: { name?: string }[];
   };
 };
 
