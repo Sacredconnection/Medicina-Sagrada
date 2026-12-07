@@ -1,7 +1,7 @@
 import type { Ecommerce } from "./cart-measurement";
 
 export type Consent = "accepted" | "declined";
-export const consentKey = "ms-analytics-consent-v1";
+export const consentKey = "ms-analytics-consent-v2";
 export const consentEvent = "ms-analytics-consent-change";
 const commercialHosts = ["medicinasagrada.com.br", "www.medicinasagrada.com.br"];
 const previewHosts = ["preview.medicinasagrada.com.br", "medicina-sagrada.vercel.app", "localhost", "127.0.0.1"];

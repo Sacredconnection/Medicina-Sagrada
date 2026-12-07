@@ -1,7 +1,7 @@
 import { limitRequest } from "@/lib/rate-limit";
 import { NextResponse } from "next/server";
 import { config } from "@/lib/config";
-import { isSameOrigin } from "@/lib/cart-validation";
+import { isSameOrigin, readCartBody } from "@/lib/cart-validation";
 import { CommerceError, commerceError, prepareCheckout, privateHeaders, readCartToken, setCartToken } from "@/lib/commerce";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +14,9 @@ export async function POST(request: Request) {
   try {
     const token = await readCartToken();
     if (!token) throw new CommerceError("Adicione um produto à sacola para continuar.", 400);
-    const result = await prepareCheckout(token);
+    const body = request.body ? await readCartBody(request).catch(() => null) : null;
+    const visits = body && typeof body === "object" && "visits" in body ? body.visits : undefined;
+    const result = await prepareCheckout(token, visits);
     const response = NextResponse.json({ url: result.url }, { headers: privateHeaders });
     setCartToken(response, result.token);
     return response;

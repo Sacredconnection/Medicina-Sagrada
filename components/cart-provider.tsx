@@ -5,6 +5,7 @@ import { kitName, type WooCart, type CartItem } from "@/lib/cart-types";
 import type { CartAction } from "@/lib/cart-validation";
 import { CartDrawer } from "@/components/cart-drawer";
 import { safeCheckoutDestination } from "@/lib/checkout-destination";
+import { captureAttribution } from "@/lib/order-attribution";
 import { ecommerceEvent, measuring } from "@/lib/storefront-analytics";
 
 type PendingAction = CartAction | { action: "checkout" };
@@ -116,7 +117,11 @@ export function CartProvider({ children, checkoutUrl }: { children: React.ReactN
     ++requestVersion.current;
     setPendingAction({ action: "checkout" }); setError("");
     try {
-      const response = await fetch("/api/checkout/", { method: "POST" });
+      const visits = captureAttribution();
+      const response = await fetch("/api/checkout/", {
+        method: "POST",
+        ...(visits ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ visits }) } : {}),
+      });
       const data = await response.json();
       if (!response.ok) throw new CartRequestError(data.error);
       window.location.assign(safeCheckoutDestination(data.url, checkoutUrl, {

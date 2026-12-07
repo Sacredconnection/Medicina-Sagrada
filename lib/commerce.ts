@@ -214,7 +214,7 @@ export function checkoutUrl(token: string) {
 // WooCommerce clones a guest session when opening ?session=. Reusing that same
 // source after editing the cart would restore an old checkout. Each handoff gets
 // a fresh source session, populated only from authoritative WooCommerce data.
-export async function prepareCheckout(token: string) {
+export async function prepareCheckout(token: string, visits?: unknown) {
   const original = await fetchCart(token);
   if (!original.cart.items.length) throw new CommerceError("Sua sacola está vazia.", 400);
   if (original.cart.errors.length) throw new CommerceError(plainText(original.cart.errors[0].message), 409);
@@ -226,5 +226,18 @@ export async function prepareCheckout(token: string) {
   // No address is collected in the frontend; shipping and payment discounts are
   // calculated by the existing checkout. Item totals must still agree.
   if (copy.cart.totals.total_items !== original.cart.totals.total_items || copy.cart.totals.total_discount !== original.cart.totals.total_discount) throw new CommerceError("O preço foi atualizado. Atualize a sacola e confira o novo total.", 409);
+  if (visits && typeof visits === "object") {
+    // Attach only to the validated checkout copy. Woo clones these session
+    // fields on the existing handoff, including carts with native kit pricing.
+    try {
+      const response = await fetch(`${config.wooStoreApiUrl}/cart/extensions`, {
+        method: "POST", redirect: "error", cache: "no-store", signal: AbortSignal.timeout(3000),
+        headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Cart-Token": copy.token },
+        body: JSON.stringify({ namespace: "ms-order-attribution", data: visits }),
+      });
+      if (!response.ok) console.warn("WooCommerce attribution unavailable", response.status);
+      await response.body?.cancel();
+    } catch { console.warn("WooCommerce attribution unavailable"); }
+  }
   return { ...copy, url: checkoutUrl(copy.token) };
 }
