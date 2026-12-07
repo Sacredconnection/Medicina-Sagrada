@@ -214,7 +214,7 @@ export function checkoutUrl(token: string) {
 // WooCommerce clones a guest session when opening ?session=. Reusing that same
 // source after editing the cart would restore an old checkout. Each handoff gets
 // a fresh source session, populated only from authoritative WooCommerce data.
-export async function prepareCheckout(token: string, visits?: unknown) {
+export async function prepareCheckout(token: string, visits?: unknown, preference = "") {
   const original = await fetchCart(token);
   if (!original.cart.items.length) throw new CommerceError("Sua sacola está vazia.", 400);
   if (original.cart.errors.length) throw new CommerceError(plainText(original.cart.errors[0].message), 409);
@@ -232,7 +232,7 @@ export async function prepareCheckout(token: string, visits?: unknown) {
     try {
       const response = await fetch(`${config.wooStoreApiUrl}/cart/extensions`, {
         method: "POST", redirect: "error", cache: "no-store", signal: AbortSignal.timeout(3000),
-        headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Cart-Token": copy.token },
+        headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Cart-Token": copy.token, Cookie: `ms_cookie_preferences=${preference}` },
         body: JSON.stringify({ namespace: "ms-order-attribution", data: visits }),
       });
       if (!response.ok) console.warn("WooCommerce attribution unavailable", response.status);

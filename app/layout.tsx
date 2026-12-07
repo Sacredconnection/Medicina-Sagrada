@@ -8,6 +8,7 @@ import { AdobeFontsStylesheet } from "@/components/adobe-fonts-stylesheet";
 import { RouteScrollReset } from "@/components/route-scroll-reset";
 import { StorefrontAnalytics } from "@/components/storefront-analytics";
 import { Suspense } from "react";
+import Script from "next/script";
 import { JsonLd } from "@/components/json-ld";
 import { config, isProductionSite } from "@/lib/config";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
@@ -64,6 +65,8 @@ export default function RootLayout({
         </a>
         <CartProvider checkoutUrl={config.wooCheckoutUrl}>
           <Header />
+          <div data-ms-cookie-panel="" />
+          <Script src="/assets/consent/preferences-v1.js" strategy="afterInteractive" />
           <Suspense fallback={null}><StorefrontAnalytics /></Suspense>
           <main id="conteudo">{children}</main>
           <HomeAndAboutSections />

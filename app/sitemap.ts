@@ -20,6 +20,7 @@ export const revalidate = 0;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const home: MetadataRoute.Sitemap = [
+    { url: absoluteUrl("/politica-de-cookies/"), changeFrequency: "yearly" },
     {
       url: absoluteUrl("/"),
       changeFrequency: "daily",

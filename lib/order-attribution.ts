@@ -50,7 +50,11 @@ export function captureAttribution() {
     const url = new URL(location.href);
     const page = publicLocation(url);
     const key = JSON.stringify([page, ...fields.map(field => url.searchParams.get(field))]);
-    const history: History | null = JSON.parse(localStorage.getItem(storageKey) ?? "null");
+    let history: History | null = JSON.parse(localStorage.getItem(storageKey) ?? "null");
+    if (history && Date.now() - history.first.start > retention) {
+      forgetAttribution();
+      history = null;
+    }
     if (!page || (lastView === key && history && Date.now() - history.seen < inactivity)) return history;
     // document.referrer describes the initial document, also after a Next.js navigation.
     const next = recordVisit(history, url, lastView ? "" : document.referrer, Date.now());

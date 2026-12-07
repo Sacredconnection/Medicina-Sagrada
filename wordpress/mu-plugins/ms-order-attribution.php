@@ -36,6 +36,7 @@ add_action( 'woocommerce_blocks_loaded', static function () {
     woocommerce_store_api_register_update_callback( array(
         'namespace' => 'ms-order-attribution',
         'callback'  => static function ( $data ) {
+            if ( ! ms_cookie_measurement_allowed() ) { return; }
             $session = WC()->session;
             $first = ms_attribution_visit( $data['first'] ?? null );
             $last  = ms_attribution_visit( $data['last'] ?? null );
@@ -50,6 +51,7 @@ add_action( 'woocommerce_blocks_loaded', static function () {
 } );
 
 function ms_attribution_checkout_visits() {
+    if ( ! ms_cookie_measurement_allowed() ) { return null; }
     $session = WC()->session;
     if ( ! $session ) { return null; }
     $visits = $session->get( 'ms_order_visits' );

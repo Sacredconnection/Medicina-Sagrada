@@ -3498,6 +3498,10 @@ html:has(.purchase-anchor) { scroll-padding-bottom: calc(5rem + env(safe-area-in
   color: #1a4020;
 }
 .measurement-consent p { margin: 0; }
+.measurement-consent[hidden], .measurement-consent [hidden] { display: none; }
+.measurement-consent a { text-decoration: underline; }
+.measurement-consent fieldset { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; min-width: 0; }
+.measurement-consent label { display: inline-flex; align-items: center; gap: .4rem; }
 .measurement-consent button {
   min-height: 44px;
   padding: .4rem 1rem;

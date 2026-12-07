@@ -4,6 +4,8 @@ define( 'ABSPATH', __DIR__ );
 define( 'DAY_IN_SECONDS', 86400 );
 $hooks = array();
 function add_action( $hook, $fn ) { global $hooks; $hooks[ $hook ] = $fn; }
+require dirname( __DIR__ ) . '/wordpress/mu-plugins/ms-cookie-consent.php';
+$_COOKIE['ms_cookie_preferences'] = 'v1.10';
 function wp_parse_url( $url, $part ) { return parse_url( $url, $part ); }
 function apply_filters( $name, $value ) { return $value; }
 function woocommerce_store_api_register_update_callback( $entry ) { global $extension; $extension = $entry['callback']; }
@@ -49,6 +51,11 @@ foreach ( array(
 }
 $woo->session->set( 'previous_customer_id', 'unrelated' );
 check( ms_attribution_checkout_visits() === null, 'Sacola alheia' );
+$woo->session->set( 'previous_customer_id', 'fixture-cart' );
+$_COOKIE['ms_cookie_preferences'] = 'v1.01';
+check( ms_attribution_checkout_visits() === null, 'Publicidade autorizou a medição' );
+unset( $_COOKIE['ms_cookie_preferences'] );
+check( ms_attribution_checkout_visits() === null, 'Sem escolha permitiu a medição' );
 check( ms_attribution_visit( array_merge( $base, array( 'landing' => 'https://medicinasagrada.com.br/checkout/?session=private' ) ) ) === null, 'Checkout privado aceito' );
 $hooks['woocommerce_cart_emptied']();
 check( ! $woo->session->get( 'ms_order_visits' ), 'Atribuicao da sacola vazia' );

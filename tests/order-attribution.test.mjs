@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { recordVisit, captureAttribution, forgetAttribution } from "../lib/order-attribution.ts";
-import { consentKey } from "../lib/storefront-analytics.ts";
 
 const shop = "https://medicinasagrada.com.br";
 const visit = (state, path, ref = "", time = 10000) => recordVisit(state, new URL(path, shop), ref, time);
@@ -40,15 +39,15 @@ test("consent gates capture and revocation removes both visits", () => {
     getItem: k => data.get(k) ?? null, setItem: (k, v) => data.set(k, v), removeItem: k => data.delete(k),
   } });
   globalThis.location = new URL(shop + "/?utm_source=instagram");
-  globalThis.document = { referrer: "" };
+  globalThis.document = { referrer: "", cookie: "" };
   try {
     assert.equal(captureAttribution(), null);
-    data.set(consentKey, "accepted");
+    globalThis.document.cookie = "ms_cookie_preferences=v1.10";
     assert.equal(captureAttribution().last.campaign.utm_source, "instagram");
     assert.equal(captureAttribution().pages, 1);
-    data.set(consentKey, "declined");
+    globalThis.document.cookie = "ms_cookie_preferences=v1.00";
     forgetAttribution();
     assert.equal(captureAttribution(), null);
-    assert.deepEqual([...data.keys()], [consentKey]);
+    assert.deepEqual([...data.keys()], []);
   } finally { delete globalThis.localStorage; delete globalThis.location; delete globalThis.document; }
 });

@@ -1,5 +1,6 @@
 import { RichText } from "@/components/rich-text";
 import { PolicyLayout } from "@/components/policy-layout";
+import Link from "next/link";
 
 const legalSections = [
   { source: "ACEITAÇÃO DOS TERMOS E CONDIÇÕES DE USO", label: "Aceitação dos termos e condições de uso", id: "aceitacao-dos-termos" },
@@ -55,7 +56,10 @@ export function PrivacyPage({ html }: { html: string }) {
       intro="Termos e políticas do site Medicina Sagrada"
       sections={legalSections}
     >
-      <RichText className="policy-content" html={prepareLegalHtml(html)} />
+      <div className="policy-content">
+        <p>Para consultar os usos de cookies e alterar sua escolha, acesse a <Link href="/politica-de-cookies/">Política de Cookies</Link>.</p>
+        <RichText className="policy-content" html={prepareLegalHtml(html)} />
+      </div>
     </PolicyLayout>
   );
 }

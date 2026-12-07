@@ -1,7 +1,7 @@
 import type { Ecommerce } from "./cart-measurement";
+import { cookiePreference } from "./cookie-consent.ts";
 
 export type Consent = "accepted" | "declined";
-export const consentKey = "ms-analytics-consent-v2";
 export const consentEvent = "ms-analytics-consent-change";
 const commercialHosts = ["medicinasagrada.com.br", "www.medicinasagrada.com.br"];
 const previewHosts = ["preview.medicinasagrada.com.br", "medicina-sagrada.vercel.app", "localhost", "127.0.0.1"];
@@ -19,8 +19,8 @@ export function configuredContainer() {
 
 export function savedConsent(): Consent | null {
   try {
-    const value = localStorage.getItem(consentKey);
-    return value === "accepted" || value === "declined" ? value : null;
+    const value = cookiePreference(document.cookie);
+    return value ? (value[3] === "1" ? "accepted" : "declined") : null;
   } catch { return null; }
 }
 

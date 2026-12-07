@@ -1,6 +1,7 @@
 import { limitRequest } from "@/lib/rate-limit";
 import { NextResponse } from "next/server";
 import { config } from "@/lib/config";
+import { cookiePreference } from "@/lib/cookie-consent";
 import { isSameOrigin, readCartBody } from "@/lib/cart-validation";
 import { CommerceError, commerceError, prepareCheckout, privateHeaders, readCartToken, setCartToken } from "@/lib/commerce";
 
@@ -16,7 +17,8 @@ export async function POST(request: Request) {
     if (!token) throw new CommerceError("Adicione um produto à sacola para continuar.", 400);
     const body = request.body ? await readCartBody(request).catch(() => null) : null;
     const visits = body && typeof body === "object" && "visits" in body ? body.visits : undefined;
-    const result = await prepareCheckout(token, visits);
+    const preference = cookiePreference(request.headers.get("cookie") ?? "");
+    const result = await prepareCheckout(token, preference[3] === "1" ? visits : undefined, preference);
     const response = NextResponse.json({ url: result.url }, { headers: privateHeaders });
     setCartToken(response, result.token);
     return response;

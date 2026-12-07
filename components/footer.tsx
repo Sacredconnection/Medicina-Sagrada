@@ -77,6 +77,7 @@ export function Footer() {
             <li><Link href="/atendimento/">Atendimento</Link></li>
             <li><Link href="/blog/">Blog</Link></li>
             <li><Link href="/politica-de-privacidade/">Política de Privacidade</Link></li>
+            <li><Link href="/politica-de-cookies/">Política de Cookies</Link></li>
             <li><Link href="/sobre-nos/">Sobre nós</Link></li>
             <li><Link href="/refund_returns/">Trocas e devoluções</Link></li>
           </ul>
