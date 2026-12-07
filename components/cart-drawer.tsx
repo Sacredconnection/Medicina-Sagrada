@@ -1,5 +1,6 @@
 "use client";
 
+import { RecessShippingNotice } from "@/components/recess-shipping-notice";
 import { ProductImage } from "@/components/product-image";
 import Link from "next/link";
 import { useEffect, useRef, type RefObject } from "react";
@@ -77,6 +78,7 @@ export function CartDrawer({ open, onClose, trigger }: { open: boolean; onClose:
         <div className="cart-drawer-subtotal"><span>Produtos</span><strong>{money(cart.totals.total_items)}</strong></div>
         <p className="purchase-detail">Frete, descontos e total na sacola ou na finalização.</p>
         {cart.errors.map(entry => <p className="commerce-error" key={entry.code}>{plainText(entry.message)}</p>)}
+        <RecessShippingNotice />
         <button className="commerce-button" disabled={busy || loading || cart.errors.length > 0} onClick={() => void checkout()}>{pendingAction?.action === "checkout" ? "Preparando sua compra…" : "Continuar para pagamento →"}</button>
         <Link className="cart-drawer-cart-link" href="/cart/" onClick={onClose}>Ver minha sacola</Link>
       </> : null}

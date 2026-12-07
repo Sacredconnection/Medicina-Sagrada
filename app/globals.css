@@ -430,6 +430,7 @@
 .bag-item-price { white-space: nowrap; font-size: var(--type-body); font-variant-numeric: tabular-nums; }
 .bag-summary { padding: 1.75rem; border-top: 4px solid var(--forest-800); background: #f4f6f2; }
 .bag-summary h2 { margin-bottom: 1.6rem; font-size: var(--type-panel-title); }
+.recess-shipping-notice { margin-block: 0.5rem; font-size: var(--type-body-small); line-height: 1.5; }
 .bag-summary dl { display: grid; gap: 0.9rem; margin: 0 0 1.5rem; font-size: var(--type-body-small); }
 .bag-summary dl > div { display: flex; justify-content: space-between; gap: 1rem; }
 .bag-summary dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }

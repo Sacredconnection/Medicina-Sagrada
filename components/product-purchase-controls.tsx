@@ -1,5 +1,6 @@
 "use client";
 
+import { RecessShippingNotice } from "@/components/recess-shipping-notice";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ShippingCalculator } from "@/components/shipping-calculator";
@@ -65,7 +66,7 @@ export function ProductPurchaseControls({ product, variants, originalUrl, prices
   const total = selected && selectedPrice && validQuantity ? formatMoney(String(Number(selectedPrice.amount) * quantity), selected.prices.currency_code, selected.prices.currency_minor_unit) : "—";
 
   if (!["simple", "variable", "variation"].includes(product.type) || (variable && !variants.length)) {
-    return <div className="purchase-panel"><p>Confira as opções disponíveis para este produto.</p><PurchaseBar name={product.name}><a className="commerce-button" href={originalUrl}>Escolher na loja</a></PurchaseBar></div>;
+    return <div className="purchase-panel"><p>Confira as opções disponíveis para este produto.</p><RecessShippingNotice /><PurchaseBar name={product.name}><a className="commerce-button" href={originalUrl}>Escolher na loja</a></PurchaseBar></div>;
   }
 
   const needsOption = variable && !selected;
@@ -127,6 +128,7 @@ export function ProductPurchaseControls({ product, variants, originalUrl, prices
         {step > 1 && minimum < maximum ? ` Comece em ${minimum} e aumente de ${step} em ${step}.` : ""}
       </p>}
     </div>
+    <RecessShippingNotice />
     <PurchaseBar name={product.name} total={total === "—" ? undefined : total}>
       {needsOption && !unavailable ? <button type="button" className="commerce-button" disabled={busy} onClick={() => {
         optionsRef.current?.scrollIntoView({ block: "center" });

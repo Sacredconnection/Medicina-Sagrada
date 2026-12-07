@@ -1,5 +1,6 @@
 "use client";
 
+import { RecessShippingNotice } from "@/components/recess-shipping-notice";
 import { ProductImage } from "@/components/product-image";
 import Link from "next/link";
 import { useState } from "react";
@@ -56,6 +57,7 @@ export function CartPage() {
         <form className="bag-coupon" onSubmit={async (event) => { event.preventDefault(); if (await mutate({ action: "apply-coupon", code: coupon })) setCoupon(""); }}><label className="commerce-field" htmlFor="coupon">Tem um cupom?</label><div><input id="coupon" placeholder="Código do cupom" value={coupon} maxLength={100} onChange={(event) => setCoupon(event.target.value)} disabled={busy || loading} required /><button type="submit" disabled={busy || loading || !coupon.trim()}>{pendingAction?.action === "apply-coupon" ? "Aplicando cupom…" : "Aplicar"}</button></div></form>
         {cart.coupons.map((entry) => <p className="bag-applied-coupon" key={entry.code}>{entry.code}<button type="button" className="commerce-text-button" disabled={busy || loading} onClick={() => void mutate({ action: "remove-coupon", code: entry.code })}>{pendingAction?.action === "remove-coupon" && pendingAction.code === entry.code ? "Removendo cupom…" : "Remover cupom"}</button></p>)}
         {cart.errors.map((entry) => <p className="commerce-error" role="alert" key={entry.code}>{plainText(entry.message)}</p>)}
+        <RecessShippingNotice />
         <button className="commerce-button bag-checkout" disabled={busy || loading || cart.errors.length > 0} onClick={() => void checkout()}>{pendingAction?.action === "checkout" ? "Preparando sua compra…" : "Continuar para pagamento →"}</button>
         <div className="bag-payment-methods" aria-label="Formas de pagamento">{cart.payment_methods.includes("woo-pagarme-payments-pix") ? <span>Pix</span> : null}{cart.payment_methods.includes("woo-pagarme-payments-credit_card") ? <span>Cartão</span> : null}{cart.payment_methods.includes("woo-pagarme-payments-billet") ? <span>Boleto</span> : null}</div>
       </aside>
