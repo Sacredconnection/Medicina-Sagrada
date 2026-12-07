@@ -21,19 +21,19 @@ import { createMetadata } from "@/lib/seo";
 
 export const revalidate = 900;
 
-function thirdHeroSlide() {
+function recessHeroSlide() {
   const base = "/assets/home/hero/medicina-sagrada-home-hero-03";
   const desktopImage = base + "-desktop.webp";
   const mobileImage = base + "-mobile.webp";
-  return [{
+  return {
     id: "banner-03",
     showFullImage: true,
     desktopImage,
     mobileImage: existsSync(path.join(process.cwd(), "public/assets/home/hero/medicina-sagrada-home-hero-03-mobile.webp")) ? mobileImage : desktopImage,
     titlePrimary: "Recesso de fim de ano",
-    titleSecondary: "Envios a partir de 06/01",
-    description: "Por conta do recesso, os pedidos feitos a partir de 18/12 serão enviados a partir de 06/01.",
-  }];
+    titleSecondary: "Atenção ao prazo de envio",
+    description: "A partir de 18/12/2026, faremos uma pausa no atendimento e nos envios. Em 06/01/2027, voltaremos a atender e começaremos a enviar os pedidos feitos durante o recesso. Boas festas!",
+  };
 }
 
 export const metadata = {
@@ -56,6 +56,7 @@ export default function Home() {
     inLanguage: "pt-BR",
   };
   const heroSlides = [
+    recessHeroSlide(),
     {
       id: "ancestralidade",
       desktopImage: homeAssets.hero.desktopImage,
@@ -85,7 +86,7 @@ export default function Home() {
   return (
     <>
       <div className="home-page-flow">
-      <LiveHero slides={[...heroSlides, ...thirdHeroSlide()]} />
+      <LiveHero slides={heroSlides} />
 
       <BenefitsStrip />
 
