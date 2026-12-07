@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/json-ld";
 import { ProductEditorial } from "@/components/product-editorial";
 import { readProductEditorial } from "@/lib/product-editorial";
 import { ProductPurchase } from "@/components/product-purchase";
+import { PurchasePrice } from "@/components/purchase-price";
 import { CommerceView } from "@/components/storefront-analytics";
 import { getPurchasePrice } from "@/lib/purchase-price";
 import { ProductIntro } from "@/components/product-intro";
@@ -65,6 +66,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   if (!product || !pathMatches(product.permalink, pathname)) notFound();
 
+  const variantsData = getProductVariations(product);
   const primaryCategory = product.categories[0];
   const price = getPurchasePrice(product);
   const value = price && !price.maximum ? Number(price.amount) / 10 ** product.prices.currency_minor_unit : undefined;
@@ -81,7 +83,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const categoryUrl = primaryCategory
     ? getProductCategoryBySlug(primaryCategory.slug).then(category => category ? new URL(category.permalink).pathname : "/busca/").catch(() => "/busca/")
     : Promise.resolve("/busca/");
-  const variantsData = getProductVariations(product);
+  const pendingOptions = product.type === "variable" && !product.categories.some(category => category.slug === "kits")
+    ? product.variations?.map(option => option.attributes.map(attribute => attribute.value).filter(Boolean).join(" / ")).filter(Boolean)
+    : undefined;
   const reviewsData = getReviews(product.id).catch(() => null);
   const recommendations = Promise.all([
     relatedCategory ? getProducts({ categoryId: relatedCategory.id, perPage: 5 }).catch(() => []) : [],
@@ -145,7 +149,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <p className="availability">
             <a className="product-review-link" href="#avaliacoes">{product.review_count ? `★ ${Number(product.average_rating).toLocaleString("pt-BR")} · ${product.review_count} avaliações` : "Seja o primeiro a avaliar"}</a>
           </p>
-          <Suspense fallback={null}><Resolved data={variantsData}>{variants => <ProductPurchase product={{ ...product, name: productName }} variants={variants} originalUrl={new URL(pathname, config.wordpressSiteUrl).toString()} />}</Resolved></Suspense>
+          <Suspense fallback={pendingOptions?.length ? <div>
+            <div className="purchase-price"><PurchasePrice price={price} currency={product.prices} /></div>
+            <p>{pendingOptions.join(" · ")}</p>
+            <p role="status">Carregando os preços das opções…</p>
+          </div> : null}><Resolved data={variantsData}>{variants => <ProductPurchase product={{ ...product, name: productName }} variants={variants} originalUrl={new URL(pathname, config.wordpressSiteUrl).toString()} />}</Resolved></Suspense>
           <p className="purchase-detail">Entrega calculada pelo CEP. <Link href="/refund_returns/">Trocas e devoluções</Link>.</p>
 
         </div>
