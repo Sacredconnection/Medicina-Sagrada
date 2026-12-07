@@ -11,11 +11,46 @@
   const read = () => document.cookie.match(/(?:^|;\s*)ms_cookie_preferences=(v1\.[01][01])(?:;|$)/)?.[1] || "";
   const write = value => { document.cookie = cookie + "=" + value + "; Max-Age=15552000; Path=/; SameSite=Lax" + secure + domain; };
   const policy = checkout ? "https://medicinasagrada.com.br/politica-de-cookies/" : "/politica-de-cookies/";
-  root.innerHTML = `<section aria-label="Preferências de cookies" class="measurement-consent" hidden>
+  // Both storefronts load this component; keep the checkout and shop presentation in sync.
+  root.innerHTML = `<style>
+    [data-ms-cookie-panel] .measurement-consent:not([hidden]) {
+      position: fixed; inset: auto 0 0; z-index: 30; box-sizing: border-box;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+      gap: .65rem 1.5rem; max-height: 65vh; max-height: 65dvh; overflow-y: auto;
+      padding: 1rem max(1rem, calc((100vw - 78rem) / 2)) calc(1rem + env(safe-area-inset-bottom));
+      background: #fff; border-top: 1px solid #c4d3c4; box-shadow: 0 -4px 24px rgb(26 64 32 / 14%);
+      color: #1a4020; font-size: 1rem; line-height: 1.45; text-align: left;
+    }
+    [data-ms-cookie-panel] .measurement-consent p { margin: 0; }
+    [data-ms-cookie-panel] .measurement-consent p:empty { display: none; }
+    [data-ms-cookie-panel] .ms-cookie-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+    [data-ms-cookie-panel] .measurement-consent fieldset { grid-column: 1 / -1; margin: 0; }
+    [data-ms-cookie-panel] .measurement-consent button { margin: 0; min-height: 44px; }
+    [data-ms-cookie-panel] .measurement-consent :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    .purchase-bar { bottom: var(--ms-cookie-panel-height, 0px); }
+    @media (max-width: 52rem) {
+      [data-ms-cookie-panel] .measurement-consent:not([hidden]) {
+        grid-template-columns: minmax(0, 1fr); gap: .65rem; font-size: .9rem;
+        padding: .875rem max(1rem, env(safe-area-inset-right)) calc(.875rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+        border-radius: .875rem .875rem 0 0;
+      }
+      [data-ms-cookie-panel] .ms-cookie-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      [data-ms-cookie-panel] .ms-cookie-actions button { padding-inline: .35rem; }
+      [data-ms-cookie-panel] .ms-cookie-actions [data-choice=options] { grid-column: 1 / -1; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      [data-ms-cookie-panel] .measurement-consent:not([hidden]) { animation: ms-cookie-slide-up 230ms ease-out; }
+      @keyframes ms-cookie-slide-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    }
+  </style><section aria-label="Preferências de cookies" class="measurement-consent" hidden>
+    <div class="ms-cookie-copy">
     <p>Usamos cookies para manter a sacola e concluir sua compra. Você pode escolher se permite medição da navegação e da origem dos pedidos ou publicidade. <a href="${policy}">Política de Cookies</a></p>
+    </div>
+    <div class="ms-cookie-actions">
     <button type="button" data-choice="all">Aceitar todos</button>
     <button type="button" data-choice="none">Recusar opcionais</button>
     <button type="button" aria-expanded="false" data-choice="options">Personalizar</button>
+    </div>
     <fieldset hidden><legend>Cookies opcionais</legend>
       <label><input type="checkbox" name="measurement"> Medição da navegação e da origem dos pedidos</label>
       <label><input type="checkbox" name="marketing"> Publicidade e acompanhamento de campanhas de anúncios</label>
@@ -26,7 +61,12 @@
   if (checkout) {
     const note = document.createElement("p");
     note.textContent = "Ao mudar a preferência, esta página será atualizada. A sacola será mantida.";
-    panel.insertBefore(note, panel.querySelector("button"));
+    panel.querySelector(".ms-cookie-copy").append(note);
+  }
+  if (!checkout) {
+    // The floating purchase button sits immediately above the banner, even after resizing or expanding it.
+    const reserveHeight = () => document.documentElement.style.setProperty("--ms-cookie-panel-height", panel.offsetHeight + "px");
+    new ResizeObserver(reserveHeight).observe(panel);
   }
   const measurement = options.querySelector("[name=measurement]"), marketing = options.querySelector("[name=marketing]");
   let trigger;
