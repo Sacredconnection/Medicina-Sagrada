@@ -3513,22 +3513,31 @@ strong, b { font-weight: var(--weight-bold); }
   & .hero-carousel-dot[aria-pressed="true"]::before,
   & .hero-carousel-dot:hover::before { background: currentColor; }
 }
-@media (max-width: 600px) {
+@media (max-width: 800px) {
   .hero-full-image img { object-fit: fill; }
   .home-hero:has([data-banner="banner-03"].is-active) .hero-carousel-pagination { bottom: 0; }
+  /* The mobile artwork has a top band, a text area, then the illustrated parcel. */
+  [data-banner="banner-03"].home-hero-slide {
+    position: relative;
+    display: grid;
+    grid-template-rows: 12fr minmax(max-content, 32fr) 56fr;
+  }
   [data-banner="banner-03"] .home-hero-inner {
-    height: 100%;
-    padding-top: 0;
+    grid-row: 2;
+    display: grid;
+    align-items: center;
+    min-height: 0;
+    padding-block: 0;
     text-align: center;
   }
   [data-banner="banner-03"] .home-hero-copy {
-    position: absolute;
-    top: 15%;
     width: 100%;
+    padding-block: 0;
   }
-  [data-banner="banner-03"] :is(.hero-title-secondary, .home-hero-copy > p) { margin-inline: auto; }
-  [data-banner="banner-03"] .hero-title::after { margin-inline: auto; }
-  [data-banner="banner-03"] .hero-title-primary { font-size: clamp(1.75rem, 8vw, 2.5rem); text-wrap: balance; }
+  [data-banner="banner-03"] .hero-title-secondary { max-width: none; margin: .35rem auto 0; font-size: clamp(1.25rem, 5vw, 1.75rem); }
+  [data-banner="banner-03"] .home-hero-copy > p:not(.eyebrow) { margin: .65rem auto 0; line-height: 1.45; }
+  [data-banner="banner-03"] .hero-title::after { margin: .65rem auto 0; }
+  [data-banner="banner-03"] .hero-title-primary { font-size: clamp(1.5rem, 6.7vw, 2.25rem); text-wrap: balance; }
 }
 .matcher-cover { z-index: -2; }
 .matcher-section-intro::before { position: absolute; z-index: -1; inset: 0; content: ""; pointer-events: none; background: color-mix(in srgb, var(--forest-800) 88%, transparent); }
