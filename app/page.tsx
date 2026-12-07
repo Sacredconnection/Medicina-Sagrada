@@ -32,7 +32,7 @@ function recessHeroSlide() {
     mobileImage: existsSync(path.join(process.cwd(), "public/assets/home/hero/medicina-sagrada-home-hero-03-mobile.webp")) ? mobileImage : desktopImage,
     titlePrimary: "Recesso de fim de ano",
     titleSecondary: "Atenção ao prazo de envio",
-    description: "Nossa equipe fará uma breve pausa. Os pedidos feitos a partir de 18/12/2026 serão enviados a partir de 06/01/2027. Boas festas!",
+    description: "A partir de 18/12/2026, faremos uma pausa no atendimento e nos envios. Em 06/01/2027, voltaremos a atender e começaremos a enviar os pedidos feitos durante o recesso. Boas festas!",
   };
 }
 
