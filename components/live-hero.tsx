@@ -177,21 +177,22 @@ export function LiveHero({ slides }: LiveHeroProps) {
       }
     };
 
-    const refreshImages = () => {
-      void Promise.all(
+    let timer: number;
+    const refreshImages = async () => {
+      if (!document.hidden) await Promise.all(
         slides.flatMap((slide, index) => [
           refreshImage(index, "desktop", slide.desktopImage),
           refreshImage(index, "mobile", slide.mobileImage),
         ]),
       );
+      if (active) timer = window.setTimeout(refreshImages, 5000);
     };
 
-    refreshImages();
-    const interval = window.setInterval(refreshImages, 750);
+    timer = window.setTimeout(refreshImages, 1000);
 
     return () => {
       active = false;
-      window.clearInterval(interval);
+      window.clearTimeout(timer);
     };
   }, [slides]);
 
@@ -236,7 +237,7 @@ export function LiveHero({ slides }: LiveHeroProps) {
               }
             }}
           >
-            <ResponsiveSurfaceImage unoptimized key={`${images.desktop}:${images.mobile}`} src={images.desktop} mobileSrc={images.mobile} fallbackSrc={slide.fallbackDesktopImage} fallbackMobileSrc={slide.fallbackMobileImage} className={slide.showFullImage ? "hero-full-image" : undefined} eager />
+            <ResponsiveSurfaceImage unoptimized key={`${images.desktop}:${images.mobile}`} src={images.desktop} mobileSrc={images.mobile} fallbackSrc={slide.fallbackDesktopImage} fallbackMobileSrc={slide.fallbackMobileImage} className={slide.showFullImage ? "hero-full-image" : undefined} eager={index === requestedSlide} />
             {slide.titlePrimary && <div className="container home-hero-inner">
               <div className="home-hero-copy" ref={isActive ? activeCopy : undefined}>
                 <h1 className="hero-title">
